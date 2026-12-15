@@ -1,0 +1,131 @@
+---
+import Base from "../../layouts/Base.astro";
+import Value from "../../components/Value.astro";
+import { LEVEL, PRICE, hash, host, isOpen, label, objects, roleById, transplants, url, words } from "../../lib/data.js";
+export const getStaticPaths = () => objects.map((o) => ({ params: { id: o.id }, props: { o } }));
+const { o } = Astro.props;
+const hero = transplants.find((t) => t.object === o.id);
+const groups = [
+  ["Size and shape", (p) => /^(archetype_params|envelope_mm)/.test(p)],
+  ["Mass, price and ratings", (p) => /^(mass_g|price|ratings|components)/.test(p)],
+  ["Other facts", (p) => p.startsWith("properties")],
+].map(([title, test]) => [title, o.values.filter((v) => test(v.path) && !(v.path.startsWith("components") && v.value === null))]);
+const states = { pass: 0, not_evaluated: 1, fail: 2 };
+const claims = [...o.roles].sort((a, b) => states[a.status] - states[b.status]);
+const viewer = o.views && { model: url(o.views.model), nodes: o.views.nodes, ports: o.ports.filter((p) => p.gizmo).map((p) => ({ name: p.name, ...p.gizmo, open: p.frame_basis !== "sourced" })) };
+const drawn = o.geometry.illustrative ?? [];
+const unknowns = [...new Set([...o.values.filter((v) => v.value === null && !v.path.startsWith("components")).map((v) => label(v.path)), ...o.missing])];
+---
+<Base title={o.name} description={o.summary} current="objects/">
+  <div class="head">
+    <h1>{o.name}</h1>
+    <p class="lead">{o.summary}</p>
+    <p class="small soft"><span class="mono">{o.id}</span> · {words(o.kind)}{o.price_band && ` · ${PRICE[o.price_band]} (price band)`} · {o.review_status} · <a href={url(`api/v1/objects/${o.id}.json`)}>JSON</a> · <a href={url(`md/${o.id}.md`)}>Markdown</a></p>
+  </div>
+  <div class="two">
+    <div class="stick">
+      <figure id="viewer">
+        <div class="view" data-host>
+          {o.views ? <img src={url(o.views.thumbnail)} width="480" height="480" alt={`${o.name}, drawn in 3D`} fetchpriority="high" /> : <div class="none">No 3D view yet. {o.geometry.why}</div>}
+          <div class="labels" aria-hidden="true"></div>
+        </div>
+        <figcaption>{o.views ? o.views.caption : `${o.id} · ${hash}`}</figcaption>
+        {o.views && (
+          <div class="controls">
+            <label>Take apart<input type="range" min="0" max="1" step="0.01" value="0" data-explode disabled={Object.keys(o.views.nodes).length < 2} /></label>
+            <button class="btn" type="button" aria-pressed="false" data-ports>Show ports</button>
+            <button class="btn" type="button" data-turn>Turn</button>
+          </div>
+        )}
+      </figure>
+      {o.views && (
+        <>
+          <p class="key"><span><i style="background:var(--reused-fill)"></i>fills a role</span><span><i style="background:#a6adb8"></i>other piece</span></p>
+          {drawn.length > 0 && <p class="small soft">Drawn in proportion, not sourced: {drawn.map(words).join(", ")}. Take no size from these.</p>}
+        </>
+      )}
+      {hero && <p><a class="btn main" href={url(`transplant/${o.id}/`)}>{hero.title}</a></p>}
+    </div>
+    <div>
+      <h2>What it can become</h2>
+      {claims.length === 0 && <p>No robot role passes or comes close on the sourced facts.</p>}
+      {claims.map((c, i) => (
+        <details class:list={["role", c.status !== "pass" && "open"]} open={i === 0}>
+          <summary>
+            <b>{roleById[c.role].label}</b>
+            <span class="soft small">{o.components.find((x) => x.id === c.component).name}</span>
+            <span class:list={["badge", c.status === "pass" ? "pass" : "open"]}>{c.status === "pass" ? "passes" : c.status === "fail" ? "does not pass" : "not evaluated"}</span>
+            {c.allowed_use && <span class="badge">{words(c.allowed_use)}: {LEVEL[c.allowed_use]}</span>}
+          </summary>
+          <div class="in">
+            <p class="soft">{roleById[c.role].definition}</p>
+            {[...c.level_reasons, ...c.conditions].length > 0 && <ul>{[...c.level_reasons, ...c.conditions].map((r) => <li>{r}</li>)}</ul>}
+            {c.derated_load && <p>Use at most {c.derated_load.usable_kg} kg: {c.derated_load.published_kg} kg published, divided by {c.derated_load.factor} ({c.derated_load.factor_status}).</p>}
+            <p>{c.checks.map((k) => <><span class:list={["badge", k.status === "pass" ? "pass" : k.status === "fail" ? "fail" : "open"]} title={k.status.replace("_", " ")}>{words(k.predicate)}{!k.required && " (optional)"}{k.status === "not_evaluated" && "?"}</span>{" "}</>)}</p>
+            {c.checks.some((k) => k.required && k.missing.length) && <p>Missing: {c.checks.filter((k) => k.required).flatMap((k) => k.missing).map(label).join(", ")}.</p>}
+            {c.status === "pass" && c.needs_adapter.length > 0 && <p class="small">Needs an adapter: {[...new Set(c.needs_adapter.map((a) => `${words(a.from_type)} to ${words(a.to_type)}`))].join(", ")}.</p>}
+            {c.unknowns.length > 0 && <p class="small soft">Still unknown: {[...new Set(c.unknowns.map((u) => words(u)))].join("; ")}.</p>}
+          </div>
+        </details>
+      ))}
+
+      <h2>Pieces</h2>
+      <ul>{o.components.map((c) => <li>{c.count > 1 && `${c.count} × `}{c.name} <span class="soft small">{{ yes: "comes off by hand", with_tools: "comes off with tools", destructive: "only by cutting", no: "does not come off" }[c.separable]}{o.materials.filter((m) => m.component === c.id).map((m) => m.material ? `, ${words(m.material)}` : ", material unknown")}</span></li>)}</ul>
+
+      <h2>Ports</h2>
+      {o.ports.length === 0 ? <p>No mounting feature is published.</p> : (
+        <div class="scroll" tabindex="0"><table>
+          <thead><tr><th>Port</th><th>Type</th><th>Sizes</th><th>Basis</th></tr></thead>
+          <tbody>{o.ports.map((p) => (
+            <tr>
+              <td><span class="mono">{p.name}</span><div class="soft small">{p.frame.at}</div></td>
+              <td>{words(p.type)}{p.count > 1 && ` × ${p.count}`}{p.access !== "open" && <div class="soft small">after taking it apart</div>}{p.requires_operation && <div class="soft small">{p.requires_operation} first</div>}</td>
+              <td class="num">{Object.entries(p.params).map(([k, v]) => <div>{label(k)} {v.value === null ? <span class="badge open">unknown</span> : `${Array.isArray(v.value) ? v.value.join(" to ") : v.value} ${v.unit && v.unit !== "count" ? v.unit : ""}`}</div>)}</td>
+              <td><span class:list={["badge", isOpen(p.basis) && "open"]}>{p.basis}</span>{p.source && <> <a class="small" href={p.source.url} rel="noopener nofollow">{host(p.source.url)}</a></>}</td>
+            </tr>))}
+          </tbody>
+        </table></div>
+      )}
+
+      <h2>Values</h2>
+      {groups.filter(([, rows]) => rows.length).map(([title, rows]) => (
+        <>
+          <h3>{title}</h3>
+          <div class="scroll" tabindex="0"><table><tbody>{rows.map((row) => <tr><td>{label(row.path)}</td><Value row={row} /></tr>)}</tbody></table></div>
+        </>
+      ))}
+      <p class="small soft">Mass check: {words(o.cross_checks[0].status)}{o.cross_checks[0].why && `. ${o.cross_checks[0].why}`} Size check: {words(o.cross_checks[1].status)}{o.cross_checks[1].why && `. ${o.cross_checks[1].why}`}</p>
+
+      {o.modifiable_zones.length > 0 && <><h2>Where you may work on it</h2><ul>{o.modifiable_zones.map((z) => <li><span class:list={["badge", z.allowed === "unknown" && "open"]}>{z.operation}: {z.allowed}</span> {z.region}{z.note && <span class="soft small"> {z.note}</span>}</li>)}</ul></>}
+
+      <h2>Hazards</h2>
+      {o.hazards.length ? <ul>{o.hazards.map((h) => <li><b>{words(h.id)}</b>, {o.components.find((c) => c.id === h.component).name.toLowerCase()}. {h.note}</li>)}</ul> : <p>None recorded.</p>}
+
+      <h2>Who has built with it</h2>
+      {o.precedents.length ? <ul>{o.precedents.map((t) => <li>{t.summary} <span class="soft small">{words(t.role)}, {words(t.outcome)}, {t.source ? <a href={t.source.url} rel="noopener nofollow">{host(t.source.url)}</a> : "link kept privately"}</span></li>)}</ul> : <p>No build found yet.</p>}
+
+      <h2>Not known</h2>
+      <ul>{unknowns.map((u) => <li>{u}</li>)}</ul>
+    </div>
+  </div>
+  {viewer && <script type="application/json" id="viewer-data" set:html={JSON.stringify(viewer).replaceAll("<", "\\u003c")} />}
+  <script>
+    const data = document.getElementById("viewer-data");
+    const box = document.getElementById("viewer");
+    if (data && box) {
+      // The picture is the same view, so the 3D code loads on first use only.
+      let ready: Promise<any> | undefined;
+      const open = () => (ready ??= import("../../scripts/viewer.js").then((m) => m.objectViewer(box, JSON.parse(data.textContent!))));
+      box.querySelector("[data-host]")!.addEventListener("pointerenter", open, { once: true });
+      const slider = box.querySelector<HTMLInputElement>("[data-explode]")!;
+      slider.addEventListener("input", async () => (await open()).explode(+slider.value));
+      const ports = box.querySelector<HTMLButtonElement>("[data-ports]")!;
+      ports.addEventListener("click", async () => {
+        const on = ports.getAttribute("aria-pressed") !== "true";
+        ports.setAttribute("aria-pressed", String(on));
+        (await open()).ports(on);
+      });
+      box.querySelector("[data-turn]")!.addEventListener("click", async () => (await open()).turn());
+    }
+  </script>
+</Base>

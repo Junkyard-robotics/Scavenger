@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { objects, roles, url, words } from "../lib/data.js";
+const name = Object.fromEntries(objects.map((o) => [o.id, o.name]));
+const groups = [...new Set(roles.map((r) => r.group))];
+---
+<Base title="Roles" description="The jobs a part can do in a robot, and what a part must show to get each one." current="roles/">
+  <div class="head"><h1>Roles</h1><p class="lead">A part fills a role when every required check passes on sourced facts. One missing fact makes it not evaluated.</p></div>
+  {groups.map((g) => (
+    <>
+      <h2>{words(g).replace(/^./, (c) => c.toUpperCase())}</h2>
+      {roles.filter((r) => r.group === g).map((r) => (
+        <div class:list={["role", !r.filled_by.length && "open"]} id={r.id}>
+          <div class="in" style="padding-top:12px">
+            <h3><a href={url(`find/?role=${r.id}`)}>{r.label}</a></h3>
+            <p>{r.definition}</p>
+            <p>{r.required.map((p) => <><span class="badge">{words(p)}</span>{" "}</>)}{r.supporting.map((p) => <><span class="badge open">{words(p)} (optional)</span>{" "}</>)}</p>
+            <p class="small">{r.filled_by.length ? <>Filled by {r.filled_by.map((id, i) => <>{i > 0 && ", "}<a href={url(`objects/${id}/`)}>{name[id]}</a></>)}.</> : "No object passes yet."}{r.open.length > 0 && <> Open question: {r.open.map((id, i) => <>{i > 0 && ", "}<a href={url(`objects/${id}/`)}>{name[id]}</a></>)}.</>}</p>
+          </div>
+        </div>
+      ))}
+    </>
+  ))}
+</Base>

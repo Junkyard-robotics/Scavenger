@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { catalog, objects, roles, url, wanted, words } from "../lib/data.js";
+const name = Object.fromEntries(objects.map((o) => [o.id, o.name]));
+const titles = { role: "Roles no object fills", port_type: "Ports the vocabulary cannot describe", adapter_pair: "Adapters nobody has drawn", archetype: "Shapes without a generator", library_link: "Links to the Junkyard library", query: "Questions without an answer", object: "Objects to add" };
+const kinds = [...new Set(wanted.map((w) => w.kind))].sort((a, b) => Object.keys(titles).indexOf(a) - Object.keys(titles).indexOf(b));
+const title = (w) => (w.kind === "role" ? roles.find((r) => r.id === w.subject).label : words(w.subject));
+---
+<Base title="Wanted" description="What the library lacks." current="wanted/">
+  <div class="head"><h1>Wanted</h1><p class="lead">Gaps the library knows about. Each one is a way to help.</p></div>
+  {kinds.map((k) => <><h2>{titles[k] ?? words(k)}</h2><ul>{wanted.filter((w) => w.kind === k).map((w) => <li><b>{title(w)}</b>. {w.kind !== "role" && w.why} {w.objects.map((id, i) => <>{i > 0 && ", "}<a class="small" href={url(`objects/${id}/`)}>{name[id]}</a></>)}</li>)}</ul></>)}
+  <h2>Add one</h2>
+  <pre tabindex="0"><code>uv run scavenger log-gap "what you needed and did not find"</code></pre>
+  <p>Know an object that fills a gap? <a href={url("docs/contributing-an-object/")}>How to add it</a>, or <a href={`${catalog.repository}/issues`}>open an issue</a>.</p>
+</Base>

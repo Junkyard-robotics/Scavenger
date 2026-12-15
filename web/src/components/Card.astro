@@ -1,0 +1,17 @@
+---
+import { PHRASE, hash, url, words } from "../lib/data.js";
+const { object, eager = false } = Astro.props;
+const does = [...new Set(object.roles.map((r) => words(r.role)))];
+---
+<a class="card" href={url(`objects/${object.id}/`)} data-id={object.id}>
+  <figure>
+    <div class="view">
+      {object.thumbnail
+        ? <img src={url(object.thumbnail)} width="480" height="480" alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+        : <div class="none">No view yet: no source gives its sizes</div>}
+    </div>
+    <div class="name">{object.name}</div>
+    <div class="does">{does.length ? does.join(", ") : "no role passes yet"}</div>
+    <figcaption>{object.id} · {hash}{object.thumbnail && ` · ${PHRASE}`}</figcaption>
+  </figure>
+</a>

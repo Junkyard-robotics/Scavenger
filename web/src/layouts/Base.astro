@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+import { catalog, hash, url } from "../lib/data.js";
+const { title, description = "Everyday objects as robot parts, with a source for every number.", current = "" } = Astro.props;
+const nav = [["objects/", "Objects"], ["find/", "Find a part"], ["roles/", "Roles"], ["graph/", "Graph"], ["wanted/", "Wanted"], ["docs/", "Docs"]];
+const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9v18a9 9 0 0 1-9-9z" fill="#27a567" stroke="#22262b" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#f2991c" stroke="#22262b" stroke-width="2"/></svg>';
+const drafts = catalog.objects.filter((o) => o.review_status === "draft").length;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Scavenger` : "Scavenger: everyday objects as robot parts"}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`data:image/svg+xml,${encodeURIComponent(icon)}`} />
+    <link rel="alternate" type="application/json" href={url("catalog.json")} title="Catalog (JSON)" />
+    <script is:inline>
+      (() => { try { const t = localStorage.getItem("jy-theme"); if (t) document.documentElement.dataset.theme = t; } catch {} })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href={url()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9v18a9 9 0 0 1-9-9z" fill="var(--reused-fill)" stroke="var(--jy-ink)" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="var(--adapter-fill)" stroke="var(--jy-ink)" stroke-width="2"/></svg>
+          Scavenger
+        </a>
+        <nav aria-label="Main">
+          {nav.map(([href, text]) => <a href={url(href)} aria-current={current === href ? "page" : undefined}>{text}</a>)}
+        </nav>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>{catalog.disclaimer}</span>
+        {drafts > 0 && <span>Preview: {drafts} of {catalog.objects.length} records have not been reviewed by a person yet.</span>}
+        <span>Scavenger {catalog.scavenger_version} · <span class="mono">{hash}</span> · Code Apache-2.0, data and text CC BY 4.0 · <a href={catalog.repository}>Source</a></span>
+      </div>
+    </footer>
+    <script is:inline>
+      document.getElementById("theme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("jy-theme", root.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

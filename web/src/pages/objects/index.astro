@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import { LEVEL, catalog, words } from "../../lib/data.js";
+const list = catalog.objects;
+const uniq = (pick) => [...new Set(list.flatMap(pick))].filter(Boolean).sort();
+const filters = [
+  ["family", "Family", uniq((o) => o.family)],
+  ["role", "Role", uniq((o) => o.roles.map((r) => r.role))],
+  ["level", "Allowed use", ["envelope", "light_structural", "structural"]],
+  ["kind", "Kind", uniq((o) => o.kind)],
+  ["hazard", "Hazard", uniq((o) => o.hazards)],
+];
+const rows = list.map((o) => ({ id: o.id, text: [o.name, o.id, o.summary, o.brand, ...o.aliases].join(" ").toLowerCase(), family: [o.family], role: o.roles.map((r) => r.role), level: o.roles.map((r) => r.allowed_use), kind: [o.kind], hazard: o.hazards }));
+---
+<Base title="Objects" current="objects/">
+  <div class="head"><h1>Objects</h1><p class="lead">Green pieces fill at least one robot role. Grey pieces do not yet.</p></div>
+  <form class="toolbar" id="filters">
+    <label>Search<input type="search" name="q" autocomplete="off" /></label>
+    {filters.map(([name, text, options]) => (
+      <label>{text}<select name={name}><option value="">any</option>{options.map((v) => <option value={v}>{words(v)}{name === "level" && `: ${LEVEL[v]}`}</option>)}</select></label>
+    ))}
+  </form>
+  <p class="soft small" id="count" role="status">{list.length} objects</p>
+  <div class="wall">{list.map((o, i) => <Card object={o} eager={i < 4} />)}</div>
+  <script type="application/json" id="rows" set:html={JSON.stringify(rows).replaceAll("<", "\\u003c")} />
+  <script>
+    const form = document.getElementById("filters") as HTMLFormElement;
+    const rows = JSON.parse(document.getElementById("rows")!.textContent!);
+    const cards = new Map([...document.querySelectorAll<HTMLElement>(".card")].map((c) => [c.dataset.id, c]));
+    const apply = () => {
+      const want = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      let n = 0;
+      for (const row of rows) {
+        const ok = want.q.toLowerCase().split(/\s+/).every((w) => row.text.includes(w)) &&
+          ["family", "role", "level", "kind", "hazard"].every((k) => !want[k] || row[k].includes(want[k]));
+        cards.get(row.id)!.hidden = !ok;
+        n += +ok;
+      }
+      document.getElementById("count")!.textContent = `${n} object${n === 1 ? "" : "s"}`;
+      const q = new URLSearchParams(Object.entries(want).filter(([, v]) => v));
+      history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
+    };
+    for (const [k, v] of new URLSearchParams(location.search)) {
+      const field = form.elements.namedItem(k) as HTMLInputElement | null;
+      if (field) field.value = v;
+    }
+    form.addEventListener("input", apply);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    apply();
+  </script>
+</Base>

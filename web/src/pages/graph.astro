@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { objects, roles, url, words } from "../lib/data.js";
+const left = objects.filter((o) => o.roles.some((r) => r.status !== "fail"));
+const links = left.flatMap((o) => [...new Map(o.roles.filter((r) => r.status !== "fail").sort((a, b) => (a.status === "pass") - (b.status === "pass")).map((r) => [r.role, { from: o.id, to: r.role, open: r.status !== "pass" }])).values()]);
+const mid = roles.filter((r) => links.some((l) => l.to === r.id));
+const right = [...new Set(mid.flatMap((r) => r.realizes))].sort();
+const H = Math.max(left.length * 24, right.length * 24, mid.length * 24) + 50;
+const y = (i, n) => 46 + ((i + 0.5) * (H - 60)) / n;
+const at = {
+  ...Object.fromEntries(left.map((o, i) => [o.id, [300, y(i, left.length)]])),
+  ...Object.fromEntries(mid.map((r, i) => [r.id, [530, y(i, mid.length)]])),
+  ...Object.fromEntries(right.map((m, i) => [`m:${m}`, [760, y(i, right.length)]])),
+};
+const all = [...links, ...mid.flatMap((r) => r.realizes.map((m) => ({ from: r.id, to: `m:${m}`, open: false })))];
+const curve = ([x0, y0], [x1, y1]) => `M${x0} ${y0.toFixed(1)}C${(x0 + x1) / 2} ${y0.toFixed(1)} ${(x0 + x1) / 2} ${y1.toFixed(1)} ${x1} ${y1.toFixed(1)}`;
+---
+<Base title="Graph" description="Objects, the robot roles they fill, and the mechanisms those roles can realise." current="graph/">
+  <div class="head"><h1>From object to mechanism</h1><p class="lead">Each object on the left, the roles its pieces fill, and the mechanisms of the Junkyard library those roles can realise. Point at a name, or tab to it, to follow its links.</p></div>
+  <p class="key"><span>solid line: passes</span><span>dashed line: not evaluated</span></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Graph">
+    <svg class="graph" id="graph" viewBox={`0 0 1060 ${H}`} role="group">
+      <text class="col" x="290" y="18" text-anchor="end">Object</text><text class="col" x="530" y="18" text-anchor="middle">Role</text><text class="col" x="772" y="18">Mechanism</text>
+      {all.map((l) => <path d={curve(at[l.from], at[l.to])} class={l.open ? "open" : undefined} data-a={l.from} data-b={l.to} />)}
+      {left.map((o) => <g data-n={o.id}><a href={url(`objects/${o.id}/`)}><circle cx="300" cy={at[o.id][1]} r="4" /><text x="290" y={at[o.id][1] + 4} text-anchor="end">{o.name.length > 44 ? `${o.name.slice(0, 42)}…` : o.name}</text></a></g>)}
+      {mid.map((r) => <g class="role-node" data-n={r.id}><a href={url(`find/?role=${r.id}`)}><circle cx="530" cy={at[r.id][1]} r="5" /><text x="530" y={at[r.id][1] - 8} text-anchor="middle">{r.label}</text></a></g>)}
+      {right.map((m) => <g data-n={`m:${m}`}><circle cx="760" cy={at[`m:${m}`][1]} r="4" /><text x="772" y={at[`m:${m}`][1] + 4}>{words(m.split(".")[1])}</text></g>)}
+    </svg>
+  </div>
+  <script>
+    const svg = document.getElementById("graph")!;
+    const paths = [...svg.querySelectorAll<SVGPathElement>("path")];
+    const nodes = [...svg.querySelectorAll<SVGGElement>("g[data-n]")];
+    const focus = (id: string | null) => {
+      svg.classList.toggle("active", id !== null);
+      const on = new Set<string>(id ? [id] : []);
+      // Follow the links away from the node on both sides.
+      for (const key of [["a", "b"], ["b", "a"]] as const) {
+        let edge = new Set(id ? [id] : []);
+        while (edge.size) {
+          const next = new Set<string>();
+          for (const p of paths) if (edge.has(p.dataset[key[0]]!)) { p.dataset.on = "1"; next.add(p.dataset[key[1]]!); on.add(p.dataset[key[1]]!); }
+          edge = next;
+        }
+      }
+      for (const p of paths) { p.classList.toggle("on", p.dataset.on === "1"); delete p.dataset.on; }
+      for (const n of nodes) n.classList.toggle("on", on.has(n.dataset.n!));
+    };
+    for (const n of nodes) {
+      n.addEventListener("pointerenter", () => focus(n.dataset.n!));
+      n.addEventListener("pointerleave", () => focus(null));
+      n.addEventListener("focusin", () => focus(n.dataset.n!));
+      n.addEventListener("focusout", () => focus(null));
+    }
+  </script>
+</Base>

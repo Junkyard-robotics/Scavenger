@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import { PHRASE, catalog, hash, objects, roles, transplants, url, words } from "../lib/data.js";
+const basis = catalog.counts.values_by_basis;
+const sourced = basis.manufacturer + basis.standard + basis.precedent;
+const hero = transplants.find((t) => t.context === "arm") ?? transplants[0];
+const filled = roles.filter((r) => r.filled_by.length).sort((a, b) => b.filled_by.length - a.filled_by.length);
+const thumb = (id) => objects.find((o) => o.id === id).views.thumbnail;
+const names = { manufacturer: "from the maker", standard: "from a standard", precedent: "from someone's build", computed: "computed", inferred: "inferred", unknown: "unknown" };
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>Build robots from things that already exist</h1>
+      <p class="lead">Scavenger records everyday objects as robot parts: where you can mount them, what each piece can do, and what is still unknown.</p>
+      <p>{catalog.counts.objects} objects, {sourced} sourced values, {basis.unknown} values openly marked unknown.</p>
+      <p class="controls">
+        <a class="btn main" href={url("find/")}>Find a part for a role</a>
+        <a class="btn" href={url("objects/")}>See the objects</a>
+      </p>
+    </div>
+    <a href={url(`transplant/${hero.object}/`)} aria-label={hero.title}>
+      <figure>
+        <div class="pair">
+          <div class="view"><img src={url(thumb(hero.object))} width="480" height="480" alt="" fetchpriority="high" /></div>
+          <span aria-hidden="true">+</span>
+          <div class="view"><img src={url(hero.adapter.files.png)} width="480" height="480" alt="" /></div>
+        </div>
+        <div class="name"><b>{hero.title}</b></div>
+        <figcaption>{hero.object} · {hash} · {PHRASE}</figcaption>
+      </figure>
+    </a>
+  </section>
+
+  <h2>Three transplants</h2>
+  <div class="three">
+    {transplants.map((t) => (
+      <a class="card" href={url(`transplant/${t.object}/`)}>
+        <figure>
+          <div class="pair">
+            <div class="view"><img src={url(thumb(t.object))} width="480" height="480" alt="" loading="lazy" /></div>
+            <span aria-hidden="true">+</span>
+            <div class="view"><img src={url(t.adapter.files.png)} width="480" height="480" alt="" loading="lazy" /></div>
+          </div>
+          <div class="name">{t.title}</div>
+          <div class="does">{t.story}</div>
+          <figcaption>{t.object} · {hash} · {PHRASE}</figcaption>
+        </figure>
+      </a>
+    ))}
+  </div>
+  <p class="key"><span><i style="background:var(--reused-fill)"></i>reused piece</span><span><i style="background:var(--adapter-fill)"></i>printed adapter</span><span><i class="dash"></i>inferred or not evaluated</span></p>
+
+  <h2>Where the numbers come from</h2>
+  <ul class="kv">
+    {Object.entries(names).map(([k, text]) => <li class={["inferred", "unknown"].includes(k) ? "open" : ""}><b>{basis[k]}</b><span>{text}</span></li>)}
+  </ul>
+
+  <h2>Roles with an object</h2>
+  <ul class="kv">
+    {filled.map((r) => <li><b>{r.filled_by.length}</b><a class="small" href={url(`find/?role=${r.id}`)}>{words(r.id)}</a></li>)}
+  </ul>
+  <p class="soft small">{roles.length - filled.length} of {roles.length} roles have no object yet. They are <a href={url("wanted/")}>wanted</a>.</p>
+
+  <h2>For agents</h2>
+  <p>The same answers over MCP, the command line and plain files.</p>
+  <pre tabindex="0"><code>{`git clone ${catalog.repository}
+cd Scavenger && uv sync && uv run scavenger build
+claude mcp add scavenger -- uv run --directory "$PWD" scavenger mcp`}</code></pre>
+  <p><a href={url("docs/agents/")}>How agents use it</a> · <a href={url("llms.txt")}>llms.txt</a> · <a href={url("catalog.json")}>catalog.json</a></p>
+</Base>
