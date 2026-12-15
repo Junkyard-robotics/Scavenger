@@ -1,0 +1,138 @@
+id: obj.wheel.inline_84mm
+kind: standard_part
+name: Inline skate wheel, 84 mm
+family: wheel
+summary: Urethane skate wheel with a seat for a 608 bearing on each side.
+aliases: [skate wheel, rollerblade wheel, scooter wheel, inline wheel]
+brand: Pololu
+sku: "3275"
+revision_cues:
+  - Diameter and hardness are usually printed on the side of the wheel.
+  - Some speed wheels have smaller seats for 688 bearings instead of 608.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 7.07
+  unit: USD
+  basis: manufacturer
+  source: &page
+    url: https://www.pololu.com/product/3275
+    title: Pololu Scooter/Skate Wheel 84x24mm - Black (item 3275)
+    kind: product_page
+    retrieved: 2026-12-15
+    location: single unit price
+  note: One wheel without bearings.
+price_band: under_10
+updated_at: 2026-12-15
+
+archetype: wheel
+archetype_params:
+  outer_diameter_mm:
+    value: 84
+    unit: mm
+    basis: manufacturer
+    source: &specs
+      url: https://www.pololu.com/product/3275/specs
+      title: Pololu item 3275 specifications
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Outer diameter: 84 mm'"
+  width_mm:
+    value: 24
+    unit: mm
+    basis: manufacturer
+    source: { <<: *page, location: "'84 mm (3.3in) in diameter and 24 mm (1in) in width'" }
+  seat_d_mm: &seat_d
+    value: 22
+    unit: mm
+    basis: manufacturer
+    source:
+      url: https://www.pololu.com/file/0J774/2674-dimensions.pdf
+      title: Pololu Aluminum Scooter Wheel Adapter for 6mm Shaft, dimension drawing
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "sheet 1: boss that enters the seat, diameter '22.0 +0.0/-0.1'"
+    second_source: &brg
+      url: https://patents.google.com/patent/US6065760A/en
+      title: US6065760A Interchangeable skate wheel bearing assembly
+      kind: paper
+      retrieved: 2026-12-15
+      location: "608 bearing: outer diameter approx. 22 mm, width approx. 7.0 mm"
+    note: Nominal size of the part that enters the seat. The bore and its tolerance are not published.
+  seat_depth_mm: &seat_w
+    value: 7
+    unit: mm
+    basis: standard
+    source: *brg
+    note: Width of the 608 bearing that fills the seat. The real pocket depth is not published.
+envelope_mm:
+  x: { value: 84, unit: mm, basis: manufacturer, source: *specs }
+  y: { value: 84, unit: mm, basis: manufacturer, source: *specs }
+  z: { value: 24, unit: mm, basis: manufacturer, source: *page }
+
+mass_g:
+  value: 90
+  unit: g
+  basis: manufacturer
+  source: { <<: *specs, location: "'Weight: 90 g'" }
+  note: Without bearings.
+materials:
+  - component: tire
+    material: polyurethane
+    basis: manufacturer
+    source: { <<: *page, location: "description: tire portion made from polyurethane" }
+  - component: core
+    material: null
+    note: Not stated for this wheel. A retailer lists nylon for a comparable wheel of another brand.
+ratings: {}
+
+components:
+  - { id: wheel, name: Wheel, separable: "yes", count: 1, note: The whole wheel without bearings. }
+  - { id: tire, name: Urethane tread, separable: destructive, count: 1 }
+  - { id: core, name: Hub core, separable: destructive, count: 1, note: Holds both bearing seats. }
+
+ports:
+  - name: seat_left
+    component: core
+    type: bearing_seat
+    gender: female
+    params: { od_mm: *seat_d, width_mm: *seat_w }
+    frame: { at: Outer face of the left bearing seat, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *page, location: "description: works with standard 608 bearings" }
+  - name: seat_right
+    component: core
+    type: bearing_seat
+    gender: female
+    params: { od_mm: *seat_d, width_mm: *seat_w }
+    frame: { at: Outer face of the right bearing seat, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *page, location: "description: works with standard 608 bearings" }
+  - name: axle
+    component: wheel
+    type: axle_through
+    gender: female
+    params:
+      axle_d_mm:
+        value: 8
+        unit: mm
+        basis: standard
+        source: { <<: *brg, location: "FIG. 4: axle of 8 mm with a self-centering spacer" }
+        note: Bore of the 608 bearing. Depends on fitting two bearings.
+      hub_width_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Centre of the wheel on its axis, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *brg
+
+modifiable_zones:
+  - component: core
+    operation: drill
+    region: Web of the core between the two seats
+    allowed: unknown
+    basis: computed
+    note: No source describes the core section, so the remaining wall is not known.
+hazards: []
+alternatives: []
+missing:
+  - Bore tolerance and true depth of the bearing seats, and the distance between them.
+  - Core material and any load or speed rating for this wheel.

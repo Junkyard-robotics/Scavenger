@@ -1,0 +1,18 @@
+id: tr.skater_inline_wheels
+object: obj.wheel.inline_84mm
+component: wheel
+role: idler_wheel
+robot: true
+built_by: literature
+summary: A humanoid robot skates on four passive inline wheels per foot, held in an aluminium frame on 608 bearings. Its wheels are smaller than this one, 62 mm across.
+joints:
+  - { port_a: axle, port_b: foot frame, method: axle through two 608 bearings }
+added_parts: [608 bearings, aluminium frame]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/pdf/2601.04948
+  title: "SKATER: skating on inline wheels with a humanoid robot"
+  kind: paper
+  retrieved: 2026-12-15
+  location: Section III-A

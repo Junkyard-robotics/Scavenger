@@ -1,0 +1,15 @@
+id: tr.xlerobot_casters
+object: obj.structure.ikea_raskog
+component: casters
+role: caster
+robot: true
+built_by: community
+summary: The household robot keeps the trolley's own four casters on the floor beside its driven omni wheels.
+outcome: reported_working
+evidence: repo
+source:
+  url: https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/assemble.html
+  title: XLeRobot documentation, Assembly
+  kind: repository
+  retrieved: 2026-12-15
+  location: Wheel Base section

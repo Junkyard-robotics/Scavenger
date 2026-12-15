@@ -1,0 +1,178 @@
+id: obj.shell.bicycle_helmet
+kind: class
+name: Bicycle helmet, adult
+family: shell
+summary: Thin polycarbonate skin over a thick foam liner, held by webbing straps.
+aliases: [bike helmet, cycling helmet, helmet]
+revision_cues:
+  - "Thin skin fused to the foam, or a thick separate shell glued on (skate style)."
+  - A second low-friction layer inside marks a slip-liner model.
+  - Some models hold lights and a lithium battery.
+regions: [EU, US]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: [119.95, 144.95]
+  unit: USD
+  basis: manufacturer
+  source: &giro
+    url: https://www.giro.com/product/agilis-mips-helmet/100000000300000113.html
+    title: Giro Agilis Mips Helmet
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price of one model; other makers sell cheaper and dearer ones
+price_band: over_100
+updated_at: 2026-12-15
+
+archetype: shell_mesh
+archetype_params:
+  length_mm: &len
+    value: [264.7, 288.5]
+    unit: mm
+    basis: manufacturer
+    source: &unit1
+      url: https://intercom.help/unit1gearcom/en-us/articles/15858240-aura-overview-technical-specifications
+      title: UNIT 1 AURA Overview - Technical Specifications
+      kind: manual
+      retrieved: 2026-12-15
+      location: "size table: '26.47cm' (Small) to '28.85cm' (Large)"
+    note: One maker, sizes S to L. Other helmets may fall outside.
+  width_mm: &wid
+    value: [200.2, 228.5]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *unit1, location: "size table: Small width '20.02cm'; Large '22.85cm' in the height column" }
+    conflicts:
+      - value: 165
+        unit: mm
+        basis: manufacturer
+        source: { <<: *unit1, location: "size table, Large, width column" }
+    note: The Medium and Large rows seem to have width and height swapped; read as swapped here.
+  height_mm: &hei
+    value: [150.1, 165]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *unit1, location: "size table: Small height '15.01cm'; Large '16.5cm' in the width column" }
+    conflicts:
+      - value: 228.5
+        unit: mm
+        basis: manufacturer
+        source: { <<: *unit1, location: "size table, Large, height column" }
+    note: See the note on width.
+  thickness_mm:
+    value: [20, 32]
+    unit: mm
+    basis: precedent
+    source: &lux
+      url: https://orbilu.uni.lu/bitstream/10993/61497/1/_applsci-14-02788.pdf
+      title: Study of a mountain-bike helmet model, Applied Sciences 14, 2788
+      kind: paper
+      retrieved: 2026-12-15
+      location: "section 2.5: 30 mm front, 32 mm top, 30 mm rear, 20 mm sides"
+    second_source:
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8735878
+      title: Open-access paper on helmet geometry (PMC8735878)
+      kind: paper
+      retrieved: 2026-12-15
+    note: Foam liner of one helmet, simplified by the authors for simulation. The skin adds about half a millimetre.
+  shell_thickness_mm:
+    value: [0.5, 0.5]
+    unit: mm
+    basis: precedent
+    source: { <<: *lux, location: "helmet model: 0.5 mm polycarbonate skin" }
+    note: Assumed by the authors, not measured.
+  strap_w_mm: &strap
+    value: [15, 20]
+    unit: mm
+    basis: standard
+    source:
+      url: https://standards.iteh.ai/catalog/standards/cen/85e82d31-7c72-4b4a-b427-7d5c6a89713d/en-1078-2012a1-2012
+      title: EN 1078:2012+A1:2012, publisher's summary
+      kind: standard
+      retrieved: 2026-12-15
+      location: "chin strap minimum width 15 mm"
+    second_source:
+      url: https://www.fidlock.com/components/en/products/snap-helmet-buckle?v=198
+      title: Fidlock SNAP helmet buckle
+      kind: product_page
+      retrieved: 2026-12-15
+      location: buckles for 15 mm and 20 mm webbing
+    note: Lower end from the standard, upper end from the widest helmet buckle listed by one maker.
+  head_circumference_mm:
+    value: [510, 650]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *giro, location: "size chart: S '51 - 55 cm' to XL '63 - 65 cm'" }
+envelope_mm: { x: *len, y: *wid, z: *hei }
+
+mass_g:
+  value: [275, 580]
+  unit: g
+  basis: manufacturer
+  source: &deca
+    url: https://www.decathlon.com.gr/en/p/300818-413296-roadr-500-road-cycling-helmet-white.html
+    title: Decathlon RoadR 500 Road Cycling Helmet
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'Size M = 275 g'"
+  second_source: { <<: *unit1, location: "size L, '580g', with lights and battery" }
+  note: Models read without electronics span 275 to 330 g; the upper end carries a battery.
+materials:
+  - { component: helmet, material: null, note: See shell and liner. }
+  - { component: shell, material: pc, basis: manufacturer, source: { <<: *deca, location: "'Shell: 100.0% Polycarbonate'" } }
+  - { component: liner, material: eps_foam, basis: manufacturer, source: { <<: *deca, location: "in-mold with expanded polystyrene" } }
+  - { component: straps, material: nylon, basis: manufacturer, source: { <<: *deca, location: "'Webbing: 100.0% Polyamide'" } }
+ratings:
+  impact_standard:
+    value: EN 1078
+    basis: manufacturer
+    source: { <<: *giro, location: "'CE EN 1078'" }
+    condition: The helmet as sold, worn on a head. It no longer applies once the helmet is modified.
+
+components:
+  - { id: helmet, name: Helmet, separable: "yes", count: 1 }
+  - { id: shell, name: Outer skin, separable: destructive, count: 1, note: Fused to the liner on most models. }
+  - { id: liner, name: Foam liner, separable: destructive, count: 1 }
+  - { id: straps, name: Straps and buckle, separable: with_tools, count: 1, note: Some are anchored in the foam. }
+  - { id: electronics, name: Lights and battery, separable: "no", count: null, note: Only on some models. }
+
+ports:
+  - name: strap_left
+    component: straps
+    type: strap
+    gender: male
+    params:
+      width_mm: *strap
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the webbing. }
+    frame: { at: "Left front strap, just below the rim", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *deca, location: webbing listed in the composition }
+  - name: strap_right
+    component: straps
+    type: strap
+    gender: male
+    params:
+      width_mm: *strap
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the webbing. }
+    frame: { at: "Right front strap, just below the rim", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *deca, location: webbing listed in the composition }
+  - name: rim
+    component: liner
+    type: shell_rim
+    gender: neutral
+    params:
+      perimeter_path: { value: null, note: Differs on every model. }
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure your helmet. }
+    frame: { at: "Lower edge of the shell, front", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: *lux
+
+modifiable_zones:
+  - { component: shell, operation: drill, region: Whole shell, allowed: "no", basis: computed, note: Holes destroy what makes an impact shell useful. }
+  - { component: liner, operation: cut, region: Whole liner, allowed: "no", basis: computed, note: Cutting the foam destroys what makes it useful. }
+hazards:
+  - { component: electronics, id: battery_lithium, note: Only on models with lights or audio. Remove the helmet from consideration if the battery cannot come out whole. }
+missing:
+  - Strap slot sizes and rim thickness.
+  - Overall dimensions from a second maker.
+  - A robot build that uses a bicycle helmet as its shell.

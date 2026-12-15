@@ -36,3 +36,33 @@ def schemas(
     stale = write(check=check)
     typer.echo(f"{'out of date' if check else 'written'}: {', '.join(stale) or 'none'}")
     raise typer.Exit(1 if check and stale else 0)
+
+
+@app.command()
+def show(object_id: str) -> None:
+    """Show the roles a record supports, and why."""
+    from scavenger.project import (
+        load_object,
+        load_policy,
+        load_transformations,
+        load_vocab,
+        object_files,
+    )
+    from scavenger.roles import evaluate_object
+
+    for path in object_files():
+        record = load_object(path)
+        if object_id not in (record.id, record.slug):
+            continue
+        for claim in evaluate_object(record, load_vocab(), load_policy(), load_transformations()):
+            typer.echo(
+                f"{claim.status:14} {claim.role:18} {claim.component:14} {claim.allowed_use or ''}"
+            )
+            for check in claim.checks:
+                if check.required and check.status != "pass":
+                    typer.echo(f"    {check.status}: {check.predicate} {', '.join(check.missing)}")
+            for reason in claim.level_reasons:
+                typer.echo(f"    {reason}")
+        return
+    typer.echo(f"no object {object_id}")
+    raise typer.Exit(1)

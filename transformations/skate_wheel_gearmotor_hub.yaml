@@ -1,0 +1,18 @@
+id: tr.skate_wheel_gearmotor_hub
+object: obj.wheel.inline_84mm
+component: wheel
+role: drive_wheel
+robot: false
+built_by: community
+summary: A robotics supplier sells a two-part aluminium hub that fills both bearing seats of a skate wheel and clamps it to a gearmotor shaft. Its page shows a 100 mm wheel driven this way.
+joints:
+  - { port_a: seat_left, port_b: gearmotor shaft, method: two-part hub clamped through both seats }
+added_parts: [metal hub, gearmotor]
+outcome: reported_working
+evidence: photo
+source:
+  url: https://www.pololu.com/product/2674
+  title: Pololu Aluminum Scooter Wheel Adapter for 6mm Shaft (item 2674)
+  kind: product_page
+  retrieved: 2026-12-15
+  location: product text and pictures

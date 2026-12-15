@@ -1,0 +1,226 @@
+id: obj.structure.ikea_raskog
+kind: sku
+name: IKEA RÅSKOG trolley, 35 x 45 x 77 cm
+family: structure
+summary: Three-tier steel trolley on four swivel casters, with mesh-floor baskets between tube uprights.
+aliases: [raskog, ikea trolley, kitchen cart, utility cart, servierwagen]
+brand: IKEA
+sku: "305.867.83"
+revision: "Manual AA-2475409, version 4"
+revision_cues:
+  - "Two sizes share the name: 35 x 45 x 77 cm (this one) and 28 x 38 x 61 cm. Measure the height."
+  - Manual version 4 lists one more caster part number per pair than version 3, so casters may differ between batches.
+  - The article number changes with the colour.
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 39.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/raskog-servierwagen-weiss-30586783/
+    title: RÅSKOG Servierwagen, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: 30_to_100
+updated_at: 2026-12-15
+
+archetype: tube_cart
+archetype_params:
+  length_mm: &len
+    value: 450
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Breite 45 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/raskog-servierwagen-weiss-30586783/
+      title: RÅSKOG Servierwagen, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+    note: The maker calls the long side width.
+  width_mm: &wid
+    value: 350
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Länge 35 cm'" }
+    second_source: *de
+  height_mm: &hei
+    value: 770
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höhe 77 cm'" }
+    second_source: *de
+  basket_count:
+    value: 3
+    unit: count
+    basis: manufacturer
+    source: &manual
+      url: https://www.ikea.com/ch/de/assembly_instructions/raskog-servierwagen-weiss__AA-2475409-4-2.pdf
+      title: RÅSKOG assembly instructions AA-2475409-4
+      kind: manual
+      retrieved: 2026-12-15
+      location: pages 5 and 6, baskets marked 1 to 3
+  upright_od_mm: &od
+    value: 30
+    unit: mm
+    basis: inferred
+    source: &mesh
+      url: https://github.com/Vector-Wangel/XLeRobot
+      title: XLeRobot repository, simulation mesh of the cart body
+      kind: repository
+      retrieved: 2026-12-15
+      location: horizontal slices between the baskets
+    note: Read from a simulation mesh of uncertain scale. Measure the tube before printing a clamp.
+  upright_spacing_mm:
+    value: 65
+    unit: mm
+    basis: inferred
+    source: *mesh
+    note: Centre distance of the two tubes at one end. Same limits as the tube diameter.
+  basket_depth_mm:
+    value: 90
+    unit: mm
+    basis: inferred
+    source: *mesh
+    note: Same limits as the tube diameter.
+envelope_mm: { x: *len, y: *wid, z: *hei }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package, 6.83 kg with the carton.
+materials:
+  - { component: frame, material: steel, basis: manufacturer, source: &mat { <<: *ch, location: "'Stahl, Pulverbeschichtung auf Epoxibasis'" } }
+  - { component: uprights, material: steel, basis: manufacturer, source: *mat }
+  - { component: baskets, material: steel, basis: manufacturer, source: *mat }
+  - { component: casters, material: null, note: Not stated separately. }
+ratings:
+  load_total_kg:
+    value: 18
+    unit: kg
+    basis: manufacturer
+    source: { <<: *ch, location: "'Max Belastung 18 kg'" }
+    second_source: *de
+    condition: Whole trolley, used indoors as a trolley. Not a robot load.
+  load_per_shelf_kg:
+    value: 6
+    unit: kg
+    basis: manufacturer
+    source: { <<: *ch, location: "'Tragkraft pro Ebene 6 kg'" }
+    second_source: *de
+    condition: Per basket, used indoors as a trolley.
+properties:
+  swivel_stated:
+    value: "yes"
+    basis: manufacturer
+    source: { <<: *manual, location: "pages 3, 7 and 8: swivel casters with a threaded stem, two with a brake" }
+
+components:
+  - { id: frame, name: Trolley body, separable: "no", count: 1, note: Uprights and baskets bolted together. }
+  - { id: uprights, name: Tube uprights, separable: with_tools, count: 4, note: Two pairs; each tube is an upper and a lower length screwed together. }
+  - { id: baskets, name: Baskets with mesh floor, separable: with_tools, count: 3, note: One bolt at each end. }
+  - { id: casters, name: Swivel casters, separable: with_tools, count: 4, note: Two have a brake. }
+
+ports:
+  - name: rim_top_front
+    component: baskets
+    type: edge_lip
+    gender: neutral
+    params:
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the rim. }
+      depth_mm: { value: null, unit: mm, note: Not published. }
+      length_mm: *len
+    frame: { at: "Upper edge of the top basket, middle of a long side", z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &rim { <<: *manual, location: "pages 5 and 6: baskets with solid side walls and an open rim" }
+  - name: rim_top_back
+    component: baskets
+    type: edge_lip
+    gender: neutral
+    params:
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the rim. }
+      depth_mm: { value: null, unit: mm, note: Not published. }
+      length_mm: *len
+    frame: { at: "Upper edge of the top basket, middle of the other long side", z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *rim
+  - name: mesh_top
+    component: baskets
+    type: wire_mesh
+    gender: neutral
+    params: { wire_d_mm: { value: null, unit: mm }, pitch_mm: { value: null, unit: mm } }
+    frame: { at: Centre of the top basket floor, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &meshfloor { <<: *ch, location: description mentions mesh shelves }
+  - name: mesh_bottom
+    component: baskets
+    type: wire_mesh
+    gender: neutral
+    params: { wire_d_mm: { value: null, unit: mm }, pitch_mm: { value: null, unit: mm } }
+    frame: { at: Centre of the lowest basket floor, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *meshfloor
+  - name: upright_left
+    component: uprights
+    type: tube_round
+    gender: male
+    count: 2
+    params:
+      od_mm: *od
+      wall_mm: { value: null, unit: mm }
+      length_mm: { value: null, unit: mm }
+    frame: { at: "Tube pair at the left end, half way up", z_axis: [-1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: &tubes { <<: *manual, location: "page 4, steps 1 and 2: two pairs of round tubes" }
+  - name: upright_right
+    component: uprights
+    type: tube_round
+    gender: male
+    count: 2
+    params:
+      od_mm: *od
+      wall_mm: { value: null, unit: mm }
+      length_mm: { value: null, unit: mm }
+    frame: { at: "Tube pair at the right end, half way up", z_axis: [1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: *tubes
+  - name: caster_thread
+    component: casters
+    type: thread
+    gender: male
+    count: 4
+    params:
+      designation: { value: null, note: Drawn as a threaded stem; the size is not printed. }
+      length_mm: { value: null, unit: mm }
+    frame: { at: Threaded hole in the base tube above a caster, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    access: after_disassembly
+    basis: manufacturer
+    source: { <<: *manual, location: "pages 3, 7 and 8" }
+
+modifiable_zones:
+  - component: baskets
+    operation: clamp
+    region: Rim of the top basket, all around
+    allowed: "yes"
+    basis: precedent
+    source: &xle
+      url: https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/assemble.html
+      title: XLeRobot documentation, Assembly
+      kind: repository
+      retrieved: 2026-12-15
+      location: arms clamped to the top basket
+  - component: baskets
+    operation: drill
+    region: Solid side walls of the baskets
+    allowed: unknown
+    basis: inferred
+    source: *rim
+    note: Sheet thickness is not published. Drilling also breaks the paint, so bare steel can rust.
+hazards: []
+missing:
+  - Net mass (only the package mass is published).
+  - Tube diameter and wall from a maker or a measurement; the 30 mm here is an estimate.
+  - Basket rim thickness, mesh wire and pitch.
+  - Caster stem thread and wheel diameter.
