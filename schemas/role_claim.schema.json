@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_evaluated"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicate",
+        "status"
+      ],
+      "title": "Check",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Written by the build only.",
+  "properties": {
+    "allowed_use": {
+      "anyOf": [
+        {
+          "enum": [
+            "envelope",
+            "light_structural",
+            "structural",
+            "not_allowed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Allowed Use"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "component": {
+      "title": "Component",
+      "type": "string"
+    },
+    "conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "derated_load": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Derated Load"
+    },
+    "level_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Level Reasons",
+      "type": "array"
+    },
+    "needs_adapter": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Needs Adapter",
+      "type": "array"
+    },
+    "precedents": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Precedents",
+      "type": "array"
+    },
+    "role": {
+      "title": "Role",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "not_evaluated"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "role",
+    "component",
+    "status",
+    "checks",
+    "allowed_use",
+    "level_reasons",
+    "conditions",
+    "needs_adapter",
+    "precedents",
+    "unknowns"
+  ],
+  "title": "RoleClaim",
+  "type": "object"
+}

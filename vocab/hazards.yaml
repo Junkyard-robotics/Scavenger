@@ -1,0 +1,10 @@
+# Hazards (doc 01 section 3, doc 04 section 5). `blocks_opening`: no role may
+# need the tagged component opened, and no instructions for opening it are given.
+schema_version: 1.0.0
+hazards:
+  - { id: battery_lithium, label: Lithium battery, blocks_opening: true, excluded: true, note: Do not open or reuse the pack. Fire risk. }
+  - { id: mains_voltage, label: Mains voltage, blocks_opening: true, excluded: true, note: Shock risk. The mains part is out of scope. }
+  - { id: pressurised, label: Pressurised part, blocks_opening: true, excluded: true, note: Stored energy. Never proposed for any role. }
+  - { id: sharp_edge_after_cut, label: Sharp edge after cutting, blocks_opening: false, excluded: false, note: Cut metal leaves sharp edges. }
+  - { id: stored_spring_energy, label: Stored spring energy, blocks_opening: true, excluded: false, note: A wound spring releases suddenly if its case is opened. }
+  - { id: unknown_plastic_fumes, label: Fumes if heated, blocks_opening: false, excluded: false, note: Heating the plastic may release harmful fumes. }

@@ -1,0 +1,132 @@
+# Materials. `class` follows doc 02 section 3; `compliant` means soft enough to
+# act as a cushion or tread. Density is a range in kg/m3 read from the source
+# given; null means no source was read, and the mass check is then not evaluated.
+schema_version: 1.0.0
+materials:
+  - id: steel
+    label: Steel
+    class: metal
+    compliant: false
+    density_kg_m3: [7850, 7850]
+    source: { url: "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html", title: "Metals and alloys: densities, The Engineering ToolBox", retrieved: 2026-12-15, location: "Steel: 7850 kg/m3" }
+  - id: stainless_steel
+    label: Stainless steel
+    class: metal
+    compliant: false
+    density_kg_m3: [7480, 8000]
+    source: { url: "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html", title: "Metals and alloys: densities, The Engineering ToolBox", retrieved: 2026-12-15, location: "Stainless Steel: 7480 - 8000 kg/m3" }
+  - id: bearing_steel
+    label: Bearing steel
+    class: metal
+    compliant: false
+    density_kg_m3: null
+  - id: aluminium
+    label: Aluminium alloy
+    class: metal
+    compliant: false
+    density_kg_m3: [2720, 2720]
+    source: { url: "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html", title: "Metals and alloys: densities, The Engineering ToolBox", retrieved: 2026-12-15, location: "Aluminum alloy - 6061: 2720 kg/m3" }
+  - id: cast_iron
+    label: Cast iron
+    class: metal
+    compliant: false
+    density_kg_m3: [6800, 7800]
+    source: { url: "https://www.engineeringtoolbox.com/metal-alloys-densities-d_50.html", title: "Metals and alloys: densities, The Engineering ToolBox", retrieved: 2026-12-15, location: "Cast iron: 6800 - 7800 kg/m3" }
+  - id: zinc_alloy
+    label: Zinc alloy
+    class: metal
+    compliant: false
+    density_kg_m3: null
+  - id: pp
+    label: Polypropylene
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [905, 905]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "PP: 0.905 g/cm3" }
+  - id: pe_hd
+    label: High-density polyethylene
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [959, 959]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "HDPE: 0.959 g/cm3" }
+  - id: pc
+    label: Polycarbonate
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [1200, 1200]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "PC: 1.20 g/cm3" }
+  - id: abs
+    label: ABS
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [1024, 1052]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "ABS grades: 1.024 and 1.052 g/cm3" }
+  - id: pvc_u
+    label: Unplasticised PVC
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [1384, 1384]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "PVC: 1.384 g/cm3" }
+  - id: nylon
+    label: Nylon (polyamide)
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: [1135, 1163]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "Nylon 6/6 extruded 1.135, Nylon 6 cast 1.163 g/cm3" }
+  - id: pet
+    label: PET
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: null
+  - id: plastic_unspecified
+    label: Plastic, type not stated
+    class: engineering_plastic
+    compliant: false
+    density_kg_m3: null
+  - id: polyurethane
+    label: Polyurethane elastomer
+    class: elastomer
+    compliant: true
+    density_kg_m3: [1052, 1052]
+    source: { url: "https://amesweb.info/Materials/Density-of-Plastics.aspx", title: "Density of Plastics and Polymers, AmesWeb", retrieved: 2026-12-15, location: "Polyurethane: 1.052 g/cm3" }
+  - id: rubber
+    label: Rubber
+    class: elastomer
+    compliant: true
+    density_kg_m3: [1100, 1100]
+    source: { url: "https://amesweb.info/Materials/Density-Materials.aspx", title: "Density of Materials, AmesWeb", retrieved: 2026-12-15, location: "Rubber, soft: 1100 kg/m3" }
+  - id: eva_foam
+    label: EVA foam
+    class: foam
+    compliant: true
+    density_kg_m3: null
+  - id: eps_foam
+    label: Expanded polystyrene foam
+    class: foam
+    compliant: false
+    density_kg_m3: null
+  - id: particleboard
+    label: Particleboard
+    class: wood_composite
+    compliant: false
+    density_kg_m3: null
+  - id: fibreboard
+    label: Fibreboard
+    class: wood_composite
+    compliant: false
+    density_kg_m3: null
+  - id: plywood_maple
+    label: Maple plywood
+    class: wood_composite
+    compliant: false
+    density_kg_m3: null
+  - id: wood
+    label: Solid wood
+    class: wood_composite
+    compliant: false
+    density_kg_m3: null
+  - id: bamboo
+    label: Bamboo
+    class: wood_composite
+    compliant: false
+    density_kg_m3: null

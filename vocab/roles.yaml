@@ -1,0 +1,265 @@
+# Robot roles (doc 02). A role attaches to a component. Predicates are functions
+# in src/scavenger/roles/predicates.py; a role passes only when every required
+# one passes. `mount_ports`: port types through which the role is connected.
+schema_version: 1.0.0
+roles:
+  - id: drive_wheel
+    label: Drive wheel
+    group: mechanical
+    definition: Wheel turned by a motor.
+    required: [rotational_symmetry, hub_port_present, tread_material_known, diameter_known]
+    supporting: [rolling_tread]
+    realizes: [mobility.differential_drive]
+    robot_port: shaft_d
+    unknowns: [grip on wet floor, wear life, torque the hub can take]
+    aliases: [wheel, driven wheel, something that rolls, powered wheel, tyre, traction]
+  - id: idler_wheel
+    label: Idler wheel
+    group: mechanical
+    definition: Free-rolling wheel on a fixed axle.
+    required: [rotational_symmetry, rolling_tread, bearing_or_bore_port_present]
+    supporting: [diameter_known]
+    realizes: []
+    robot_port: shaft_round
+    unknowns: [rolling resistance, wear life]
+    aliases: [free wheel, support wheel, roller, something that rolls, passive wheel]
+  - id: caster
+    label: Caster
+    group: mechanical
+    definition: Self-steering support wheel.
+    required: [swivel_axis_offset, mount_port_present]
+    supporting: [diameter_known]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [shimmy at speed, swivel friction]
+    aliases: [castor, swivel wheel, something that rolls, steering support wheel]
+  - id: hub_motor_wheel
+    label: Hub-motor wheel
+    group: mechanical
+    definition: Wheel with its motor inside.
+    required: [rotational_symmetry, motor_class_known, axle_port_present, hazard_check]
+    supporting: [diameter_known]
+    realizes: [mobility.differential_drive]
+    robot_port: shaft_round
+    unknowns: [torque constant, heat at stall]
+    aliases: [in-wheel motor, hub motor, motor wheel, hoverboard wheel]
+  - id: mobile_base
+    label: Mobile base
+    group: mechanical
+    definition: Complete driving platform kept intact.
+    required: [two_driven_wheels, control_interface_documented, hazard_check]
+    supporting: [footprint_known]
+    realizes: [mobility.differential_drive]
+    robot_port: bolt_pattern
+    unknowns: [payload on top, battery condition]
+    aliases: [robot base, driving platform, rover base, something that rolls, moving platform]
+  - id: revolute_bearing
+    label: Bearing
+    group: mechanical
+    definition: Supports a rotating shaft.
+    required: [inner_race_and_outer_race, bearing_diameters_known, rating_published]
+    supporting: []
+    realizes: [coupling_guide.ball_bearing]
+    robot_port: bearing_seat
+    unknowns: [internal clearance of a used unit]
+    aliases: [bearing, ball bearing, shaft support, spin freely]
+  - id: turntable
+    label: Turntable
+    group: mechanical
+    definition: Large-diameter rotation under axial load.
+    required: [two_coaxial_rings, mount_ports_on_both_members]
+    supporting: [rating_published]
+    realizes: [coupling_guide.ball_bearing]
+    robot_port: bolt_pattern
+    unknowns: [wobble, friction, behaviour under tilting load]
+    aliases: [rotating platform, lazy susan, yaw base, spin a platform, rotating base, turn table]
+  - id: prismatic_guide
+    label: Linear guide
+    group: mechanical
+    definition: Straight-line sliding.
+    required: [sliding_axis, travel_known, mount_ports_on_both_members]
+    supporting: [rating_published]
+    realizes: [coupling_guide.linear_guide, linkage.sliding_joint]
+    robot_port: bolt_pattern
+    unknowns: [side play, stiffness when extended]
+    aliases: [slide, linear slide, slide up and down, rail, drawer slide, telescoping guide, lift]
+  - id: hinge_joint
+    label: Hinge
+    group: mechanical
+    definition: Rotation about one axis, limited range.
+    required: [single_rotation_axis, mount_ports_on_both_members]
+    supporting: [rating_published]
+    realizes: [linkage.pin_joint]
+    robot_port: bolt_pattern
+    unknowns: [pin play]
+    aliases: [hinge, folding joint, flap, lid joint, door]
+  - id: lockable_pivot
+    label: Lockable pivot
+    group: mechanical
+    definition: Pivot that can be clamped at an angle.
+    required: [pivot_axis, clamp_present]
+    supporting: [mount_port_present]
+    realizes: [linkage.pin_joint]
+    robot_port: bolt_pattern
+    unknowns: [holding torque]
+    aliases: [adjustable pivot, sensor tilt mount, camera mount, ball head, aim a sensor, tilt]
+  - id: balanced_arm
+    label: Balanced arm
+    group: mechanical
+    definition: Linkage that carries its own weight by springs.
+    required: [closed_linkage, spring_present]
+    supporting: [mount_port_present]
+    realizes: [arm.gravity_balanced_arm, linkage.parallelogram]
+    robot_port: bolt_pattern
+    unknowns: [spring force, joint friction, payload at the tip]
+    aliases: [spring arm, counterbalanced arm, desk lamp arm, gravity compensation, robot arm, reach]
+  - id: chain_drive
+    label: Chain drive
+    group: mechanical
+    definition: Power by chain and sprockets.
+    required: [chain_and_sprocket, chain_pitch_known, sprocket_teeth_known]
+    supporting: []
+    realizes: [flexible_drive.chain_drive]
+    robot_port: shaft_d
+    unknowns: [stretch of a used chain]
+    aliases: [chain, sprocket, chain and sprocket, transmit torque over a distance]
+  - id: tendon_drive
+    label: Tendon drive
+    group: mechanical
+    definition: Pull force through a sheathed cable.
+    required: [sheathed_cable, cable_diameters_known, cable_ends_identified]
+    supporting: []
+    realizes: [flexible_drive.bowden_cable]
+    robot_port: cable_anchor
+    unknowns: [friction in bends, cable stretch]
+    aliases: [bowden, bowden cable, pull cable, remote actuation, tendon, finger actuation]
+  - id: gearmotor
+    label: Gearmotor
+    group: mechanical
+    definition: Motor with reduction, output shaft accessible.
+    required: [motor_and_reduction, output_port_present, motor_class_known, hazard_check]
+    supporting: []
+    realizes: [gear.compound_train]
+    robot_port: shaft_d
+    unknowns: [torque-speed curve, duty cycle]
+    aliases: [geared motor, actuator, joint motor, drive motor, high torque motor, winch motor]
+  - id: linear_axis
+    label: Powered linear axis
+    group: mechanical
+    definition: Powered straight-line carriage.
+    required: [guide_drive_and_motor, travel_known, motor_class_known]
+    supporting: [hazard_check]
+    realizes: [flexible_drive.belt_drive_open]
+    robot_port: bolt_pattern
+    unknowns: [positioning error, speed, carriage load]
+    aliases: [linear actuator, belt axis, slide up and down, gantry axis, plotter axis, motorised slide]
+  - id: spring_element
+    label: Spring element
+    group: mechanical
+    definition: Stores and returns energy.
+    required: [spring_present, spring_type_identified, stroke_known]
+    supporting: []
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [force over the stroke, fatigue life]
+    aliases: [spring, retractor, return spring, tape spring, extend and retract, energy storage]
+  - id: chassis_frame
+    label: Chassis
+    group: structural
+    definition: Main load-carrying body.
+    required: [closed_frame_or_shell, footprint_known, rating_published, three_mount_ports]
+    supporting: [material_known]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [stiffness, tipping limit with an arm extended]
+    aliases: [chassis, frame, robot body, rover body, main structure, carry the robot]
+  - id: platform_plate
+    label: Platform plate
+    group: structural
+    definition: Flat surface carrying parts.
+    required: [flat_face_size_known, thickness_known, material_known]
+    supporting: [rating_published]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [deflection under load]
+    aliases: [plate, deck, base plate, platform, flat surface, mounting plate]
+  - id: frame_member
+    label: Frame member
+    group: structural
+    definition: Straight beam or tube.
+    required: [constant_section, section_known, material_known]
+    supporting: [length_known]
+    realizes: []
+    robot_port: tube_clamp
+    unknowns: [bending strength, buckling length]
+    aliases: [beam, tube, strut, leg, bar, link, pipe]
+  - id: mast
+    label: Mast
+    group: structural
+    definition: Vertical member holding a sensor or arm.
+    required: [upright_member, length_known, base_mount_port, top_mount_port]
+    supporting: [material_known]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [sway, holding force of the locks]
+    aliases: [pole, sensor mast, camera pole, post, raise a camera, tripod]
+  - id: mounting_grid
+    label: Mounting grid
+    group: structural
+    definition: Plate with a regular hole pattern.
+    required: [hole_grid_present, hole_pitch_and_size_known, grid_extent_known]
+    supporting: [material_known]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [pull-out load of a clip]
+    aliases: [pegboard, hole grid, perforated plate, breadboard plate, mount electronics]
+  - id: protective_shell
+    label: Protective shell
+    group: envelope
+    definition: Curved cover that takes impacts.
+    required: [thin_walled, curved_shell, interior_volume_known, impact_standard_or_material_known]
+    supporting: [mount_port_present]
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [condition after an earlier impact]
+    aliases: [cover, skin, body, shell, head shell, impact cover, helmet]
+  - id: enclosure
+    label: Enclosure
+    group: envelope
+    definition: Closed box for electronics.
+    required: [closed_box, interior_dimensions_known, opening_identified, material_known]
+    supporting: []
+    realizes: []
+    robot_port: bolt_pattern
+    unknowns: [heat removal, water entry]
+    aliases: [box, case, housing, electronics box, container, crate]
+  - id: dome_cover
+    label: Dome cover
+    group: envelope
+    definition: Revolved cover for sensors or joints.
+    required: [rotational_symmetry, hollow_revolved, diameter_known, depth_known]
+    supporting: [material_known]
+    realizes: []
+    robot_port: rim_clip
+    unknowns: [radio and optical transmission]
+    aliases: [dome, cover, round cover, bowl, droid head, skin]
+  - id: bumper
+    label: Bumper
+    group: envelope
+    definition: Soft edge that absorbs contact.
+    required: [compliant_material, thickness_known]
+    supporting: []
+    realizes: []
+    robot_port: flat_face
+    unknowns: [energy absorbed, ageing]
+    aliases: [bumper, padding, soft edge, cushion, foam]
+  - id: foot_pad
+    label: Foot pad
+    group: envelope
+    definition: Contact pad under a leg or base.
+    required: [compliant_material, contact_area_known]
+    supporting: [thickness_known]
+    realizes: []
+    robot_port: flat_face
+    unknowns: [grip, wear]
+    aliases: [foot, sole, grip pad, foot sole, leg pad]

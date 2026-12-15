@@ -1,0 +1,298 @@
+# Port types: a superset of the Junkyard library vocabulary (PRD V5, doc 03).
+# The first 15 are copied unchanged from Junkyard-library vocab/ports.yaml at
+# the commit pinned in vocab/junkyard_library.yaml; the rest are new here.
+# The only extension to an existing type is the longer `screw` list of
+# bolt_pattern (doc 03 section 3); `added_enum` marks what was added.
+#
+# mates_with lists types (absent = same type). gender_rule: opposite, same, any.
+# match_keys must agree: exact for text and counts, within 0.1 mm for lengths.
+# `range_key: {a: b}` means: value a of one side lies inside range b of the other.
+schema_version: 1.0.0
+ports:
+  - type: servo_horn_spline
+    defined_by: junkyard-library
+    description: Servo output spline, or a bore that fits onto one.
+    params: { spline_teeth: int, spline_od_mm: float }
+    mates_with: servo_horn_spline
+    gender_rule: opposite
+    match_keys: [spline_teeth]
+
+  - type: servo_body_mount
+    defined_by: junkyard-library
+    description: Hobby servo body held by its mounting tabs.
+    params:
+      servo_class: actuator_class
+      body_l_mm: float
+      body_w_mm: float
+      tab_hole_pitch_mm: float
+      tab_hole_d_mm: float
+    gender_rule: opposite
+    match_keys: [servo_class]
+
+  - type: nema17_face
+    defined_by: junkyard-library
+    description: Front face of a NEMA 17 stepper (bolt pattern, pilot boss and shaft), or a plate that bolts to it.
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: nema14_face
+    defined_by: junkyard-library
+    description: Front face of a NEMA 14 stepper, or a plate that bolts to it.
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: n20_face
+    defined_by: junkyard-library
+    description: Gearbox face and output shaft of an N20 gearmotor, or a clamp that holds it.
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: shaft_round
+    defined_by: junkyard-library
+    description: Plain round shaft (male) or bore that receives it (female).
+    params: { diameter_mm: float, length_mm: float }
+    gender_rule: opposite
+    match_keys: [diameter_mm]
+
+  - type: shaft_d
+    defined_by: junkyard-library
+    description: D-profile shaft with one flat (male) or matching bore (female).
+    params: { diameter_mm: float, flat_depth_mm: float }
+    gender_rule: opposite
+    match_keys: [diameter_mm]
+
+  - type: bearing_seat
+    defined_by: junkyard-library
+    description: Outer race of a bearing (male) or the pocket it presses into (female).
+    params: { od_mm: float, width_mm: float }
+    gender_rule: opposite
+    match_keys: [od_mm, width_mm]
+
+  - type: bolt_pattern
+    defined_by: junkyard-library
+    description: Pattern of screw holes; two patterns bolt together when they agree.
+    params:
+      screw: enum[M2,M2.5,M3,M4,M5,M6,M8,wood_3.5,wood_4,wood_5]
+      count: int
+      pitch_x_mm: float
+      pitch_y_mm: float
+    gender_rule: any
+    match_keys: [screw, count, pitch_x_mm, pitch_y_mm]
+    added_enum: { screw: [M6, M8, wood_3.5, wood_4, wood_5] }
+
+  - type: finger_mount_m3_pair
+    defined_by: junkyard-library
+    description: Two M3 holes that interchangeable fingers or jaws bolt onto.
+    params: { spacing_mm: float }
+    gender_rule: opposite
+    match_keys: [spacing_mm]
+
+  - type: pin_bore
+    defined_by: junkyard-library
+    description: Pin (male) or bore for a pin (female), for pivots and dowels.
+    params: { diameter_mm: float }
+    gender_rule: opposite
+    match_keys: [diameter_mm]
+
+  - type: gt2_belt_clamp
+    defined_by: junkyard-library
+    description: GT2 belt end (male) or the toothed clamp that anchors it (female).
+    params: { belt_width_mm: float }
+    gender_rule: opposite
+    match_keys: [belt_width_mm]
+
+  - type: extrusion_2020_slot
+    defined_by: junkyard-library
+    description: T-slot of a 2020 aluminum extrusion, or a part that fastens into it.
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: rod_8mm
+    defined_by: junkyard-library
+    description: 8 mm smooth rod (male) or a clamp, bushing or bearing that receives it (female).
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: leadscrew_t8_nut
+    defined_by: junkyard-library
+    description: T8 lead screw nut flange (male) or the carriage seat that holds it (female).
+    params: {}
+    gender_rule: opposite
+    match_keys: []
+
+  - type: tube_round
+    defined_by: scavenger
+    description: Round tube or bar that a clamp or socket grips.
+    params: { od_mm: float, wall_mm: float, length_mm: float }
+    mates_with: [tube_clamp, tube_socket]
+    gender_rule: any
+    match_keys: []
+
+  - type: tube_socket
+    defined_by: scavenger
+    description: Socket that receives a round tube.
+    params: { id_mm: float, depth_mm: float }
+    mates_with: [tube_round]
+    gender_rule: any
+    match_keys: []
+
+  - type: tube_clamp
+    defined_by: scavenger
+    description: Two halves that close around a round tube.
+    params: { od_range_mm: range }
+    mates_with: [tube_round]
+    gender_rule: any
+    match_keys: []
+    range_key: { od_mm: od_range_mm }
+
+  - type: thread
+    defined_by: scavenger
+    description: Screw thread, male or female.
+    params: { designation: str, length_mm: float }
+    mates_with: [thread]
+    gender_rule: opposite
+    match_keys: [designation]
+
+  - type: hole_grid
+    defined_by: scavenger
+    description: Regular grid of holes or slots.
+    params: { pitch_x_mm: float, pitch_y_mm: float, hole_d_mm: float, rows: int, cols: int }
+    mates_with: [bolt_pattern]
+    gender_rule: any
+    match_keys: []
+
+  - type: flat_face
+    defined_by: scavenger
+    description: Flat face that takes a made port.
+    params: { w_mm: float, h_mm: float, thickness_mm: float, material: str }
+    mates_with: []
+    gender_rule: any
+    match_keys: []
+
+  - type: edge_lip
+    defined_by: scavenger
+    description: Free edge of a sheet or rim.
+    params: { thickness_mm: float, depth_mm: float, length_mm: float }
+    mates_with: [edge_clamp]
+    gender_rule: any
+    match_keys: []
+
+  - type: edge_clamp
+    defined_by: scavenger
+    description: Jaw that closes on an edge with a screw.
+    params: { thickness_range_mm: range }
+    mates_with: [edge_lip]
+    gender_rule: any
+    match_keys: []
+    range_key: { thickness_mm: thickness_range_mm }
+
+  - type: wire_mesh
+    defined_by: scavenger
+    description: Grid of wires.
+    params: { wire_d_mm: float, pitch_mm: float }
+    mates_with: [mesh_clip]
+    gender_rule: any
+    match_keys: []
+
+  - type: mesh_clip
+    defined_by: scavenger
+    description: Clip that snaps over the wires of a mesh.
+    params: { wire_d_range_mm: range, pitch_mm: float }
+    mates_with: [wire_mesh]
+    gender_rule: any
+    match_keys: [pitch_mm]
+    range_key: { wire_d_mm: wire_d_range_mm }
+
+  - type: axle_through
+    defined_by: scavenger
+    description: Bore or hub that an axle passes through.
+    params: { axle_d_mm: float, hub_width_mm: float }
+    mates_with: [shaft_round, thread, dropout_slot]
+    gender_rule: any
+    match_keys: []
+
+  - type: dropout_slot
+    defined_by: scavenger
+    description: Open slot that holds a wheel axle.
+    params: { slot_w_mm: float, spacing_mm: float }
+    mates_with: [axle_through]
+    gender_rule: any
+    match_keys: []
+
+  - type: prong_mount_3
+    defined_by: scavenger
+    description: Interleaved prongs of an action-camera mount, with a cross bolt.
+    params: { pitch_mm: float, bolt_d_mm: float }
+    mates_with: [prong_mount_3]
+    gender_rule: opposite
+    match_keys: [pitch_mm, bolt_d_mm]
+
+  - type: plate_slotted
+    defined_by: scavenger
+    description: Plate with slotted holes.
+    params: { slot_l_mm: float, slot_w_mm: float, pitch_mm: float }
+    mates_with: [bolt_pattern]
+    gender_rule: any
+    match_keys: []
+
+  - type: shell_rim
+    defined_by: scavenger
+    description: Free edge of a curved shell.
+    params: { perimeter_path: str, thickness_mm: float }
+    mates_with: [rim_clip]
+    gender_rule: any
+    match_keys: []
+
+  - type: rim_clip
+    defined_by: scavenger
+    description: Clip that grips the edge of a shell.
+    params: { thickness_range_mm: range }
+    mates_with: [shell_rim]
+    gender_rule: any
+    match_keys: []
+    range_key: { thickness_mm: thickness_range_mm }
+
+  - type: strap_slot
+    defined_by: scavenger
+    description: Slot or opening that a strap passes through.
+    params: { slot_w_mm: float, slot_l_mm: float }
+    mates_with: [strap]
+    gender_rule: any
+    match_keys: []
+
+  - type: strap
+    defined_by: scavenger
+    description: Strap or strap-shaped tab that passes through a slot.
+    params: { width_mm: float, thickness_mm: float }
+    mates_with: [strap_slot]
+    gender_rule: any
+    match_keys: []
+
+  - type: cable_end
+    defined_by: scavenger
+    description: End of a sheathed cable.
+    params: { cable_d_mm: float, housing_d_mm: float, nipple_type: str }
+    mates_with: [cable_anchor]
+    gender_rule: any
+    match_keys: []
+
+  - type: cable_anchor
+    defined_by: scavenger
+    description: Seat that holds a cable end or its housing.
+    params: { cable_d_mm: float, housing_d_mm: float }
+    mates_with: [cable_end]
+    gender_rule: any
+    match_keys: [housing_d_mm]
+
+  - type: chain_engage
+    defined_by: scavenger
+    description: Chain, or the teeth that engage it.
+    params: { pitch_mm: float, teeth: int }
+    mates_with: [chain_engage]
+    gender_rule: opposite
+    match_keys: [pitch_mm]
