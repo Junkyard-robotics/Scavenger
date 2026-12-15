@@ -1,0 +1,13 @@
+Scavenger data, documentation and renders are licensed under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+This covers: object records and READMEs (objects/), transformations, wanted
+entries, vocabularies (vocab/), documentation (docs/), generated schemas,
+catalog outputs, and rendered images and models. Source code is licensed
+separately under Apache-2.0 (see LICENSE).
+
+Product and brand names are used only to say what an object is. No maker
+endorses this project.
+
+Attribution: "Scavenger contributors, https://github.com/Junkyard-robotics/Scavenger"

@@ -1,0 +1,12 @@
+# Policy constants (PRD V4, V9; doc 04). The only place they are defined: the
+# code reads them from here and shows them wherever they are applied (S14).
+schema_version: 1.0.0
+dynamic_derating_factor:
+  value: 3
+  status: provisional
+  meaning: usable load in a moving robot = published static rating / factor
+mass_tolerance_fraction:
+  value: 0.15
+  status: provisional
+  meaning: allowed gap between the mass computed from geometry and the published mass
+regions: [CH, DE]

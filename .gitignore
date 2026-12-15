@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+.DS_Store
+.cache/
+node_modules/
+web/.astro/
+web/dist/
+web/public/
+web/src/styles/tokens.css
+web/screenshots/
