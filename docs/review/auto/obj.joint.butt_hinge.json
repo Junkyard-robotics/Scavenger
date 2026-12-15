@@ -1,0 +1,114 @@
+{
+ "id": "obj.joint.butt_hinge",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 50,
+   "in_source": "row GN 136-ST-50-50-B: l1 50 and l2 50 (square)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.open_width_mm",
+   "recorded": 50,
+   "in_source": "l1 = 50",
+   "pass": true,
+   "note": "Which of l1 and l2 is along the pin cannot be told from the text table; both are 50."
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": 2,
+   "in_source": "s = 2",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.knuckle_d_mm",
+   "recorded": 6,
+   "in_source": "d1 = 6",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.hole_d_mm",
+   "recorded": 5.2,
+   "in_source": "d2 = 5.2 (type B)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": 62,
+   "in_source": "weight column 62 for the row",
+   "pass": true,
+   "note": "Unit not printed in the text extract; computed solid mass is about 46 g, so 62 g is plausible but not matched by the geometry."
+  },
+  {
+   "path": "ratings.load_radial_open_kg",
+   "recorded": 203.9,
+   "in_source": "FR0 2000 N for -ST-50-50-*; 2000/9.80665 = 203.94",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_radial_90deg_kg",
+   "recorded": 101.9,
+   "in_source": "FR90 1000 N; 1000/9.80665 = 101.97, which rounds to 102.0",
+   "pass": true,
+   "note": "Truncated, not rounded; difference 0.1 kg, minor."
+  },
+  {
+   "path": "ratings.load_axial_kg",
+   "recorded": 254.9,
+   "in_source": "FA 2500 N; 254.93",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.pin",
+   "recorded": "stainless_steel",
+   "in_source": "Hinge pin stainless steel AISI 304 for ST, riveted; leaves steel ST zinc plated",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.hole_rows_open_mm",
+   "recorded": 30,
+   "in_source": "m1 = 30; m2 = 30",
+   "pass": true,
+   "note": "Meaning of m1 versus m2 depends on the drawing, not readable in text."
+  },
+  {
+   "path": "properties.rotation_range_deg",
+   "recorded": 180,
+   "in_source": "no '180' in the text extract; drawing not readable",
+   "pass": null,
+   "note": "Source graphic not checkable here."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Two-hole patterns on each leaf, neutral gender, z normal to the leaf face. Pitch 30 mm along pin is consistent with the table."
+ },
+ "roles": {
+  "pass": true,
+  "note": "hinge_joint pass with light_structural is reasonable; the maker's loads are non-binding and the record says so."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list is acceptable; pinch between leaves and sharp sheet edges are not in the vocabulary except sharp_edge_after_cut, which applies only to cutting."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own wording, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "load_radial_90deg_kg 101.9 should round to 102.0; optional fix.",
+  "180 degree range could not be checked in text; the drawing needs a human look.",
+  "The two hole-position values rely on one maker only; the record says so."
+ ]
+}

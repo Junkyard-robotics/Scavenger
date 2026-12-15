@@ -1,0 +1,387 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "interpretation": {
+  "asked": "something that rolls",
+  "roles": [
+   "drive_wheel",
+   "idler_wheel",
+   "caster",
+   "mobile_base"
+  ],
+  "how": "alias: something that rolls"
+ },
+ "constraints": {},
+ "order": "allowed-use level, then your preferences, then fewest unknowns, then id",
+ "total": 8,
+ "results": [
+  {
+   "id": "obj.wheel.inline_84mm",
+   "name": "Inline skate wheel, 84 mm",
+   "kind": "standard_part",
+   "component": "wheel",
+   "role": "idler_wheel",
+   "status": "pass",
+   "allowed_use": "light_structural",
+   "price_band": "under_10",
+   "checks": [],
+   "conditions": [
+    "State the mass it will carry; keep to low speed."
+   ],
+   "adapters_needed": [
+    {
+     "from": "axle",
+     "from_type": "axle_through",
+     "to_type": "shaft_round"
+    },
+    {
+     "from": "seat_left",
+     "from_type": "bearing_seat",
+     "to_type": "shaft_round"
+    },
+    {
+     "from": "seat_right",
+     "from_type": "bearing_seat",
+     "to_type": "shaft_round"
+    }
+   ],
+   "precedents": [
+    "tr.skater_inline_wheels"
+   ],
+   "hazards": [],
+   "unknowns": [
+    "rolling resistance",
+    "wear life"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.wheel.inline_84mm.png"
+  },
+  {
+   "id": "obj.wheel.bicycle_wheel_622",
+   "name": "Bicycle front wheel, 622 mm rim (700C)",
+   "kind": "standard_part",
+   "component": "wheel",
+   "role": "idler_wheel",
+   "status": "pass",
+   "allowed_use": "light_structural",
+   "price_band": null,
+   "checks": [],
+   "conditions": [
+    "State the mass it will carry; keep to low speed."
+   ],
+   "adapters_needed": [
+    {
+     "from": "axle",
+     "from_type": "axle_through",
+     "to_type": "shaft_round"
+    }
+   ],
+   "precedents": [],
+   "hazards": [],
+   "unknowns": [
+    "archetype_params.outer_diameter_mm",
+    "rolling resistance",
+    "wear life"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.wheel.bicycle_wheel_622.png"
+  },
+  {
+   "id": "obj.wheel.inline_84mm",
+   "name": "Inline skate wheel, 84 mm",
+   "kind": "standard_part",
+   "component": "wheel",
+   "role": "drive_wheel",
+   "status": "pass",
+   "allowed_use": "light_structural",
+   "price_band": "under_10",
+   "checks": [],
+   "conditions": [
+    "State the mass it will carry; keep to low speed."
+   ],
+   "adapters_needed": [
+    {
+     "from": "axle",
+     "from_type": "axle_through",
+     "to_type": "shaft_d"
+    },
+    {
+     "from": "seat_left",
+     "from_type": "bearing_seat",
+     "to_type": "shaft_d"
+    },
+    {
+     "from": "seat_right",
+     "from_type": "bearing_seat",
+     "to_type": "shaft_d"
+    }
+   ],
+   "precedents": [
+    "tr.skate_wheel_gearmotor_hub"
+   ],
+   "hazards": [],
+   "unknowns": [
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.wheel.inline_84mm.png"
+  },
+  {
+   "id": "obj.motor.robot_vacuum_base",
+   "name": "Robot vacuum base",
+   "kind": "class",
+   "component": "base",
+   "role": "mobile_base",
+   "status": "pass",
+   "allowed_use": "envelope",
+   "price_band": null,
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [],
+   "precedents": [
+    "tr.turtlebot4_create3"
+   ],
+   "hazards": [
+    "battery_lithium",
+    "mains_voltage"
+   ],
+   "unknowns": [
+    "payload on top",
+    "battery condition"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.motor.robot_vacuum_base.png"
+  },
+  {
+   "id": "obj.wheel.skateboard_truck",
+   "name": "Skateboard truck with two wheels",
+   "kind": "standard_part",
+   "component": "wheels",
+   "role": "idler_wheel",
+   "status": "pass",
+   "allowed_use": "envelope",
+   "price_band": "30_to_100",
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [],
+   "precedents": [
+    "tr.robotic_skateboard_wheels"
+   ],
+   "hazards": [
+    "sharp_edge_after_cut"
+   ],
+   "unknowns": [
+    "rolling resistance",
+    "wear life"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.wheel.skateboard_truck.png"
+  },
+  {
+   "id": "obj.motor.hoverboard_hub_motor",
+   "name": "Hoverboard hub-motor wheel, 6.5 inch",
+   "kind": "class",
+   "component": "hub_motor",
+   "role": "drive_wheel",
+   "status": "pass",
+   "allowed_use": "envelope",
+   "price_band": "over_100",
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [
+    {
+     "from": "axle",
+     "from_type": "shaft_round",
+     "to_type": "shaft_d"
+    }
+   ],
+   "precedents": [],
+   "hazards": [
+    "battery_lithium"
+   ],
+   "unknowns": [
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.motor.hoverboard_hub_motor.png"
+  },
+  {
+   "id": "obj.structure.ikea_raskog",
+   "name": "IKEA RÅSKOG trolley, 35 x 45 x 77 cm",
+   "kind": "sku",
+   "component": "casters",
+   "role": "caster",
+   "status": "pass",
+   "allowed_use": "envelope",
+   "price_band": "30_to_100",
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [],
+   "precedents": [
+    "tr.xlerobot_casters"
+   ],
+   "hazards": [],
+   "unknowns": [
+    "archetype_params.caster_d_mm",
+    "shimmy at speed",
+    "swivel friction"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.structure.ikea_raskog.png"
+  },
+  {
+   "id": "obj.wheel.skateboard_truck",
+   "name": "Skateboard truck with two wheels",
+   "kind": "standard_part",
+   "component": "wheels",
+   "role": "drive_wheel",
+   "status": "pass",
+   "allowed_use": "envelope",
+   "price_band": "30_to_100",
+   "checks": [],
+   "conditions": [
+    "A bearing seat turns freely and carries no torque by itself. The hub you fit must grip the wheel, for example with screws through its core."
+   ],
+   "adapters_needed": [],
+   "precedents": [],
+   "hazards": [
+    "sharp_edge_after_cut"
+   ],
+   "unknowns": [
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.wheel.skateboard_truck.png"
+  }
+ ],
+ "not_evaluated": [
+  {
+   "id": "obj.joint.ikea_snudda",
+   "name": "IKEA SNUDDA lazy Susan, 39 cm",
+   "kind": "sku",
+   "component": "turntable",
+   "role": "drive_wheel",
+   "status": "not_evaluated",
+   "allowed_use": null,
+   "price_band": "10_to_30",
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [],
+   "precedents": [],
+   "hazards": [],
+   "unknowns": [
+    "tread_material_known: missing materials.turntable",
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [
+    "materials.turntable"
+   ],
+   "thumbnail": "thumbs/obj.joint.ikea_snudda.png"
+  },
+  {
+   "id": "obj.wheel.ikea_rill",
+   "name": "IKEA RILL caster, 50 mm, set of four",
+   "kind": "sku",
+   "component": "caster",
+   "role": "caster",
+   "status": "not_evaluated",
+   "allowed_use": null,
+   "price_band": "under_10",
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [],
+   "precedents": [],
+   "hazards": [],
+   "unknowns": [
+    "swivel_axis_offset: missing archetype_params.swivel_offset_mm",
+    "shimmy at speed",
+    "swivel friction"
+   ],
+   "missing": [
+    "archetype_params.swivel_offset_mm"
+   ],
+   "thumbnail": "thumbs/obj.wheel.ikea_rill.png"
+  },
+  {
+   "id": "obj.bearing.ball_608",
+   "name": "608 ball bearing",
+   "kind": "standard_part",
+   "component": "bearing",
+   "role": "drive_wheel",
+   "status": "not_evaluated",
+   "allowed_use": null,
+   "price_band": null,
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [
+    {
+     "from": "bore",
+     "from_type": "shaft_round",
+     "to_type": "shaft_d"
+    },
+    {
+     "from": "outer_race",
+     "from_type": "bearing_seat",
+     "to_type": "shaft_d"
+    }
+   ],
+   "precedents": [],
+   "hazards": [],
+   "unknowns": [
+    "tread_material_known: missing materials.bearing",
+    "diameter_known: missing diameter",
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [
+    "materials.bearing",
+    "diameter"
+   ],
+   "thumbnail": "thumbs/obj.bearing.ball_608.png"
+  },
+  {
+   "id": "obj.wheel.bicycle_wheel_622",
+   "name": "Bicycle front wheel, 622 mm rim (700C)",
+   "kind": "standard_part",
+   "component": "wheel",
+   "role": "drive_wheel",
+   "status": "not_evaluated",
+   "allowed_use": null,
+   "price_band": null,
+   "checks": [],
+   "conditions": [],
+   "adapters_needed": [
+    {
+     "from": "axle",
+     "from_type": "axle_through",
+     "to_type": "shaft_d"
+    }
+   ],
+   "precedents": [
+    "tr.professor_bicycle_wheels"
+   ],
+   "hazards": [],
+   "unknowns": [
+    "tread_material_known: missing materials.tire",
+    "diameter_known: missing archetype_params.outer_diameter_mm",
+    "grip on wet floor",
+    "wear life",
+    "torque the hub can take"
+   ],
+   "missing": [
+    "materials.tire",
+    "archetype_params.outer_diameter_mm"
+   ],
+   "thumbnail": "thumbs/obj.wheel.bicycle_wheel_622.png"
+  }
+ ]
+}

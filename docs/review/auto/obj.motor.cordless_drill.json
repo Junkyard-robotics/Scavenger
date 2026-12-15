@@ -1,0 +1,132 @@
+{
+ "id": "obj.motor.cordless_drill",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.chuck_capacity_mm.value",
+   "recorded": [
+    10,
+    13
+   ],
+   "in_source": "Bosch GSR 12V-15: 1 / 10 mm; Makita DDF482: 1.5 - 13 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.length_mm.value",
+   "recorded": [
+    179,
+    185
+   ],
+   "in_source": "Makita DF333D manual: overall length 179 mm; DDF482 manual: 185 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm.value",
+   "recorded": [
+    249,
+    249
+   ],
+   "in_source": "Makita DDF482 India page: 185x79x249 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    950,
+    1800
+   ],
+   "in_source": "Bosch: 0.95 kg incl. battery; Makita India: net weight 1.5 - 1.8 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.hard_torque_nm.value",
+   "recorded": [
+    30,
+    62
+   ],
+   "in_source": "Bosch hard 30 Nm; Makita DDF482 NZ page: max fastening torque 62Nm",
+   "pass": true,
+   "note": "Rechecked: range now 30 to 62, conflict entry removed, 54 N-m kept in the note as the lock torque."
+  },
+  {
+   "path": "ratings.soft_torque_nm.value",
+   "recorded": 15,
+   "in_source": "Bosch GSR 12V-15: 15/30/- Nm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.battery_voltage_v.value",
+   "recorded": [
+    10.8,
+    18
+   ],
+   "in_source": "DF333D: D.C. 10.8 V - 12 V max; DDF482: D.C. 18 V",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.no_load_speed_low_gear_rpm.value",
+   "recorded": [
+    400,
+    600
+   ],
+   "in_source": "Bosch 0-400; DDF482 low 0-600",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.no_load_speed_high_gear_rpm.value",
+   "recorded": [
+    1300,
+    1900
+   ],
+   "in_source": "Bosch 0-1,300; DDF482 high 0-1,900",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.chuck_outer_d_mm.value",
+   "recorded": [
+    37.6,
+    47.5
+   ],
+   "in_source": "Metabo chucks: exterior 1.48 to 1.87 in = 37.6 to 47.5 mm (recomputed)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.output_spindle.params.designation",
+   "recorded": "1/2-20 UNF",
+   "in_source": "Makita 763252-1 chuck sheet: spindle thread 1/2 - 20UNF; Metabo: female thread 1/2 - 20 UNF (3/8-24 also listed)",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Chuck as round female socket, spindle as male thread behind it, access after disassembly: plausible; thread read from chucks, disclosed."
+ },
+ "roles": {
+  "pass": true,
+  "note": "Both roles at envelope with adapter; agreeable. README suggests using motor and gearbox alone after measuring; it does not open the battery."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Lithium pack and the charger on the mains are listed."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, no banned words. The README torque caveat is accurate."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Recheck: hard torque range and its note were corrected. Other values unchanged and still match the saved pages."
+ ]
+}

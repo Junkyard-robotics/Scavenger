@@ -9,4 +9,8 @@ mass_tolerance_fraction:
   value: 0.15
   status: provisional
   meaning: allowed gap between the mass computed from geometry and the published mass
+envelope_tolerance_fraction:
+  value: 0.02
+  status: provisional
+  meaning: allowed gap between the generated outline and the published overall size
 regions: [CH, DE]

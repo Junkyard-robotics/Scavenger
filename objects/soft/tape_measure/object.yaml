@@ -1,0 +1,131 @@
+id: obj.soft.tape_measure
+kind: class
+name: Steel tape measure
+family: soft
+summary: Curved steel blade that stands out straight, then rolls up into a hand-sized case by a return spring.
+aliases: [measuring tape, tape rule, retractable tape, pocket tape]
+revision_cues:
+  - Blade width and length are printed on the case.
+regions: [EU]
+availability: { status: current, checked: 2026-12-15 }
+updated_at: 2026-12-15
+
+archetype: tape_spring
+archetype_params:
+  blade_length_mm:
+    value: [3000, 8000]
+    unit: mm
+    basis: manufacturer
+    source: &sola
+      url: https://www.sola.at/en/resource-generator/generate-product-sheet/202255
+      title: SOLA PROTECT product sheet
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "model table: '3m', '5m', '8m'"
+    second_source: &bosch
+      url: https://www.bosch-professional.com/jo/en/tape-measure-5-m-professional-7867372-ocs-ac/?sku=1600A016BH
+      title: Bosch Professional Tape Measure 5 m, 1600A016BH
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Blade length, m 5'"
+  blade_width_mm:
+    value: [16, 27]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sola, location: "model table: '16 mm' for 3 m, '25 mm' for 8 m" }
+    second_source: { <<: *bosch, location: "'Blade width, mm 27'" }
+    note: The 5 m tapes read are 19 to 27 mm wide.
+envelope_mm:
+  x:
+    value: [67, 67]
+    unit: mm
+    basis: inferred
+    source: &hoff
+      url: https://cdn.hoffmann-group.com/dsh/en-GB/dsh_en-gb_1396530.pdf
+      title: Hoffmann Group data sheet 462338 5/25
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Body length 67 mm'"
+    note: A distributor's sheet for one 5 m tape; maker not named.
+  y:
+    value: [28, 28]
+    unit: mm
+    basis: inferred
+    source: { <<: *hoff, location: "'Body width 28 mm'" }
+    note: A distributor's sheet for one 5 m tape; maker not named.
+  z:
+    value: [63, 96.5]
+    unit: mm
+    basis: inferred
+    source: { <<: *hoff, location: "'Body height 63 mm'" }
+    second_source:
+      url: https://www.stanleytools.co.uk/en-gb/product/0-30-696/tylon-16-ft5m-19mm-wide-tape-measure
+      title: Stanley Tylon 5 m tape measure 0-30-696
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Assembled Product Height 9.65-cm'"
+    note: Two 5 m tapes. The low end is a distributor's figure; the high end may include the hook or packaging.
+
+mass_g:
+  value: [360, 368]
+  unit: g
+  basis: precedent
+  source: &pinch
+    url: https://arxiv.org/pdf/2110.09751
+    title: A Lightweight, High-Extension, Planar 3-DoF Manipulator Using Pinched Bistable Tapes
+    kind: paper
+    retrieved: 2026-12-15
+    location: "a 7.62 m Stanley tape weighs '368 g'"
+  second_source: { <<: *bosch, location: "'Weight, kg 0.360'" }
+  note: Two tapes, 5 m and 7.62 m long. Short tapes will be lighter. The paper gives 76 g for 3 m of bare blade.
+materials:
+  - { component: tape, material: null, note: See blade and case. }
+  - component: blade
+    material: steel
+    basis: manufacturer
+    source: { <<: *sola, location: "'Tape material: Steel'" }
+    note: Grade not stated. Coated with lacquer or nylon, depending on the maker.
+  - { component: case, material: null, note: "Differs by model: ABS with a soft cover at SOLA, aluminium at Bosch." }
+ratings:
+  stand_out_max_m:
+    value: 2.7
+    unit: m
+    basis: manufacturer
+    source: { <<: *bosch, location: "'Blade stand out max, m 2.7'" }
+    condition: One 27 mm wide blade held level with nothing on its end. Not a load rating.
+properties:
+  spring_type:
+    value: "curved steel strip (tape spring), rolled up by a coiled return spring"
+    basis: precedent
+    source:
+      url: https://arxiv.org/pdf/2412.00268
+      title: Grasping and Rolling In-plane Manipulation Using Deployable Tape spring Appendages
+      kind: paper
+      retrieved: 2026-12-15
+      location: tape springs taken from a tape measure
+    second_source: { <<: *pinch, location: "bistable steel tapes from self-retracting tape measures" }
+  blade_thickness_mm:
+    value: [0.2, 0.2]
+    unit: mm
+    basis: precedent
+    source: { <<: *pinch, location: "'0.2 mm thick'" }
+    note: One paper, one brand. No maker's figure was found, and it is not said whether the coating is included.
+
+components:
+  - { id: tape, name: Complete tape measure, separable: "yes", count: 1 }
+  - { id: blade, name: Curved steel blade, separable: destructive, count: 1, note: Attached to the return spring inside the case. }
+  - { id: case, name: Case with blade lock, separable: with_tools, count: 1 }
+  - { id: end_hook, name: Sliding end hook, separable: destructive, count: 1, note: Held by rivets. }
+  - { id: belt_clip, name: Belt clip, separable: with_tools, count: 1, note: The size of its screw is not published. }
+  - { id: return_spring, name: Coiled return spring, separable: "no", count: 1, note: Wound up inside the case. }
+
+ports: []
+
+hazards:
+  - { component: return_spring, id: stored_spring_energy, note: Always under tension. Leave the case closed. }
+  - { component: blade, id: sharp_edge_after_cut, note: A cut blade has sharp corners. The edges can also cut skin when the blade snaps back. }
+missing:
+  - Curvature of the blade, which sets its stiffness.
+  - Pull of the return spring.
+  - Size and position of the belt clip screw.
+  - A maker's figure for blade thickness.

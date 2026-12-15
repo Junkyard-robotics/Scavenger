@@ -1,0 +1,11 @@
+id: tr.wiper_motor_robot_dog
+object: obj.motor.wiper_motor
+component: motor
+role: gearmotor
+robot: true
+built_by: community
+summary: A home-built robot dog with a metal frame rolls on lawn mower wheels turned by two wiper motors.
+added_parts: [lawn mower wheels, metal frame, 12 V tractor battery]
+outcome: unknown
+evidence: photo
+source_private: true

@@ -1,0 +1,209 @@
+id: obj.motor.robot_vacuum_base
+kind: class
+name: Robot vacuum base
+family: motor
+summary: Round two-wheeled vacuum robot, used as a ready-made driving base. Only for iRobot Create and Roomba 600.
+aliases: [roomba, robot vacuum, robotic vacuum cleaner, irobot create, robot hoover]
+revision_cues:
+  - A 7-pin round serial socket and no cargo bay marks a Roomba 600 or a Create 2.
+  - An open cargo bay with a 25-pin socket marks the first Create.
+  - A removable top plate with a grid of small holes marks a Create 3.
+  - Other brands and newer Roombas may have no documented way to be driven from outside.
+regions: []
+availability: { status: unknown, checked: 2026-12-15, note: A class; models come and go. }
+updated_at: 2026-12-15
+
+archetype: disc_base
+archetype_params:
+  diameter_mm: &dia
+    value: [340, 348.5]
+    unit: mm
+    basis: manufacturer
+    source: &i3
+      url: https://data.vandenborre.be/prodsheet/IROBO/IROBOT_P_NL_ROOMBA%20I3I3158.pdf
+      title: iRobot Roomba i3 product sheet (iRobot document, retailer-hosted copy)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "Robot Dimensions (cm): '34 x 34.2 x 9.25'"
+    second_source: &oi
+      url: https://anrg.usc.edu/ee579/spring2016/Roomba/iRobot_Roomba_600_Open_Interface_Spec.pdf
+      title: iRobot Roomba 600 Open Interface Specification (iRobot document, university-hosted copy)
+      kind: manual
+      retrieved: 2026-12-15
+      location: "page 5 drawing: 'Ø 348.5' at the front bumper"
+    note: Low end Roomba i3, high end Create 2. The outline is not an exact circle; the Create 2 is 329.9 mm across at the rear.
+  height_mm: &hei
+    value: [89.9, 93.4]
+    unit: mm
+    basis: manufacturer
+    source:
+      url: https://www.irobot.com/en_US/roomba-694-robot-vacuum/R694020.html
+      title: Roomba 694 Robot Vacuum
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'3.54 inches high' (converted)"
+    second_source: &side
+      url: https://iroboteducation.github.io/create3_docs/hw/data/side_drawing.svg
+      title: "Create 3 dimensioned drawing: side"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'93.4mm' with the top plate"
+envelope_mm: { x: *dia, y: *dia, z: *hei }
+
+mass_g:
+  value: [3071, 3500]
+  unit: g
+  basis: manufacturer
+  source:
+    url: https://www.irobot.com/en_US/roomba-694-robot-vacuum/R694020.html
+    title: Roomba 694 Robot Vacuum
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'Robot Weight: 6.77 lbs.' (converted)"
+  second_source: { <<: *oi, location: "page 5: '~3.5 kilograms'" }
+  note: The upper figure is approximate according to the maker. The mass of a Create 3 was not found.
+materials:
+  - { component: base, material: null, note: Not stated on the pages read. }
+  - { component: body, material: null, note: Not stated on the pages read. }
+ratings:
+  battery_voltage_v:
+    value: [12, 16.8]
+    unit: V
+    basis: manufacturer
+    source:
+      url: https://iroboteducation.github.io/create3_docs/hw/electrical/
+      title: "Create 3 Docs: Electrical System"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'nominal voltage of 14.4 V (12 V min, 16.8 V max)'"
+    condition: Create 3 only
+properties:
+  control_interface:
+    value: "Documented serial commands on Roomba 600 and Create 2; ROS 2 or Python on Create 3"
+    basis: manufacturer
+    source: { <<: *oi, location: "pages 3 and 4: 7-pin mini-DIN, 115200 baud, 0 to 5 V logic" }
+    second_source: &faq
+      url: https://iroboteducation.github.io/create3_docs/faq/faq/
+      title: "Create 3 Docs: FAQ"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: robot can be used through ROS 2 or Python
+    condition: Only the iRobot models named. Nothing was found for other brands.
+  create_3_payload_kg:
+    value: 9
+    unit: kg
+    basis: manufacturer
+    source: &mech
+      url: https://iroboteducation.github.io/create3_docs/hw/mechanical/
+      title: "Create 3 Docs: Mechanical System"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "Payload: recommended maximum '9 kg'"
+    second_source: *faq
+    condition: Create 3 only, placed directly above its centre of gravity, with default acceleration limits.
+    note: Kept out of the ratings because no figure exists for ordinary vacuums.
+  drive_wheel_d_mm:
+    value: [72, 72]
+    unit: mm
+    basis: manufacturer
+    source: &bottom
+      url: https://iroboteducation.github.io/create3_docs/hw/data/bottom_drawing.svg
+      title: "Create 3 dimensioned drawing: bottom"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Ø72.0mm'"
+    second_source: { <<: *oi, location: "page 5: 'Ø 72.00'" }
+    condition: Create 2 and Create 3
+  wheel_track_mm:
+    value: [235, 235]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *bottom, location: "'235.0mm'" }
+    second_source: { <<: *oi, location: "page 5: '235.00'" }
+    condition: Create 2 and Create 3
+  serial_supply_limit_ma:
+    value: 200
+    unit: mA
+    basis: manufacturer
+    source: { <<: *oi, location: "page 3: 'should not exceed 200 mA'" }
+    condition: Continuous current from the serial socket of a Roomba 600 or Create 2
+
+components:
+  - { id: base, name: Complete base, separable: "no", count: 1, note: Keep it whole. }
+  - { id: body, name: Body with bumper and sensors, separable: with_tools, count: 1 }
+  - { id: drive, name: Wheel module with motor and encoder, separable: with_tools, count: 2 }
+  - { id: front_caster, name: Front caster, separable: "yes", count: 1 }
+  - { id: faceplate, name: Top plate with hole grid, separable: "yes", count: null, note: Create 3 only. Turns off without tools. }
+  - { id: cargo_bay, name: Cargo bay with hole grid, separable: "yes", count: null, note: Create 3 only. }
+  - { id: battery, name: Battery pack, separable: with_tools, count: 1 }
+  - { id: dock, name: Charging dock, separable: "yes", count: 1, note: Separate mains-powered accessory. }
+
+ports:
+  - name: faceplate_grid
+    component: faceplate
+    type: hole_grid
+    gender: female
+    params:
+      pitch_x_mm: &pitch
+        value: [12, 12]
+        unit: mm
+        basis: manufacturer
+        source: &face
+          url: https://iroboteducation.github.io/create3_docs/hw/data/faceplate_drawing.svg
+          title: "Create 3 dimensioned drawing: faceplate"
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "'12.0mm TYP' on both axes"
+        second_source: { <<: *mech, location: "'regular 12 mm grid of 3 mm diameter mounting holes'" }
+      pitch_y_mm: *pitch
+      hole_d_mm: &hole
+        value: [3, 3]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *face, location: "'Ø3.0mm TYP (308×)'" }
+        second_source: { <<: *mech, location: "holes 'sized for M3 or #4 screws'" }
+      rows: { value: null, unit: count, note: "Round plate with 308 holes, so rows differ in length." }
+      cols: { value: null, unit: count }
+    frame: { at: Centre of the top plate, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *face
+    note: Create 3 only.
+  - name: cargo_bay_grid
+    component: cargo_bay
+    type: hole_grid
+    gender: female
+    params:
+      pitch_x_mm: *pitch
+      pitch_y_mm: *pitch
+      hole_d_mm: *hole
+      rows: &rows
+        value: 9
+        unit: count
+        basis: manufacturer
+        source: &bay
+          url: https://iroboteducation.github.io/create3_docs/hw/data/cargo_bay_drawing.svg
+          title: "Create 3 dimensioned drawing: cargo bay"
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "'(117×)', drawn as 13 columns by 9 rows"
+      cols: { <<: *rows, value: 13 }
+    frame: { at: Centre of the cargo bay floor, z_axis: [0, 0, 1], x_axis: [0, 1, 0] }
+    basis: manufacturer
+    source: *bay
+    note: Create 3 only.
+
+modifiable_zones:
+  - component: body
+    operation: drill
+    region: Whole body
+    allowed: "no"
+    basis: manufacturer
+    source: { <<: *oi, location: page 6 advises against drilling into the robot }
+hazards:
+  - { component: battery, id: battery_lithium, note: Lithium-ion pack. Keep it whole and never open it. }
+  - { component: dock, id: mains_voltage, note: Plugs into the mains. Never open it. }
+missing:
+  - Shell material.
+  - Mass of the Create 3.
+  - Any dimension or control interface for a brand other than iRobot.
+  - A payload figure for an ordinary vacuum.

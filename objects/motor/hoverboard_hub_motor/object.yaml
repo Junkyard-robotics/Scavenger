@@ -1,0 +1,161 @@
+id: obj.motor.hoverboard_hub_motor
+kind: class
+name: Hoverboard hub-motor wheel, 6.5 inch
+family: motor
+summary: Small wheel with a brushless motor inside, two of which drive a self-balancing hoverboard.
+aliases: [hoverboard wheel, hoverboard motor, in-wheel motor, self-balancing scooter wheel]
+revision_cues:
+  - Sellers list 150 W, 200 W and 350 W wheels of the same nominal size. Read the label if there is one.
+  - Eight wires leave the axle on the wheels described here, three for the phases and five for the hall sensors.
+regions: []
+availability: { status: unknown, checked: 2026-12-15, note: Sold as a spare part by scooter shops. No maker page found. }
+price:
+  value: 106.99
+  unit: USD
+  basis: inferred
+  source: &monster
+    url: https://monsterscooterparts.com/products/6-5-hub-motor-hoverboards
+    title: Hub Motor for Self Balancing Hoverboards with 6.5" Tires
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price of one new spare motor
+  note: A shop's price for a new spare.
+price_band: over_100
+updated_at: 2026-12-15
+
+archetype: hub_motor
+archetype_params:
+  wheel_d_mm: &dia
+    value: [165, 165]
+    unit: mm
+    basis: precedent
+    source: &romr
+      url: https://arxiv.org/pdf/2210.01627
+      title: "ROMR: A ROS-based Open-source Mobile Robot"
+      kind: paper
+      retrieved: 2026-12-15
+      location: "Table 3: 'Drive wheel (φ = 0.165 m)'"
+    second_source: { <<: *monster, location: "title: '6.5\" Tires', a nominal size" }
+    note: One research build. It agrees with the nominal 6.5 inch size, but no maker's drawing was found.
+  wheel_w_mm: { value: null, unit: mm, note: Not stated in any source read. Measure the tyre. }
+  axle_d_mm: { value: null, unit: mm, note: Not stated in any source read. Measure before making a mount. }
+  axle_flat_mm: { value: null, unit: mm, note: Not stated in any source read. Measure before making a mount. }
+  axle_length_mm: { value: null, unit: mm, note: Not stated in any source read. }
+envelope_mm: { x: *dia, z: *dia }
+
+mass_g: { value: null, unit: g, note: Not stated in any source read. }
+materials:
+  - { component: hub_motor, material: null, note: See the tyre. }
+  - component: tire
+    material: rubber
+    basis: inferred
+    source: &vxb
+      url: https://vxb.com/products/high-torque-65-inch-200w-36v-hub-motor-wheel-for-d.oembed
+      title: High Torque 6.5 Inch 200W 36V Hub Motor Wheel (product data)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: description names rubber, aluminum and metal parts
+    note: A seller lists rubber for the wheel as a whole; read here as the tyre.
+  - { component: motor, material: null, note: Not stated by a maker. }
+  - { component: axle, material: null, note: Not stated. }
+ratings:
+  rated_power_w:
+    value: [150, 350]
+    unit: W
+    basis: inferred
+    source: { <<: *monster, location: "'Wattage: 150W'" }
+    second_source: { <<: *romr, location: "Table 3: '350W x 2'" }
+    note: Different wheels, not one part. The low figure is a seller's, the high one comes from the ROMR paper.
+  rated_voltage_v:
+    value: 36
+    unit: V
+    basis: inferred
+    source: { <<: *monster, location: "'Voltage: 36V'" }
+    second_source: { <<: *vxb, location: "'36V'" }
+    note: Two sellers agree; no maker's figure.
+  rated_torque_nm:
+    value: 2.5
+    unit: N*m
+    basis: inferred
+    source: { <<: *monster, location: "'Rated torque: 2.5 N*m'" }
+    condition: 150 W variant at 36 V and 5 A
+    conflicts:
+      - { value: 8, unit: N*m, basis: inferred, source: { <<: *vxb, location: "'8 Nm torque', condition not stated" } }
+    note: A seller's figure. The stricter of two is used.
+  rated_speed_rpm:
+    value: 550
+    unit: rpm
+    basis: inferred
+    source: { <<: *monster, location: "'Rated speed: 550 RPM'" }
+    conflicts:
+      - { value: 500, unit: rpm, basis: inferred, source: { <<: *vxb, location: "'500 rpm speed'" } }
+    note: A seller's figure.
+properties:
+  motor_class:
+    value: "brushless hub motor with hall sensors, 150 to 350 W"
+    basis: precedent
+    source: { <<: *romr, location: "section on hardware: two 350 W brushless hoverboard motors with inbuilt hall sensors" }
+    second_source:
+      url: https://irl.tech.cornell.edu/mobile_hoverboard_robot_base/
+      title: Mobile Hoverboard Robot Base, Cornell Tech
+      kind: repository
+      retrieved: 2026-12-15
+      location: Drive System page, brushless hub motors with built-in hall sensors
+  pole_pairs:
+    value: 15
+    unit: count
+    basis: precedent
+    source: { <<: *romr, location: "Table 3: 'BLDC with 15 pole pairs'" }
+    second_source:
+      url: https://stijnsprojects.github.io/Balancing-robot/
+      title: Balancing robot
+      kind: repository
+      retrieved: 2026-12-15
+      location: motor settings, 15 pole pairs
+    note: Needed to set up a motor controller. Count the steps of your own wheel.
+  hall_wires:
+    value: 5
+    unit: count
+    basis: precedent
+    source: &hoverbot
+      url: https://github.com/LuSeKa/HoverBot
+      title: HoverBot
+      kind: repository
+      retrieved: 2026-12-15
+      location: "README: five wires, two for power and three for signal"
+    note: Colours may differ between donors.
+
+components:
+  - { id: hub_motor, name: Hub-motor wheel, separable: with_tools, count: 1, note: Used whole. A hoverboard has two. }
+  - { id: tire, name: Tyre, separable: destructive, count: 1, note: How it comes off is not documented. }
+  - { id: motor, name: Motor inside the hub, separable: "no", count: 1 }
+  - { id: axle, name: Fixed axle, separable: "no", count: 1, note: The axle stands still and the wheel turns. The cables leave through it. }
+  - { id: leads, name: Phase and hall-sensor wires, separable: "no", count: 1 }
+  - { id: battery, name: Battery pack of the donor hoverboard, separable: with_tools, count: 1, note: Not part of the wheel. }
+
+ports:
+  - name: axle
+    component: axle
+    type: shaft_round
+    gender: male
+    params:
+      diameter_mm: { value: null, unit: mm, note: "Not documented, nor are any flats. Measure your own axle." }
+      length_mm: { value: null, unit: mm, note: Not documented. }
+    frame: { at: "Free end of the fixed axle, on the inner side of the wheel", z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: &mower
+      url: https://hovermower.github.io/Hoverboard_motors.html
+      title: "HoverMower: mount hoverboard motors"
+      kind: repository
+      retrieved: 2026-12-15
+      location: motors slid in cables first, then held by printed clamps
+    note: One builder holds it in a two-part printed clamp with M5 screws. The cables must pass through the mount.
+
+modifiable_zones:
+  - { component: axle, operation: clamp, region: Free end of the axle, allowed: "yes", basis: precedent, source: *mower, note: Keep the cable exit clear. }
+hazards:
+  - { component: battery, id: battery_lithium, note: Belongs to the donor hoverboard. Leave the pack closed and take it to battery recycling. The wheel itself holds no battery. }
+missing:
+  - Axle diameter, flats and length, needed for any mount.
+  - Tyre width and mass.
+  - A maker's datasheet; the part is unbranded.

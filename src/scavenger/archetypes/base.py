@@ -34,6 +34,8 @@ class Geometry:
     ports: dict[str, Placed] = field(default_factory=dict)
     explode: dict[str, Vec] = field(default_factory=dict)
     illustrative: list[str] = field(default_factory=list)
+    #: Axes whose overall size is only a drawing proportion.
+    drawn_axes: str = ""
 
 
 class Params:

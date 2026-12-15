@@ -1,0 +1,139 @@
+id: obj.bearing.ball_608
+kind: standard_part
+name: 608 ball bearing
+family: bearing
+summary: Deep-groove ball bearing used in skate wheels, with an 8 mm bore and a 22 mm outer ring.
+aliases: ["608", 608zz, 608-2rs, skate bearing, skateboard bearing, roller blade bearing]
+revision_cues:
+  - "The suffix tells the closure: metal shields (Z, ZZ) or rubber seals (RS, 2RS); none means open."
+  - W 608 is a stainless variant; its ratings were not read.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: No price on the data sheets read. }
+updated_at: 2026-12-15
+
+archetype: ball_bearing
+archetype_params:
+  bore_d_mm: &bore
+    value: 8
+    unit: mm
+    basis: manufacturer
+    source: &nsk
+      url: https://docs.rs-online.com/bccf/A700000014623443.pdf
+      title: NSK 608 product data sheet (copy hosted by RS)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'d 8 mm'"
+    second_source: &fag
+      url: https://docs.rs-online.com/4e0c/A700000009419801.pdf
+      title: Schaeffler (FAG) 608 data sheet (copy hosted by RS)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'d 8 mm'"
+  outer_d_mm: &od
+    value: 22
+    unit: mm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'D 22 mm'" }
+    second_source: { <<: *fag, location: "'D 22 mm'" }
+  width_mm: &width
+    value: 7
+    unit: mm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'B 7 mm'" }
+    second_source: { <<: *fag, location: "'B 7 mm'" }
+envelope_mm: { x: *od, y: *od, z: *width }
+
+mass_g:
+  value: 12.1
+  unit: g
+  basis: manufacturer
+  source: { <<: *nsk, location: "'Mass approx. 0.0121 kg'" }
+  second_source: { <<: *fag, location: "'12 g'" }
+materials:
+  - { component: inner_ring, material: null, note: The steel grade is not on the sheets read. }
+  - { component: outer_ring, material: null, note: The steel grade is not on the sheets read. }
+  - { component: balls, material: null, note: Not stated. Some variants use ceramic balls. }
+  - { component: cage, material: steel, basis: manufacturer, source: { <<: *fag, location: "'steel sheet metal cage'" }, note: Other variants use a plastic cage. }
+ratings:
+  load_static_radial_kg:
+    value: 139.4
+    unit: kg
+    basis: manufacturer
+    source: { <<: *fag, location: "'C0r 1.368 N', the dot separates thousands" }
+    second_source: { <<: *nsk, location: "'C0r 1370 N'" }
+    condition: Radial static rating of the bearing itself, on a shaft and in a housing that fit.
+    note: Converted from 1368 N and rounded down.
+  basic_dynamic_rating_n:
+    value: 3297
+    unit: N
+    basis: manufacturer
+    source: { <<: *fag, location: "'Cr 3.297 N', the dot separates thousands" }
+    conflicts:
+      - { value: 3650, unit: N, basis: manufacturer, source: { <<: *nsk, location: "'Cr 3650 N'" } }
+    note: Used to work out bearing life; it is not a permitted load. Makers differ, so use the sheet of your bearing.
+  limiting_speed_rpm:
+    value: 34000
+    unit: rpm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'Grease 34000 min-1'" }
+    conflicts:
+      - { value: 47000, unit: rpm, basis: manufacturer, source: { <<: *fag, location: limiting speed } }
+    condition: Grease lubrication.
+  temperature_min_c: { value: -30, unit: degC, basis: manufacturer, source: { <<: *fag, location: "'T min -30'" } }
+  temperature_max_c: { value: 120, unit: degC, basis: manufacturer, source: { <<: *fag, location: "'T max 120'" } }
+properties:
+  shaft_shoulder_min_mm:
+    value: 10
+    unit: mm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'da (min.) 10 mm'" }
+    second_source: { <<: *fag, location: "'d a min 10 mm'" }
+  housing_shoulder_max_mm:
+    value: 20
+    unit: mm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'Da (max.) 20 mm'" }
+    second_source: { <<: *fag, location: "'D a max 20 mm'" }
+  inner_ring_shoulder_d_mm: { value: 12.14, unit: mm, basis: manufacturer, source: { <<: *fag, location: "'d1 12,14 mm'" } }
+  outer_ring_shoulder_d_mm: { value: 18, unit: mm, basis: manufacturer, source: { <<: *fag, location: "'D1 18 mm'" }, note: Open bearing. }
+  fillet_radius_max_mm:
+    value: 0.3
+    unit: mm
+    basis: manufacturer
+    source: { <<: *nsk, location: "'ra (max.) 0.3 mm'" }
+    second_source: { <<: *fag, location: "'r a max 0,3 mm'" }
+  ball_d_mm: { value: 3.969, unit: mm, basis: manufacturer, source: { <<: *nsk, location: "'Dw 3.969 mm'" } }
+
+components:
+  - { id: bearing, name: Complete bearing, separable: "yes", count: 1, note: Use it as one part. }
+  - { id: inner_ring, name: Inner ring, separable: destructive, count: 1 }
+  - { id: outer_ring, name: Outer ring, separable: destructive, count: 1 }
+  - { id: balls, name: Balls, separable: destructive, count: 7, note: Seven on the NSK sheet. }
+  - { id: cage, name: Ball cage, separable: destructive, count: 1 }
+
+ports:
+  - name: bore
+    component: inner_ring
+    type: shaft_round
+    gender: female
+    params: { diameter_mm: *bore, length_mm: *width }
+    frame: { at: "Centre of the bore, on one side face", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *nsk, location: dimension table }
+  - name: outer_race
+    component: outer_ring
+    type: bearing_seat
+    gender: male
+    params: { od_mm: *od, width_mm: *width }
+    frame: { at: "Centre of the outer ring, on the other side face", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *nsk, location: dimension table }
+
+modifiable_zones: []
+hazards: []
+same_as: null
+missing:
+  - Steel grade of the rings and balls.
+  - Price.
+  - An id in the Junkyard parts library; the link is logged as wanted.

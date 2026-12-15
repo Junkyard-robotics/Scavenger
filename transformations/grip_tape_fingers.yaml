@@ -1,0 +1,16 @@
+id: tr.grip_tape_fingers
+object: obj.soft.tape_measure
+component: blade
+role: spring_element
+robot: true
+built_by: literature
+summary: A gripper uses pairs of tape-measure blades, back to back, as fingers that extend, bend around an object, hold it and roll it.
+added_parts: [motorised spools, second blade per finger]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/pdf/2412.00268
+  title: Grasping and Rolling In-plane Manipulation Using Deployable Tape spring Appendages
+  kind: paper
+  retrieved: 2026-12-15
+  location: Abstract

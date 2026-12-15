@@ -1,0 +1,116 @@
+{
+ "id": "obj.wheel.skateboard_truck",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.axle_length_mm.value",
+   "recorded": 216,
+   "in_source": "Shop page: axle width 8.5 in (216 mm); Independent size table 149 = 8.50 in",
+   "pass": true,
+   "note": "8.5 in = 215.9 mm"
+  },
+  {
+   "path": "archetype_params.hanger_mm.value",
+   "recorded": 150,
+   "in_source": "Shop page: hanger width 5.9 in (150 mm)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.axle_d_mm.value",
+   "recorded": [
+    7.94,
+    7.95
+   ],
+   "in_source": "Seismic: its own axles 7.95 mm; average brands 5/16 in (7.9375 mm)",
+   "pass": true,
+   "note": "Numbers match; basis now inferred, which fits a maker's statement of trade practice."
+  },
+  {
+   "path": "archetype_params.wheel_d_mm.value",
+   "recorded": 54,
+   "in_source": "Bones page: Wheel Diameter 54mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.wheel_w_mm.value",
+   "recorded": 34,
+   "in_source": "Bones page: Wheel Width 34mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.base_pitch_x_mm.value",
+   "recorded": 53.5,
+   "in_source": "Seismic: new school 53.5 mm (2.11 in) lengthwise; Ridingboards 2.125 in; shop 4.3 x 5.3 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.base_pitch_y_mm.value",
+   "recorded": 41.3,
+   "in_source": "Seismic and Ridingboards: 1.625 in sideways = 41.28 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm.value",
+   "recorded": 52,
+   "in_source": "Shop page: height 52 mm (mid)",
+   "pass": true,
+   "note": "Variant ambiguity (Sonora Team mid vs '149 II High' in the address) is now stated in revision_cues."
+  },
+  {
+   "path": "components[truck].mass_g.value",
+   "recorded": 371,
+   "in_source": "Shop page: weight 371 g",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 42,
+   "in_source": "Shop page: CHF 42.00, one truck only",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.baseplate_holes.params.count.value",
+   "recorded": 4,
+   "in_source": "SkatePro: baseplate mounted via 4 bolts",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.wheel_seats_right/left.params.od_mm.value",
+   "recorded": 22,
+   "in_source": "NSK 608 sheet D 22 mm; SkatePro spacer page: bearing size 608 for skateboard wheels",
+   "pass": true,
+   "note": "The Bones wheel page does not state the bearing size, so the seat is inferred from the shop remark"
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Seats split by side (right +y, left -y, count 2 each); axle ports plausible; baseplate_holes basis now inferred, matching its single maker page."
+ },
+ "roles": {
+  "pass": true,
+  "note": "drive_wheel stays at level envelope and now carries the condition that a bearing seat carries no torque and the fitted hub must grip the wheel; torque the hub can take is listed unknown. The predicate hub_port_present in doc 02 is met by a seat, and the claim as stated is honest at envelope. idler_wheel is reasonable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "sharp_edge_after_cut on the hanger now present for the drill zone."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own wording, no banned words. The inch-width cue was replaced by a size-meaning cue; the high/mid ambiguity is stated."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since last check: baseplate_holes basis inferred; drive_wheel condition added.",
+  "dist file (11:15) is newer than the yaml (11:14): current."
+ ]
+}

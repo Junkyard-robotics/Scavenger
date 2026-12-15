@@ -1,0 +1,98 @@
+{
+ "id": "obj.wheel.bicycle_wheel_622",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.rim_bsd_mm.value",
+   "recorded": 622,
+   "in_source": "Sheldon Brown: '38-622' for a 700 x 38 tyre; Schwalbe: 37-622 tyre fits a 622 x 19C rim. Number is right.",
+   "pass": true,
+   "note": "Rechecked: basis is now manufacturer on the Schwalbe page (37-622 fits a 622 x 19C rim); Sheldon Brown kept as second source, no longer called a standard."
+  },
+  {
+   "path": "archetype_params.over_locknut_mm.value",
+   "recorded": 100,
+   "in_source": "DT Swiss 350 front, non disc, 32 holes, H350AAQXR32SA7236S: built-in dimension 100 mm; State spec: spacing F 100 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "components.rim.mass_g.value",
+   "recorded": 460,
+   "in_source": "R 460 rim brake, 32 holes, RTR046RPN32S011270: net weight 460 g",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "components.hub.mass_g.value",
+   "recorded": 146,
+   "in_source": "H350AAQXR32SA7236S net weight 146 g",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.system_weight_max_kg.value",
+   "recorded": 110,
+   "in_source": "R 460: max system weight 110 kg",
+   "pass": true,
+   "note": "Condition text (rider plus bicycle, not per wheel) is right."
+  },
+  {
+   "path": "properties.rim_erd_mm.value",
+   "recorded": 596,
+   "in_source": "ERD 596 mm on the 32-hole rim-brake entry",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.rim_outer_width_mm.value",
+   "recorded": 23,
+   "in_source": "Outer width 23 mm (rim-brake version; the disc version reads 22 mm)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.rim_inner_width_mm.value",
+   "recorded": 18,
+   "in_source": "Inner width 18 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.spoke_holes.value",
+   "recorded": 32,
+   "in_source": "Number of holes 32",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.axle.params.hub_width_mm.value",
+   "recorded": 100,
+   "in_source": "as above",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Axle through a quick-release hub, male, centred on the hub, 100 mm between locknuts: plausible. Axle diameter honestly null."
+ },
+ "roles": {
+  "pass": true,
+  "note": "idler_wheel at light_structural is the cap set by the unknown-mount rule; drive_wheel left not_evaluated because tyre and diameter are unknown. Agreeable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No hazard applies to a bare spoked wheel in the vocabulary."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, accurate, no banned words. The 26 inch cart claim matches the precedent record."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Recheck: the basis of rim_bsd_mm was corrected. Other values unchanged and still match the saved pages."
+ ]
+}

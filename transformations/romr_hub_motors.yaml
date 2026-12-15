@@ -1,0 +1,18 @@
+id: tr.romr_hub_motors
+object: obj.motor.hoverboard_hub_motor
+component: hub_motor
+role: hub_motor_wheel
+robot: true
+built_by: literature
+summary: A university transport robot drives on two hoverboard wheels with a brushless motor controller and one caster. The authors report driving it with loads up to 90 kg.
+joints:
+  - { port_a: axle, port_b: base frame, method: metal brackets and M8 screws }
+added_parts: [motor controller, caster wheel, frame]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/pdf/2210.01627
+  title: "ROMR: A ROS-based Open-source Mobile Robot"
+  kind: paper
+  retrieved: 2026-12-15
+  location: Abstract, Table 3 and section 7.2.1

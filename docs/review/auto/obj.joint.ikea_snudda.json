@@ -1,0 +1,92 @@
+{
+ "id": "obj.joint.ikea_snudda",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.diameter_mm",
+   "recorded": 390,
+   "in_source": "Durchmesser 39 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_total_kg",
+   "recorded": 12,
+   "in_source": "Max Belastung 12 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 14.95,
+   "in_source": "CHF 14.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.top",
+   "recorded": "wood",
+   "in_source": "Scheibe: massives Gummibaumholz",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.swivel_plate",
+   "recorded": "steel",
+   "in_source": "Beschlag: Stahl",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.foot_ring",
+   "recorded": "tpe",
+   "in_source": "Fußring: Thermoplastisches Elastomer",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 1.71 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  },
+  {
+   "path": "ports.top_swivel_screws.count",
+   "recorded": 3,
+   "in_source": "Adafruit guide: three wood screws (M5 on the printed top)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "components.base note",
+   "recorded": "13 mm socket",
+   "in_source": "Adafruit: 13 mm metric socket on the hex nut",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Flat face, three-screw pattern under the top and centre bolt are consistent with the build guide; z directions right."
+ },
+ "roles": {
+  "pass": true,
+  "note": "turntable pass at light_structural with a published 12 kg rating is fair; platform_plate left not evaluated."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "None expected."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate, own words, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Aspen variant 900.744.83 exists as stated (also lists the foot as aspen).",
+  "Base material left null although only lacquer is listed for the foot: sensible."
+ ]
+}

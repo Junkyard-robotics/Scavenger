@@ -1,0 +1,19 @@
+id: tr.seaperch_pvc_frame
+object: obj.structure.pvc_pipe_32
+component: pipe
+role: frame_member
+robot: true
+built_by: community
+summary: Students build a small underwater robot on a frame of cut PVC pipe and fittings, with the thrusters held on the pipe. The guide uses half-inch pipe, a different size from this one.
+joints:
+  - { port_a: pipe_base, port_b: PVC elbows and tees, method: pipe pushed into the fittings }
+added_parts: [three thrusters, foam floats, controller]
+operations: [cut]
+outcome: unknown
+evidence: photo
+source:
+  url: https://seagrant.mit.edu/wp-content/uploads/2024/05/Basic-SeaPerch-Build-Guide.pdf
+  title: SeaPerch Robot Build Guide, MIT Sea Grant
+  kind: manual
+  retrieved: 2026-12-15
+  location: materials list and frame steps

@@ -53,6 +53,7 @@ class ComponentFeatures:
     ratings: dict[str, Value]
     properties: dict[str, Value]
     hazards: list[str]
+    shape_known: bool = True  # False while no archetype is assigned
     zones: set[tuple[str, str]] = field(default_factory=set)  # (component, operation) allowed
 
     def number(self, name: str) -> Feature:
@@ -153,6 +154,7 @@ def compute_features(record: ObjectRecord, vocab: Vocab) -> dict[str, ComponentF
             material_class=vocab.materials,
             ratings=record.ratings,
             properties=record.properties,
+            shape_known=record.archetype in vocab.archetypes,
             hazards=[h.id for h in record.hazards if h.component in family],
             zones={
                 (z.component, z.operation)

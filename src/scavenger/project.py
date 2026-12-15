@@ -25,6 +25,7 @@ class Policy:
 
     derating: float
     mass_tolerance: float
+    envelope_tolerance: float
     regions: tuple[str, ...]
 
 
@@ -34,6 +35,7 @@ def load_policy(root: Path = ROOT) -> Policy:
     return Policy(
         derating=float(data["dynamic_derating_factor"]["value"]),
         mass_tolerance=float(data["mass_tolerance_fraction"]["value"]),
+        envelope_tolerance=float(data["envelope_tolerance_fraction"]["value"]),
         regions=tuple(data["regions"]),
     )
 

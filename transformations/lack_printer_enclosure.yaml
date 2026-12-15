@@ -1,0 +1,16 @@
+id: tr.lack_printer_enclosure
+object: obj.structure.ikea_lack
+component: table
+role: enclosure
+robot: false
+built_by: community
+summary: Adjustable printed corner parts that fit the square legs and turn the table into an enclosure for a 3D printer.
+added_parts: [printed corners]
+outcome: unknown
+evidence: repo
+source:
+  url: https://github.com/rcj4747/3dp_lack_enclosure
+  title: 3dp_lack_enclosure, README
+  kind: repository
+  retrieved: 2026-12-15
+  location: README

@@ -1,0 +1,123 @@
+{
+ "id": "obj.structure.bicycle_frame",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.seat_tube_mm.value",
+   "recorded": [
+    460,
+    620
+   ],
+   "in_source": "State 4130 spec: seat tube 460 to 620 mm across six sizes",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.top_tube_mm.value",
+   "recorded": [
+    514,
+    600
+   ],
+   "in_source": "Ritchey XS actual top tube 514; State 62 cm actual 600",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.wheelbase_mm.value",
+   "recorded": [
+    1011,
+    1062
+   ],
+   "in_source": "State 55 cm 1011 (smallest of the row); Ritchey XXL 1062",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.rear_spacing_mm.value",
+   "recorded": [
+    120,
+    142
+   ],
+   "in_source": "State hubs R 120 mm; Ritchey 142 mm spacing",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    2000,
+    2608
+   ],
+   "in_source": "Ritchey frame 2,000 g size M without thru-axle; State All-Road size L frame 5 lb 12 oz = 2608 g (5.75 x 453.592)",
+   "pass": true,
+   "note": "Conversion recomputed. Second source is the All-Road model, a different frame from the 4130 sheet."
+  },
+  {
+   "path": "ports.seatpost_socket.params.id_mm",
+   "recorded": [
+    27.2,
+    27.2
+   ],
+   "in_source": "State 27.2; All-City 27.2; Ritchey 27.2 mm seat tube",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.seat_tube_outside.params.od_mm",
+   "recorded": [
+    28.6,
+    28.6
+   ],
+   "in_source": "Ritchey seat tube clamp size 28.6; All-City front derailleur clamp 28.6",
+   "pass": true,
+   "note": "Clamp size, read as tube OD there."
+  },
+  {
+   "path": "ports.rear_dropouts.params.spacing_mm",
+   "recorded": [
+    120,
+    130
+   ],
+   "in_source": "State 120; All-City rear spacing 130",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.bottom_bracket_thread.params.designation",
+   "recorded": "English, 68 mm shell",
+   "in_source": "State: English threaded 68mm x 103mm; Ritchey: 68mm English threaded",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "modifiable_zones[tubes].allowed",
+   "recorded": "no",
+   "in_source": "All-City: 'NEVER MODIFY YOUR FRAMESET'",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Dropout slot, seat socket, round tube ports and BB thread are plausible for a diamond frame; z axes are sensible."
+ },
+ "roles": {
+  "pass": true,
+  "note": "chassis_frame and frame_member are not_evaluated because no load rating or tube diameter exists. Correct, nothing over-claimed."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No vocabulary hazard applies. README offers the frame as a source of tube; cutting is not listed in modifiable zones, so sharp_edge_after_cut would be a reasonable addition."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, accurate; 'three makers' matches State, Ritchey, All-City. No banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Consider adding a sharp_edge_after_cut hazard or an explicit cut zone, since README suggests using it as tube stock.",
+  "Ritchey 465 to 600 seat tube range in the note matches the geometry table."
+ ]
+}

@@ -1,0 +1,18 @@
+id: tr.skadis_router_mount
+object: obj.structure.ikea_skadis
+component: board
+role: mounting_grid
+robot: false
+built_by: community
+summary: A printed bracket and two hooks with barbed pegs hang a network router on the board.
+joints:
+  - { port_a: grid, port_b: printed pegs, method: barbed pegs that snap behind the board }
+added_parts: [printed bracket, two printed hooks]
+outcome: unknown
+evidence: repo
+source:
+  url: https://github.com/Benny-Gil/the-101-router-skadis-mount
+  title: the-101-router-skadis-mount, README
+  kind: repository
+  retrieved: 2026-12-15
+  location: README

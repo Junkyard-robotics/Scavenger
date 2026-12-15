@@ -1,0 +1,19 @@
+id: tr.professor_bicycle_wheels
+object: obj.wheel.bicycle_wheel_622
+component: wheel
+role: drive_wheel
+robot: true
+built_by: literature
+summary: A radio-controlled crop-sensing cart runs on two driven bicycle wheels. A gearmotor turns each one by chain, through a sprocket bolted to the disc brake mount, and solid 10 mm axles replace the quick release. Its wheels are 26 inch mountain-bike wheels, smaller than this one.
+joints:
+  - { port_a: axle, port_b: welded wheel arms, method: solid axle with nuts in notched plates }
+added_parts: [two gearmotors, chain, 72-tooth sprockets, solid axles]
+operations: [replace the axle, bolt]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://www.ars.usda.gov/ARSUserFiles/20200500/Pubs%202019/Thompson%202018%20Professor%20A%20motorized%20field-based%20phenotyping%20cart.pdf
+  title: "Professor: a motorized field-based phenotyping cart, HardwareX e00025"
+  kind: paper
+  retrieved: 2026-12-15
+  location: sections 3.2.2 and 3.3

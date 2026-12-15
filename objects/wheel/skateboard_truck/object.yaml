@@ -1,0 +1,257 @@
+id: obj.wheel.skateboard_truck
+kind: standard_part
+name: Skateboard truck with two wheels
+family: wheel
+summary: Steerable metal axle from a skateboard with a urethane wheel at each end. Size 149, for a deck about 8.5 inches wide.
+aliases: [truck, skateboard axle, skate truck, longboard truck, skateboard wheels]
+revision_cues:
+  - "Four holes in the baseplate: new school pattern only. Six or eight holes: the longer old school pattern too."
+  - The size number means different things from brand to brand. Measure the axle.
+  - "The shop names this truck as a high version in its address and as a mid version in its text."
+regions: [international]
+availability: { status: current, checked: 2026-12-15, note: The truck was sold out at the shop read. }
+price:
+  value: 42
+  unit: CHF
+  basis: inferred
+  source: &shop
+    url: https://www.skatedeluxe.ch/en/p/thunder-149-ii-high-sonora-truck-black_p75953
+    title: "skatedeluxe listing: Thunder 149 truck, 8.5 inch"
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'CHF 42.00'"
+  note: Shop price of one truck without wheels.
+price_band: 30_to_100
+updated_at: 2026-12-15
+
+archetype: truck
+archetype_params:
+  axle_length_mm: &axle_l
+    value: 216
+    unit: mm
+    basis: inferred
+    source: { <<: *shop, location: "'axle width: 8.5in (216 mm)'" }
+    second_source:
+      url: https://independenttrucks.com/trucks
+      title: "Independent Truck Company: Skateboard Trucks"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "size table: 149 = axle width 8.50 in"
+    note: Stated by a shop for the Thunder 149. The second source is another maker's truck of the same size.
+  axle_d_mm: &axle_d
+    value: [7.94, 7.95]
+    unit: mm
+    basis: inferred
+    source: &seismic
+      url: https://seismicskate.com/tech/trucks/
+      title: "Seismic Skate Systems: Trucks"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Truck Axle Tolerance': 7.95 mm; average brands 5/16 in (7.9375 mm)"
+    note: Trade practice as one truck maker describes it. Slightly under the 8 mm bearing bore.
+  hanger_mm:
+    value: 150
+    unit: mm
+    basis: inferred
+    source: { <<: *shop, location: "'hanger width: 5.9in (150 mm)'" }
+    note: Stated by a shop.
+  wheel_d_mm: &wheel_d
+    value: 54
+    unit: mm
+    basis: manufacturer
+    source: &bones
+      url: https://bones.com/bones-wheels-stf-standard-54mm-4-pack
+      title: BONES WHEELS STF Standard 54 mm (4 pack)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'54mm'"
+    note: The wheel recorded here. Other diameters fit the same truck.
+  wheel_w_mm: &wheel_w
+    value: 34
+    unit: mm
+    basis: manufacturer
+    source: { <<: *bones, location: "'34mm'" }
+  base_pitch_x_mm: &pitch_x
+    value: 53.5
+    unit: mm
+    basis: inferred
+    source: { <<: *seismic, location: "'Truck Hole Pattern': new school 53.5 mm (2.11 in) lengthwise" }
+    conflicts:
+      - value: 53.98
+        unit: mm
+        basis: inferred
+        source: &riding
+          url: https://www.ridingboards.com/longboard-truck-placement/
+          title: "Ridingboards: Longboard Truck Placement"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "new school: 2.125 in lengthwise"
+      - value: 53
+        unit: mm
+        basis: inferred
+        source: { <<: *shop, location: "answer to a customer: 5.3 cm" }
+      - value: 55
+        unit: mm
+        basis: inferred
+        source: &whs
+          url: https://www.warehouseskateboards.com/help/Skateboard-Trucks-Buying-Guide
+          title: "Warehouse Skateboards: Skateboard Trucks Buying Guide"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "modern pattern 42 x 55 mm"
+    note: De facto pattern shared by truck and deck makers. Leave slots in an adapter to cover the spread.
+  base_pitch_y_mm: &pitch_y
+    value: 41.3
+    unit: mm
+    basis: inferred
+    source: { <<: *seismic, location: "both patterns 1.625 in sideways" }
+    second_source: { <<: *riding, location: "1.625 in widthwise" }
+    conflicts:
+      - { value: 43, unit: mm, basis: inferred, source: { <<: *shop, location: "answer to a customer: 4.3 cm" } }
+      - { value: 42, unit: mm, basis: inferred, source: *whs }
+    note: Converted from inches.
+  height_mm:
+    value: 52
+    unit: mm
+    basis: inferred
+    source: { <<: *shop, location: "'height: 52 mm (mid)'" }
+    note: Stated by a shop, without wheels.
+envelope_mm: { x: *axle_l }
+
+mass_g:
+  value: null
+  unit: g
+  note: Only the truck without wheels has a figure; see the truck component.
+materials:
+  - { component: baseplate, material: null, note: The alloy is not stated. }
+  - { component: hanger, material: null, note: The alloy is not stated. }
+  - { component: wheels, material: polyurethane, basis: manufacturer, source: { <<: *bones, location: "brand text: own urethane formulas for skateboarding" } }
+ratings: {}
+
+components:
+  - id: truck
+    name: Truck without wheels
+    separable: with_tools
+    count: 1
+    mass_g: { value: 371, unit: g, basis: inferred, source: { <<: *shop, location: "'weight: 371 g'" }, note: Stated by a shop. }
+  - { id: baseplate, name: Baseplate, separable: with_tools, count: 1, note: Bolts to the deck. }
+  - { id: hanger, name: Hanger with axle, separable: with_tools, count: 1, note: Leans on the baseplate and steers the axle. }
+  - { id: bushings, name: Bushings, separable: with_tools, count: null, note: Soft rings that centre the hanger. }
+  - { id: kingpin, name: Kingpin and nut, separable: with_tools, count: 1 }
+  - { id: wheels, name: Wheels, separable: with_tools, count: 2, note: Bones STF Standard 54 mm. }
+  - { id: bearings, name: 608 bearings, separable: "yes", count: 4, note: Two in each wheel. See obj.bearing.ball_608. }
+
+ports:
+  - name: baseplate_holes
+    component: baseplate
+    type: bolt_pattern
+    gender: neutral
+    params:
+      screw: { value: null, note: Hole diameter and screw size were not found. }
+      count:
+        value: 4
+        unit: count
+        basis: inferred
+        source:
+          url: https://www.skatepro.com/en-us/a539.htm
+          title: "SkatePro: Skateboard Trucks Guide"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "four bolts and nuts per truck"
+        note: Stated by a shop.
+      pitch_x_mm: *pitch_x
+      pitch_y_mm: *pitch_y
+    frame: { at: "Face of the baseplate that touches the deck, centre of the four holes", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: { <<: *seismic, location: "'Truck Hole Pattern'" }
+  - name: axle_left
+    component: hanger
+    type: shaft_round
+    gender: male
+    access: after_disassembly
+    params: &axle_end
+      diameter_mm: *axle_d
+      length_mm:
+        value: 33
+        unit: mm
+        basis: inferred
+        source: { <<: *shop, location: "axle 216 mm and hanger 150 mm" }
+        note: "Half the difference of axle and hanger width. The threaded end is included; its thread was not found."
+    frame: { at: "Left end face of the hanger, on the axle", z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: *seismic
+    note: Free once the wheel is off.
+  - name: axle_right
+    component: hanger
+    type: shaft_round
+    gender: male
+    access: after_disassembly
+    params: *axle_end
+    frame: { at: "Right end face of the hanger, on the axle", z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: *seismic
+    note: Free once the wheel is off.
+  - name: wheel_seats_right
+    component: wheels
+    type: bearing_seat
+    gender: female
+    count: 2
+    access: after_disassembly
+    params: &seat
+      od_mm:
+        value: 22
+        unit: mm
+        basis: inferred
+        source: &nsk
+          url: https://docs.rs-online.com/bccf/A700000014623443.pdf
+          title: NSK 608 product data sheet (copy hosted by RS)
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "'D 22 mm'"
+        note: Outside of the bearing that fills the seat. The seat bore is not published.
+      width_mm:
+        value: 7
+        unit: mm
+        basis: inferred
+        source: { <<: *nsk, location: "'B 7 mm'" }
+        note: Width of the bearing. The seat depth is not published.
+    frame: { at: Outer face of a bearing seat, z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    basis: inferred
+    source:
+      url: https://www.skatepro.com/en-us/388-21102.htm
+      title: "SkatePro listing: skateboard wheel spacer, 8 mm"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Bearing size: 608', for skateboard wheels"
+    note: A shop states the bearing size for skateboard wheels in general, not for this wheel.
+  - name: wheel_seats_left
+    component: wheels
+    type: bearing_seat
+    gender: female
+    count: 2
+    access: after_disassembly
+    params: *seat
+    frame: { at: Outer face of a bearing seat, z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: inferred
+    source:
+      url: https://www.skatepro.com/en-us/388-21102.htm
+      title: "SkatePro listing: skateboard wheel spacer, 8 mm"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Bearing size: 608', for skateboard wheels"
+    note: A shop states the bearing size for skateboard wheels in general, not for this wheel.
+
+modifiable_zones:
+  - component: hanger
+    operation: drill
+    region: Body of the hanger beside the axle
+    allowed: unknown
+    basis: computed
+    note: No source gives the wall around the axle.
+hazards:
+  - { id: sharp_edge_after_cut, component: hanger, note: Only if you drill or cut the metal. }
+alternatives: [obj.wheel.inline_84mm]
+missing:
+  - Baseplate hole diameter, screw size and the thread on the axle ends.
+  - Alloys of baseplate and hanger, and any load rating.
+  - A maker's page with mass and hanger width; those figures come from a shop.

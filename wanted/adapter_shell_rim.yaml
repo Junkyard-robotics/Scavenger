@@ -1,0 +1,7 @@
+id: wanted.adapter_shell_rim
+kind: adapter_pair
+subject: Adapter from a shell rim to a bolt pattern
+why: A clamp for a curved rim needs the rim thickness and curvature, which are unpublished.
+objects:
+- obj.shell.bicycle_helmet
+logged: 2026-12-15

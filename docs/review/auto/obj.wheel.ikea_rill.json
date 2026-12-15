@@ -1,0 +1,78 @@
+{
+ "id": "obj.wheel.ikea_rill",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.wheel_d_mm",
+   "recorded": 50,
+   "in_source": "Durchmesser 50 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.total_height_mm",
+   "recorded": 70,
+   "in_source": "Gesamthöhe 7 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.plate_l_mm",
+   "recorded": 40,
+   "in_source": "Inkl. Befestigungsplatten 4x4 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_per_caster_kg",
+   "recorded": 45,
+   "in_source": "max. Belastung/Rolle 45 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 9.95,
+   "in_source": "CHF 9.95 (set of four)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.wheel/fork",
+   "recorded": "pp / steel",
+   "in_source": "Rolle: Polypropylen; Halterung: Stahl, verzinkt; Lauffläche: synthetischer Gummi",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 0.49 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "One bolt_pattern plate port, all params null, z up; fine."
+ },
+ "roles": {
+  "pass": true,
+  "note": "Caster role not evaluated because swivel is not stated; drive/idler fail correctly."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "None expected."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate, plain, own words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Alternative article 401.887.74 (AU page) shows 50 mm and 45 kg, as stated.",
+  "Plate size 4x4 cm wording could also mean the plates only; fine."
+ ]
+}

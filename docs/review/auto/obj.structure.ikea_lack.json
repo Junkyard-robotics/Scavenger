@@ -1,0 +1,92 @@
+{
+ "id": "obj.structure.ikea_lack",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 550,
+   "in_source": "Länge 55 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 550,
+   "in_source": "Breite 55 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": 450,
+   "in_source": "Höhe 45 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_top_kg",
+   "recorded": 10,
+   "in_source": "Höchstbelastung der Tischplatte 10 kg; manual: maximum load 10 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 9.95,
+   "in_source": "CHF 9.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.top_thickness_mm",
+   "recorded": 50,
+   "in_source": "Community OpenSCAD model: tabletopWidth = 50",
+   "pass": true,
+   "note": "Precedent, labelled as such."
+  },
+  {
+   "path": "archetype_params.leg_section_mm",
+   "recorded": 50,
+   "in_source": "tableBaseEdgeLength = 50; second repo leg_width = 50",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.top/legs",
+   "recorded": "fibreboard / particleboard",
+   "in_source": "Deckplatte: Spanplatte, Papierwabe, Hartfaserplatte; Beine: Spanplatte, Hartfaserplatte, Papierfolie",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 3.59 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Two flat faces, outward normals; leg thread port is plausible; size unknown, honestly null."
+ },
+ "roles": {
+  "pass": true,
+  "note": "platform_plate pass is fair given the 10 kg rating. frame_member pass at light_structural for hollow 50 mm legs rests on a precedent-only section; acceptable but weak."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "None expected."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate; the sitting warning is in the manual."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Claim that a builder reports hollow legs could not be checked.",
+  "Manual page 1 shows four double-ended screws; load text on page 2, as cited."
+ ]
+}

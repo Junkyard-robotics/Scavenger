@@ -1,0 +1,85 @@
+{
+ "id": "obj.linkage.ikea_tertial",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.shade_d_mm",
+   "recorded": 170,
+   "in_source": "Schirmdurchmesser 17 cm (US page 7 in)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.clamp_range_max_mm",
+   "recorded": 60,
+   "in_source": "Spannbereich bis zu 60 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 19.95,
+   "in_source": "CHF 19.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.arm/shade",
+   "recorded": "steel",
+   "in_source": "Arm and Reflektorschirm: Stahl, Pulverbeschichtung",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.clamp_base",
+   "recorded": "abs",
+   "in_source": "Tischbefestigung/Buchse/Griff/Mutter: ABS-Kunststoff",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.wall_screws.count",
+   "recorded": 4,
+   "in_source": "Manual page 7: 4x screws",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.spring_type",
+   "recorded": "extension springs",
+   "in_source": "Manual drawings show two coil springs hooked along the arm (2x, page 9); the word 'extension' is not printed",
+   "pass": true,
+   "note": "Basis 'manufacturer' is a reading of a drawing; 'inferred' would be more exact."
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 0.91 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Pin and socket, and the four-screw wall foot, match manual pages 6 to 8. Directions fine."
+ },
+ "roles": {
+  "pass": true,
+  "note": "balanced_arm pass at light_structural with the load condition is acceptable; shade roles not evaluated. No role needs the mains parts."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Mains and stored spring energy both declared. A sharp-edge or pinch note on the arm is optional."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate, own words, spring and mains warnings present."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Thumbnail shows a bare dome shade and no springs; acceptable.",
+  "Consider basis inferred for spring_type."
+ ]
+}

@@ -1,0 +1,122 @@
+id: obj.linkage.ikea_tertial
+kind: sku
+name: IKEA TERTIAL work lamp
+family: linkage
+summary: Desk lamp on a spring-balanced steel arm of parallel bars, held by a screw clamp or a wall mount.
+aliases: [tertial, desk lamp, architect lamp, arbeitsleuchte]
+brand: IKEA
+sku: "503.553.95"
+revision: "Manual AA-2550118, version 1"
+revision_cues:
+  - "The article number changes with colour and region; the US version takes another bulb base."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 19.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/tertial-arbeitsleuchte-dunkelgrau-50355395/
+    title: TERTIAL Arbeitsleuchte, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: balanced_arm
+archetype_params:
+  arm_length_mm: { value: null, unit: mm, note: Not published. }
+  shade_d_mm:
+    value: 170
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Schirmdurchmesser 17 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/tertial-arbeitsleuchte-dunkelgrau-50355395/
+      title: TERTIAL Arbeitsleuchte, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+    note: The page of the US version gives 7 inches, probably rounded.
+  bar_section_mm: { value: null, unit: mm, note: Not published. }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package, 0.91 kg.
+materials:
+  - { component: arm, material: steel, basis: manufacturer, source: &armmat { <<: *ch, location: "'Arm: Stahl, Pulverbeschichtung'" } }
+  - { component: lower_arm, material: steel, basis: manufacturer, source: *armmat }
+  - { component: upper_arm, material: steel, basis: manufacturer, source: *armmat }
+  - { component: springs, material: null, note: Not stated. }
+  - { component: base_pin, material: null, note: Not stated. }
+  - { component: clamp_base, material: abs, basis: manufacturer, source: { <<: *ch, location: "'Tischbefestigung/ Buchse/ Griff/ Mutter: ABS-Kunststoff'" }, note: The screw of the clamp is not listed separately. }
+  - { component: shade, material: steel, basis: manufacturer, source: { <<: *ch, location: "'Reflektorschirm: Stahl'" } }
+ratings: {}
+properties:
+  clamp_range_max_mm:
+    value: 60
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Spannbereich bis zu 60 mm'" }
+    second_source: *de
+    note: Thickest edge the clamp takes. The smallest is not stated.
+  spring_type:
+    value: extension springs
+    basis: manufacturer
+    source: &manual
+      url: https://www.ikea.com/ch/de/assembly_instructions/tertial-arbeitsleuchte-dunkelgrau__AA-2550118-1-2.pdf
+      title: TERTIAL assembly instructions AA-2550118-1
+      kind: manual
+      retrieved: 2026-12-15
+      location: "pages 5 and 9, drawings of coil springs hooked along the arm"
+
+components:
+  - { id: arm, name: Arm with springs, separable: "yes", count: 1, note: Lifts out of the base block. The wiring runs along it. }
+  - { id: lower_arm, name: Lower bars, separable: with_tools, count: 1 }
+  - { id: upper_arm, name: Upper bars, separable: with_tools, count: 1 }
+  - { id: springs, name: Balance springs, separable: "yes", count: null, note: The manual has the user hook in two; others are drawn already fitted. }
+  - { id: base_pin, name: Pin at the foot of the arm, separable: with_tools, count: 1 }
+  - { id: clamp_base, name: Base block with screw clamp, separable: "yes", count: 1, note: Mounts on a table edge or a wall. }
+  - { id: shade, name: Lamp shade, separable: "yes", count: 1 }
+  - { id: wiring, name: "Lamp holder, switch and cord", separable: with_tools, count: 1, note: Out of scope. }
+
+ports:
+  - name: arm_pin
+    component: base_pin
+    type: pin_bore
+    gender: male
+    params: { diameter_mm: { value: null, unit: mm, note: Not published. Measure the pin. } }
+    frame: { at: Lower end of the arm where it drops into the base block, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &pin { <<: *manual, location: "pages 6 and 8, step 2: round pin set into the base block" }
+  - name: block_socket
+    component: clamp_base
+    type: pin_bore
+    gender: female
+    params: { diameter_mm: { value: null, unit: mm, note: Not published. } }
+    frame: { at: Hole in the top of the base block, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *pin
+  - name: wall_screws
+    component: clamp_base
+    type: bolt_pattern
+    gender: female
+    params:
+      screw: { value: null, note: Not stated; screws are not supplied. }
+      count: { value: 4, unit: count, basis: manufacturer, source: &wall { <<: *manual, location: "page 7, step 1: four screws" } }
+      pitch_x_mm: { value: null, unit: mm, note: Not published. }
+      pitch_y_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Foot of the base block, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *wall
+hazards:
+  - { id: mains_voltage, component: wiring, note: "Lamp holder, switch and cord. Not part of any role." }
+  - { id: stored_spring_energy, component: springs, note: Stretched springs pull the arm up when its load is removed. }
+missing:
+  - Length of the arms and section of the bars.
+  - Diameter of the pin at the foot.
+  - Spring force and the load the tip can balance.
+  - Hole pattern of the wall mount.
+  - Net mass.

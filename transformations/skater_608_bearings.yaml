@@ -1,0 +1,18 @@
+id: tr.skater_608_bearings
+object: obj.bearing.ball_608
+component: bearing
+role: revolute_bearing
+robot: true
+built_by: literature
+summary: A humanoid robot skates on passive inline wheels, each turning on 608 bearings with metal shields.
+joints:
+  - { port_a: outer_race, port_b: wheel hub, method: bearing seated in the wheel }
+added_parts: [inline wheels, aluminium frame]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/pdf/2601.04948
+  title: "SKATER: skating on inline wheels with a humanoid robot"
+  kind: paper
+  retrieved: 2026-12-15
+  location: "Section III-A: passive 608ZZ bearings"

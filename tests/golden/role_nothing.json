@@ -1,0 +1,20 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "interpretation": {
+  "asked": "structural_rope",
+  "roles": [],
+  "how": "nothing matched"
+ },
+ "constraints": {},
+ "order": "allowed-use level, then your preferences, then fewest unknowns, then id",
+ "total": 0,
+ "results": [],
+ "not_evaluated": [],
+ "message": "No object passes. Nothing weaker is offered in its place.",
+ "hint": {
+  "tool": "log_gap",
+  "subject": "structural_rope",
+  "why": "Nothing in the library passes."
+ }
+}

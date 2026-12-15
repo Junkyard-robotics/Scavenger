@@ -1,0 +1,6 @@
+# Where `scavenger ingest` does not go. The private source registry holds the reasons.
+schema_version: 1.0.0
+refused_hosts:
+  ikea.com: Its terms do not allow automated access. Save the page yourself and pass the file.
+  skf.com: Its terms do not allow automated reading. Use another maker's sheet or pass a saved file.
+conflict_tolerance_fraction: 0.01

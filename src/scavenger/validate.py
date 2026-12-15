@@ -135,7 +135,7 @@ def check_files(root: Path) -> list[Problem]:
             credit = path.parent / "CREDITS.yaml"
             if not credit.is_file() or "CC BY" not in credit.read_text(encoding="utf-8"):
                 out.append(Problem(rel, "S7", "photo without a contributor and a CC BY statement"))
-        elif path.name not in OBJECT_FILES:
+        elif path.name not in OBJECT_FILES and rel != "objects/ids.txt":
             out.append(Problem(rel, "S7", "only object.yaml, README.md and photos/ belong here"))
     return out
 

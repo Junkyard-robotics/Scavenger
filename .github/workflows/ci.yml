@@ -28,5 +28,7 @@ jobs:
         run: uv run scavenger schemas --check
       - name: Records, links, wording and leaks
         run: uv run scavenger validate
+      - name: Build the catalog
+        run: uv run scavenger build --strict
       - name: Tests
         run: uv run pytest

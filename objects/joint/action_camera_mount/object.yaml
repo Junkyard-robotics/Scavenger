@@ -1,0 +1,141 @@
+id: obj.joint.action_camera_mount
+kind: standard_part
+name: Action-camera mount with three prongs
+family: joint
+summary: Small adapter whose prongs interleave with those of an action camera and lock with a thumbscrew.
+aliases: [gopro mount, action cam mount, finger mount, three-prong mount, camera adapter, gopro tripod adapter]
+brand: GoPro
+sku: ABQRT-003
+revision_cues:
+  - "The side with three prongs holds the nut; the side with two belongs to the camera."
+  - "Other versions have an adhesive or slide-in base instead of a tripod thread."
+regions: [US]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 29.99
+  unit: USD
+  basis: manufacturer
+  source: &page
+    url: https://gopro.com/en/us/shop/mounts-accessories/tripod-adapters/ABQRT-003.html
+    title: GoPro Tripod Adapters (ABQRT-003)
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price in the product data of the page
+  note: Set of a finger adapter, a ball joint adapter and a thumbscrew.
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: prong_pivot
+archetype_params:
+  prong_pitch_mm: &pitch
+    value: 6.2
+    unit: mm
+    basis: precedent
+    source: &jack
+      url: https://jackw01.github.io/assets/projects/modularmounts-GoPro%20Profile.pdf
+      title: GoPro-compatible adjustable mount, drawing MS-A01 (jackw01)
+      kind: repository
+      retrieved: 2026-12-15
+      location: "prong '3' plus gap '3.2'"
+    conflicts:
+      - value: 6.5
+        unit: mm
+        basis: precedent
+        source: &gps
+          url: https://github.com/ridercz/GoProScad
+          title: "GoProScad: GoPro mount OpenSCAD library"
+          kind: repository
+          retrieved: 2026-12-15
+          location: "leg width 3 plus slit 3.5, with print tolerance"
+    note: Sum of prong and gap in a community drawing. GoPro publishes no drawing that we found.
+  prong_w_mm:
+    value: 3
+    unit: mm
+    basis: precedent
+    source: { <<: *jack, location: "prongs '3'" }
+    second_source: { <<: *gps, location: "leg width 3" }
+    note: Thickness of one prong along the bolt. Another community design makes the middle prong 3.6 mm.
+  bolt_d_mm: &bolt
+    value: 5
+    unit: mm
+    basis: precedent
+    source: { <<: *gps, location: "comment: hole diameter 5, M5" }
+    second_source: &trumi
+      url: https://docs.trossenrobotics.com/trumi/_downloads/10ce998c3f31c2429ea02107f14523ad/TRumi%20Assembly%20Guide.pdf
+      title: Trossen Robotics TRumi Assembly Guide
+      kind: manual
+      retrieved: 2026-12-15
+      location: "camera held by an M5 nut and its thumbscrew"
+    note: M5 thread.
+
+mass_g: { value: null, unit: g, note: Not stated. }
+materials:
+  - { component: prongs, material: null, note: Not stated by the maker. }
+  - { component: base, material: null, note: Not stated by the maker. }
+  - { component: screw, material: null, note: Not stated by the maker. }
+ratings: {}
+properties:
+  prong_outer_d_mm:
+    value: 15
+    unit: mm
+    basis: precedent
+    source: { <<: *jack, location: "diameter '15'" }
+    second_source: { <<: *gps, location: "outer diameter 15" }
+  prong_stack_width_mm: { value: 15.4, unit: mm, basis: precedent, source: { <<: *jack, location: "'(15.4)'" }, note: Three prongs and two gaps. }
+  prong_hole_d_mm:
+    value: [5.3, 5.5]
+    unit: mm
+    basis: precedent
+    source: &jha
+      url: https://github.com/j-h-a/go-pro-mounts
+      title: go-pro-mounts, OpenSCAD models
+      kind: repository
+      retrieved: 2026-12-15
+      location: "holeDiameter 5.3"
+    second_source: { <<: *jack, location: "diameter '5.5'" }
+    note: The sources are the two ends of the range.
+  hole_to_base_mm: { value: 11.5, unit: mm, basis: precedent, source: { <<: *jack, location: "'11.5'" } }
+  screw_reach_mm:
+    value: [18, 18.5]
+    unit: mm
+    basis: precedent
+    source: { <<: *gps, location: "screw extension length 18" }
+    second_source: { <<: *jha, location: "README: about 18.5 mm" }
+    note: Thread that sticks out of the thumbscrew. The sources are the two ends of the range.
+
+components:
+  - { id: mount, name: Finger adapter with screw, separable: "yes", count: 1 }
+  - { id: prongs, name: Prongs, separable: "no", count: 3 }
+  - { id: base, name: Base with tripod thread, separable: "no", count: 1 }
+  - { id: screw, name: M5 thumbscrew, separable: "yes", count: 1 }
+  - { id: ball_adapter, name: Ball joint adapter, separable: "yes", count: 1, note: "Second adapter of the set, with a cam latch." }
+
+ports:
+  - name: prongs
+    component: prongs
+    type: prong_mount_3
+    gender: female
+    params: { pitch_mm: *pitch, bolt_d_mm: *bolt }
+    frame: { at: "Centre of the bolt hole in the middle prong, pointing away from the base", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: { <<: *jack, location: "three-prong profile" }
+    note: The side with three prongs is called female here, since it receives the two prongs of the camera.
+  - name: base_thread
+    component: base
+    type: thread
+    gender: female
+    params:
+      designation:
+        value: 1/4-20 UNC
+        basis: manufacturer
+        source: { <<: *page, location: "'standard 1/4-20 mount'" }
+      length_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Threaded hole in the underside of the base, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *page, location: "fits any tripod or accessory with that thread" }
+
+modifiable_zones: []
+hazards: []
+missing:
+  - A drawing of the prongs from the maker; all prong sizes come from community designs.
+  - Material, mass and holding torque.

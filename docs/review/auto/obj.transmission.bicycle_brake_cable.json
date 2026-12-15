@@ -1,0 +1,84 @@
+{
+ "id": "obj.transmission.bicycle_brake_cable",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.cable_d_mm.value",
+   "recorded": 1.5,
+   "in_source": "Jagwire mountain brake cable variant list: 1.5x2000mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.housing_d_mm.value",
+   "recorded": 5,
+   "in_source": "Jagwire housing page: product name 'Brake Housing 5mm CGX-SL'",
+   "pass": true,
+   "note": "Nominal size from a name, as the record says."
+  },
+  {
+   "path": "archetype_params.length_mm.value",
+   "recorded": 2000,
+   "in_source": "Part 94SS2000: 1.5x2000mm; also 94SS2750",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "sku/gtin",
+   "recorded": "94SS2000 / 4715910039601",
+   "in_source": "Manufacturer part no. 94SS2000, EAN 4715910039601",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.lever_end.params.nipple_type.value",
+   "recorded": "cylinder, axis across the cable",
+   "in_source": "Sheldon Brown: cylindrical end for flat-bar levers, mushroom end for drop-bar levers",
+   "pass": true,
+   "note": "Rechecked: basis now inferred, source kind no longer 'standard'."
+  },
+  {
+   "path": "materials[cable]",
+   "recorded": "stainless_steel",
+   "in_source": "Jagwire: slick stainless steel cables (a galvanised type exists)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "modifiable_zones[housing].source",
+   "recorded": "sold in boxes of 10, 30 and 50 m",
+   "in_source": "Jagwire housing page: 'available in 10, 30 and 50 meter boxes'",
+   "pass": true,
+   "note": "Rechecked: wording now says boxes, basis inferred, record states the page does not say it may be cut."
+  },
+  {
+   "path": "components.cable.note",
+   "recorded": "one end carries a cast nipple",
+   "in_source": "Not found on the Jagwire page read",
+   "pass": null,
+   "note": "'cast nipple' no longer appears in the record or README."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Cable end male on both ends, z opposite along the cable: plausible."
+ },
+ "roles": {
+  "pass": true,
+  "note": "tendon_drive at light_structural with adapter to cable_anchor: agreeable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Rechecked: sharp_edge_after_cut now listed for housing and cable, present in dist."
+ },
+ "text": {
+  "pass": true,
+  "note": "Rechecked: README now says the housing is sold in lengths of 10 m and more, not on a roll. Own wording, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Recheck: nipple basis, cut zone wording, hazard and README were corrected. Diameters, length, SKU and EAN unchanged and still match."
+ ]
+}

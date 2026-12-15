@@ -1,0 +1,7 @@
+id: wanted.adapter_strap_slot
+kind: adapter_pair
+subject: Adapter from a strap slot to a bolt pattern
+why: No maker publishes the size of helmet strap slots, so the printed tab holds the strap instead of the slot.
+objects:
+- obj.shell.bicycle_helmet
+logged: 2026-12-15

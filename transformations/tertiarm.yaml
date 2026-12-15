@@ -1,0 +1,12 @@
+id: tr.tertiarm
+object: obj.linkage.ikea_tertial
+component: arm
+role: balanced_arm
+robot: true
+built_by: community
+summary: A hobby robot arm reuses the bars and springs of the lamp, cut to length, with printed joints and five hobby servos. The springs take load off the servos.
+added_parts: [printed joints, five hobby servos]
+operations: [disassemble, cut]
+outcome: unknown
+evidence: video
+source_private: true

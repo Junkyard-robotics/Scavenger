@@ -69,7 +69,9 @@ def tube_cart(p: Params) -> Geometry:
     levels = [bottom + i * (top - bottom) / max(1, count - 1) for i in range(count)]
     baskets = [Pos(0, 0, z) * _basket(inner_l, basket_w, depth, rim) for z in levels]
     casters = [
-        Pos(sx * x_tube, sy * (width / 2 - od / 2), 0) * _caster(caster_d, foot)
+        Pos(sx * (x_tube - 0.12 * caster_d), sy * (width / 2 - 0.35 * caster_d), 0)
+        * Rot(0, 0, 90 + 90 * sx)  # trailing inwards, so the casters stay under the cart
+        * _caster(caster_d, foot)
         for sx in (-1, 1)
         for sy in (-1, 1)
     ]
@@ -83,7 +85,10 @@ def tube_cart(p: Params) -> Geometry:
         "upright_left": Placed((-x_tube, 0, height / 2), (-1, 0, 0), (0, 0, 1), ("upright_od_mm",)),
         "upright_right": Placed((x_tube, 0, height / 2), (1, 0, 0), (0, 0, 1), ("upright_od_mm",)),
         "caster_thread": Placed(
-            (x_tube, width / 2 - od / 2, foot), (0, 0, -1), (1, 0, 0), ("caster_d_mm",)
+            (x_tube - 0.12 * caster_d, width / 2 - 0.35 * caster_d, foot),
+            (0, 0, -1),
+            (1, 0, 0),
+            ("caster_d_mm",),
         ),
     }
     return Geometry(

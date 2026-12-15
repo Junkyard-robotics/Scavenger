@@ -1,0 +1,120 @@
+{
+ "id": "obj.bearing.ball_608",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.bore_d_mm.value",
+   "recorded": 8,
+   "in_source": "d 8 mm on both the NSK and Schaeffler sheets",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.outer_d_mm.value",
+   "recorded": 22,
+   "in_source": "D 22 mm on both sheets",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm.value",
+   "recorded": 7,
+   "in_source": "B 7 mm on both sheets",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": 12.1,
+   "in_source": "NSK 0.0121 kg; Schaeffler 12 g",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_static_radial_kg.value",
+   "recorded": 139.4,
+   "in_source": "Schaeffler C0r 1.368 N (dot is thousands, so 1368 N); NSK 1370 N",
+   "pass": true,
+   "note": "1368/9.80665 = 139.49 kg, rounded down to 139.4 as noted"
+  },
+  {
+   "path": "ratings.basic_dynamic_rating_n.value",
+   "recorded": 3297,
+   "in_source": "Schaeffler Cr 3.297 N (3297 N); NSK 3650 N",
+   "pass": true,
+   "note": "Lower value kept, conflict recorded"
+  },
+  {
+   "path": "ratings.limiting_speed_rpm.value",
+   "recorded": 34000,
+   "in_source": "NSK grease 34000 min-1; Schaeffler limiting speed 47.000 1/min",
+   "pass": true,
+   "note": "Lower kept, conflict recorded"
+  },
+  {
+   "path": "ratings.temperature_max_c.value",
+   "recorded": 120,
+   "in_source": "Schaeffler T max 120 degC; T min -30",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.ball_d_mm.value",
+   "recorded": 3.969,
+   "in_source": "NSK Dw 3.969 mm; z = 7 balls",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.inner_ring_shoulder_d_mm.value",
+   "recorded": 12.14,
+   "in_source": "Schaeffler d1 12,14 mm (decimal comma)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.outer_ring_shoulder_d_mm.value",
+   "recorded": 18,
+   "in_source": "Schaeffler D1 18 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.shaft_shoulder_min_mm.value",
+   "recorded": 10,
+   "in_source": "NSK da min 10; Schaeffler d a min 10",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials[cage].material",
+   "recorded": "steel",
+   "in_source": "Schaeffler: steel sheet metal cage",
+   "pass": true,
+   "note": "Describes the Schaeffler part only"
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Bore as female shaft_round on the inner ring facing +z, outer ring as male bearing_seat facing -z on the other face. Types, genders and directions are plausible and mate with the truck wheel_seats."
+ },
+ "roles": {
+  "pass": true,
+  "note": "revolute_bearing pass at envelope level is reasonable; drive_wheel left not_evaluated. No role needs a hazardous part opened. A pulley or idler role is not listed, though the README mentions both."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list is fine for a small steel part; no battery, mains or spring."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own wording, no banned words found. Closure letters (Z, RS) and the W 608 stainless variant are stated without a cited source; kick-scooter use is also unsourced."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Revision cue about W 608 and the Z/RS meanings have no cited source; consider a source or removing.",
+  "Sheets are copies hosted by a distributor, not the makers' own sites; basis manufacturer is acceptable since they are maker data sheets."
+ ]
+}

@@ -1,0 +1,6 @@
+id: wanted.bolt_circle
+kind: port_type
+subject: Screw holes on a circle around a shaft
+why: The mounting holes of wiper motors sit on a radius at equal angles. A bolt pattern is described by two straight pitches and cannot express this.
+objects: [obj.motor.wiper_motor]
+logged: 2026-12-15

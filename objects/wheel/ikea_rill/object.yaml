@@ -1,0 +1,105 @@
+id: obj.wheel.ikea_rill
+kind: sku
+name: IKEA RILL caster, 50 mm, set of four
+family: wheel
+summary: Small furniture caster with a 50 mm wheel and a 4 x 4 cm mounting plate, sold in sets of four.
+aliases: [rill, castor, furniture caster, rolle]
+brand: IKEA
+sku: "966.713.00"
+revision_cues:
+  - "Other regions sell the same published size and load as article 401.887.74."
+  - "A 75 mm version with brakes has the same name, article 568.200.00. Measure the wheel."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 9.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/rill-rolle-grau-96671300/
+    title: RILL Rolle, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+  note: For the set of four.
+price_band: under_10
+updated_at: 2026-12-15
+
+archetype: caster
+archetype_params:
+  wheel_d_mm:
+    value: 50
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Durchmesser 50 mm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/rill-rolle-grau-96671300/
+      title: RILL Rolle, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+  wheel_w_mm: { value: null, unit: mm, note: Not published. }
+  total_height_mm: &hei
+    value: 70
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Gesamthöhe 7 cm'" }
+    second_source: *de
+    note: Published to the nearest centimetre.
+  swivel_offset_mm: { value: null, unit: mm, note: Not published. }
+  plate_l_mm: &plate
+    value: 40
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Inkl. Befestigungsplatten 4x4 cm'" }
+    second_source: *de
+  plate_w_mm: *plate
+envelope_mm: { z: *hei }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package of four, 0.49 kg.
+materials:
+  - { component: wheel, material: pp, basis: manufacturer, source: { <<: *ch, location: "'Rolle: Polypropylen', 'Lauffläche: synthetischer Gummi'" }, note: Polypropylene body with a tread of synthetic rubber. }
+  - { component: fork, material: steel, basis: manufacturer, source: { <<: *ch, location: "'Halterung: Stahl, verzinkt'" }, note: Galvanised. }
+  - { component: mount, material: null, note: Not stated separately. }
+ratings:
+  load_per_caster_kg:
+    value: 45
+    unit: kg
+    basis: manufacturer
+    source: { <<: *ch, location: "'max. Belastung/Rolle 45 kg'" }
+    second_source: *de
+    condition: Per caster, under furniture. Whether standing or rolling is not stated.
+properties:
+  swivel_stated:
+    value: null
+    note: The maker names the 75 mm version as swivelling, but does not say so for this one.
+
+components:
+  - { id: caster, name: Complete caster, separable: "yes", count: 4, note: One set. Furniture screws are not included. }
+  - { id: wheel, name: Wheel with rubber tread, separable: destructive, count: 4, note: Separability is our reading. }
+  - { id: fork, name: Steel holder, separable: "no", count: 4 }
+  - { id: mount, name: Mounting plate, separable: "no", count: 4, note: How the plate joins the holder is not stated. }
+
+ports:
+  - name: plate
+    component: mount
+    type: bolt_pattern
+    gender: female
+    count: 4
+    params:
+      screw: { value: null, note: Not stated. The maker says to choose screws to suit the furniture. }
+      count: { value: null, unit: count, note: Not published. }
+      pitch_x_mm: { value: null, unit: mm, note: Not published. Measure the plate. }
+      pitch_y_mm: { value: null, unit: mm, note: Not published. Measure the plate. }
+    frame: { at: Centre of the mounting plate on top of the caster, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *ch, location: "mounting plates included, screws sold separately" }
+hazards: []
+missing:
+  - Hole pattern, hole size and thickness of the mounting plate.
+  - A statement by the maker that this version swivels, and the swivel offset.
+  - Wheel width.
+  - Net mass of one caster.

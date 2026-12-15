@@ -1,0 +1,130 @@
+id: obj.transmission.bicycle_chain_sprocket
+kind: standard_part
+name: Bicycle chain, 1/2 x 3/32 inch, with 16-tooth sprocket
+family: transmission
+summary: Cycle chain of type 082 C (12.7 mm pitch) with a single 16-tooth sprocket.
+aliases: [bike chain, roller chain, cog, sprocket, derailleur chain]
+brand: SRAM
+sku: CN-870-A1
+revision_cues:
+  - The wide chain of single-speed bicycles (081 C, 1/8 inch) has the same pitch but more room between its plates.
+  - Type I has bushes inside the rollers, type II has none.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 20
+  unit: EUR
+  basis: manufacturer
+  source: &sram
+    url: https://www.sram.com/en/sram/models/cn-870-a1
+    title: SRAM PC-870 Chain
+    kind: product_page
+    retrieved: 2026-12-15
+    location: list price
+  note: Chain only, without the sprocket.
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: chain_set
+archetype_params:
+  pitch_mm: &pitch
+    value: 12.7
+    unit: mm
+    basis: standard
+    source: &iso
+      url: https://cdn.standards.iteh.ai/samples/23532/453a19f1116949d1932b9444b8c54516/ISO-9633-2001.pdf
+      title: "ISO 9633:2001 Cycle chains, published preview"
+      kind: standard
+      retrieved: 2026-12-15
+      location: "Table 1, 082 C: pitch '12,7'"
+  roller_width_mm:
+    value: 2.38
+    unit: mm
+    basis: standard
+    source: { <<: *iso, location: "Table 1, 082 C: width between inner plates, min. '2,38'" }
+    note: Smallest clear width between the inner plates.
+  teeth: &teeth
+    value: 16
+    unit: count
+    basis: manufacturer
+    source:
+      url: https://cdn.shopify.com/s/files/1/0232/3305/files/2023-NEW4130-SizeSpec.pdf
+      title: State Bicycle Co. 4130 Sizing and Specs
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 3, Hubs: '16T Freewheel and Fixed Cog'"
+    second_source: &harris
+      url: https://www.sheldonbrown.com/harris/fixed-sprockets.html
+      title: "Harris Cyclery: 3/32 inch fixed-gear sprockets"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "list of 3/32 inch sprockets, '16 Teeth'"
+    note: A common size, chosen as the example. Count the teeth on yours.
+
+mass_g: { value: null, unit: g, note: Not on the maker page. }
+materials:
+  - { component: chain, material: null, note: Plate and pin material not stated. }
+  - { component: sprocket, material: null, note: Not stated. }
+ratings:
+  tensile_strength_min_n:
+    value: 8000
+    unit: N
+    basis: standard
+    source: { <<: *iso, location: "Table 1, 082 C: tensile strength, min. '8 000'" }
+    condition: Breaking pull on a short sample, applied slowly. Not a working load, and the standard covers use on cycles only.
+properties:
+  roller_diameter_max_mm:
+    value: 7.75
+    unit: mm
+    basis: standard
+    source: { <<: *iso, location: "Table 1, 082 C: roller diameter, max. '7,75'" }
+  width_over_pins_max_mm:
+    value: 8.2
+    unit: mm
+    basis: standard
+    source: { <<: *iso, location: "Table 1, 082 C type I: width over bearing pins, max. '8,2'" }
+    note: Room the chain needs sideways. Type II is at most 7.4 mm.
+  link_count:
+    value: 114
+    unit: count
+    basis: manufacturer
+    source: { <<: *sram, location: "'114 links', also sold longer" }
+
+components:
+  - { id: chain_set, name: Chain and sprocket, separable: "yes", count: 1, note: The two are bought separately. }
+  - { id: chain, name: Chain, separable: "yes", count: 1, note: Its joining link closes without tools. }
+  - { id: sprocket, name: Single sprocket, separable: "yes", count: 1 }
+
+ports:
+  - name: chain_links
+    component: chain
+    type: chain_engage
+    gender: female
+    params: { pitch_mm: *pitch }
+    frame: { at: "Any link of the chain, seen from the tooth side", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: { <<: *iso, location: Table 1 and Figure 1 }
+  - name: sprocket_teeth
+    component: sprocket
+    type: chain_engage
+    gender: male
+    params: { pitch_mm: *pitch, teeth: *teeth }
+    frame: { at: "Centre of the sprocket, z along its axis", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: { <<: *iso, location: "Scope note: sprockets for cycle chains follow ISO 606" }
+  - name: sprocket_bore
+    component: sprocket
+    type: thread
+    gender: female
+    params:
+      designation: { value: null, note: The opened page says only that track sprockets thread onto the hub. Splined sprockets exist too. }
+      length_mm: { value: null, unit: mm }
+    frame: { at: Centre of the sprocket bore, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: { <<: *harris, location: notes on sprocket threads and lockrings }
+    note: From a shop page, not from a sprocket maker.
+hazards: []
+missing:
+  - A second independent source for the chain dimensions.
+  - Tooth thickness, outer diameter and bore of the sprocket.
+  - Mass and material of the chain, and any working load.

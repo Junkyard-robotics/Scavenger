@@ -4,8 +4,8 @@ name: Inline skate wheel, 84 mm
 family: wheel
 summary: Urethane skate wheel with a seat for a 608 bearing on each side.
 aliases: [skate wheel, rollerblade wheel, scooter wheel, inline wheel]
-brand: Pololu
-sku: "3275"
+brand: null
+sku: Pololu 3275
 revision_cues:
   - Diameter and hardness are usually printed on the side of the wheel.
   - Some speed wheels have smaller seats for 688 bearings instead of 608.
@@ -46,24 +46,20 @@ archetype_params:
     value: 22
     unit: mm
     basis: manufacturer
-    source:
-      url: https://www.pololu.com/file/0J774/2674-dimensions.pdf
-      title: Pololu Aluminum Scooter Wheel Adapter for 6mm Shaft, dimension drawing
+    source: &fits { <<: *page, location: "description: works with standard 608 bearings" }
+    second_source: &brg
+      url: https://docs.rs-online.com/bccf/A700000014623443.pdf
+      title: NSK 608 product data sheet (copy hosted by RS)
       kind: datasheet
       retrieved: 2026-12-15
-      location: "sheet 1: boss that enters the seat, diameter '22.0 +0.0/-0.1'"
-    second_source: &brg
-      url: https://patents.google.com/patent/US6065760A/en
-      title: US6065760A Interchangeable skate wheel bearing assembly
-      kind: paper
-      retrieved: 2026-12-15
-      location: "608 bearing: outer diameter approx. 22 mm, width approx. 7.0 mm"
-    note: Nominal size of the part that enters the seat. The bore and its tolerance are not published.
+      location: "'D 22 mm'"
+    note: Outside of the 608 bearing the seller says fits. Its own metal hub for these wheels has a boss of 22.0 mm, +0/-0.1. The real bore and its tolerance are not published.
   seat_depth_mm: &seat_w
     value: 7
     unit: mm
-    basis: standard
-    source: *brg
+    basis: manufacturer
+    source: *fits
+    second_source: { <<: *brg, location: "'B 7 mm'" }
     note: Width of the 608 bearing that fills the seat. The real pocket depth is not published.
 envelope_mm:
   x: { value: 84, unit: mm, basis: manufacturer, source: *specs }
@@ -75,7 +71,7 @@ mass_g:
   unit: g
   basis: manufacturer
   source: { <<: *specs, location: "'Weight: 90 g'" }
-  note: Without bearings.
+  note: One wheel. The page sells it without bearings.
 materials:
   - component: tire
     material: polyurethane
@@ -116,13 +112,13 @@ ports:
       axle_d_mm:
         value: 8
         unit: mm
-        basis: standard
-        source: { <<: *brg, location: "FIG. 4: axle of 8 mm with a self-centering spacer" }
+        basis: manufacturer
+        source: { <<: *brg, location: "'d 8 mm'" }
         note: Bore of the 608 bearing. Depends on fitting two bearings.
       hub_width_mm: { value: null, unit: mm, note: Not published. }
     frame: { at: Centre of the wheel on its axis, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
-    basis: standard
-    source: *brg
+    basis: manufacturer
+    source: *fits
 
 modifiable_zones:
   - component: core

@@ -1,0 +1,113 @@
+{
+ "id": "obj.joint.action_camera_mount",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.prong_pitch_mm",
+   "recorded": 6.2,
+   "in_source": "drawing: prong 3, gap 3.2",
+   "pass": true,
+   "note": "Other source gives 3 + 3.5 = 6.5 (includes tolerance); conflict recorded."
+  },
+  {
+   "path": "archetype_params.prong_w_mm",
+   "recorded": 3,
+   "in_source": "drawing 3; GoProScad leg width 3",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.bolt_d_mm",
+   "recorded": 5,
+   "in_source": "GoProScad hole diameter 5 // M5",
+   "pass": true,
+   "note": "TRumi guide mentions an M5 nut and the camera's thumbscrew."
+  },
+  {
+   "path": "properties.prong_outer_d_mm",
+   "recorded": 15,
+   "in_source": "drawing diameter 15; GoProScad outer diameter 15",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.prong_stack_width_mm",
+   "recorded": 15.4,
+   "in_source": "drawing (15.4) = 3x3 + 2x3.2",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.prong_hole_d_mm",
+   "recorded": [
+    5.3,
+    5.5
+   ],
+   "in_source": "drawing 5.5 confirmed; 5.3 from go-pro-mounts source file not visible",
+   "pass": null,
+   "note": "Only the 5.5 end was confirmed."
+  },
+  {
+   "path": "properties.hole_to_base_mm",
+   "recorded": 11.5,
+   "in_source": "drawing 11.5",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.screw_reach_mm",
+   "recorded": [
+    18,
+    18.5
+   ],
+   "in_source": "GoProScad 18; go-pro-mounts README 'about 18.5mm sticking out'",
+   "pass": true,
+   "note": "The 18.5 refers to a different design's thumbscrew build."
+  },
+  {
+   "path": "ports.base_thread.params.designation",
+   "recorded": "1/4-20 UNC",
+   "in_source": "fits any 1/4-20 tripod or mount",
+   "pass": true,
+   "note": "'UNC' added by the record, not on the page."
+  },
+  {
+   "path": "price.value",
+   "recorded": 29.99,
+   "in_source": "price not shown in the fetched page text (add-to-cart only)",
+   "pass": null,
+   "note": "Source not reachable for this value (page is script-driven)."
+  },
+  {
+   "path": "sku",
+   "recorded": "ABQRT-003",
+   "in_source": "SKU not listed in text; appears in the URL",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Three-prong side and 1/4-20 base thread are plausible. Gender naming for prongs is a convention and explained in the note; directions are plausible."
+ },
+ "roles": {
+  "pass": true,
+  "note": "lockable_pivot (envelope level) is reasonable; hinge_joint fail is correct. The record's own caveat that only friction holds the angle is present."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No hazardous part. The page carries a nickel warning; consider noting it, not required by the vocabulary."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain and accurate, no banned words. README calls it the tripod adapter but the set also contains a ball joint adapter, which has no port."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Price 29.99 and prong hole 5.3 could not be reconfirmed.",
+  "Thumbnail is a crude slotted block with a knob; prongs hardly readable.",
+  "The page itself names neither M5 nor prongs; all prong data is community (precedent), correctly labelled."
+ ]
+}

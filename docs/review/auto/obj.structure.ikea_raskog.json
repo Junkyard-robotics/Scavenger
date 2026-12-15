@@ -1,0 +1,100 @@
+{
+ "id": "obj.structure.ikea_raskog",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 450,
+   "in_source": "Breite 45 cm (CH and DE copies)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 350,
+   "in_source": "Länge 35 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": 770,
+   "in_source": "Höhe 77 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_total_kg",
+   "recorded": 18,
+   "in_source": "Max Belastung 18 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_per_shelf_kg",
+   "recorded": 6,
+   "in_source": "Tragkraft pro Ebene 6 kg; Höchstbelastung pro Regalboden 6 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 39.95,
+   "in_source": "CHF 39.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Only package: 6.83 kg (carton)",
+   "pass": true,
+   "note": "Null is correct."
+  },
+  {
+   "path": "archetype_params.basket_count",
+   "recorded": 3,
+   "in_source": "Manual shows three baskets",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.frame",
+   "recorded": "steel",
+   "in_source": "Stahl, Pulverbeschichtung auf Epoxibasis",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.upright_od_mm",
+   "recorded": 30,
+   "in_source": "Not in any IKEA source; estimate from a simulation mesh (not opened here)",
+   "pass": null,
+   "note": "Flagged inferred and 'measure first' in the record; honest. Gates the tube_round ports."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Rims, mesh floors, two tube pairs and four caster studs match the manual drawings. Normals point outward. Tube-pair frames have z horizontal, acceptable."
+ },
+ "roles": {
+  "pass": true,
+  "note": "chassis_frame and caster pass are fair at light_structural/envelope with the stated conditions; frame_member correctly not evaluated."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "None needed for the intact trolley."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate, own words, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Thumbnail shows a small stray block in the bottom basket (geometry artefact).",
+  "The note on caster part numbers differing between manual versions 3 and 4 could not be checked (v3 not available).",
+  "Tube OD/spacing/basket depth are single-source estimates; keep the 'measure' warning."
+ ]
+}

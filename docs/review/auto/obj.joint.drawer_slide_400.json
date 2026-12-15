@@ -1,0 +1,115 @@
+{
+ "id": "obj.joint.drawer_slide_400",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 400,
+   "in_source": "SL 400 in row 3832-0040, page 83",
+   "pass": true,
+   "note": "SL is not defined in words on the sheet; drawing shows it as the closed length of the outer member."
+  },
+  {
+   "path": "archetype_params.travel_mm",
+   "recorded": 406,
+   "in_source": "TR 406 in row 3832-0040",
+   "pass": true,
+   "note": "TR spans the extended stroke in the drawing; sheet calls it 100% extension. Summary wording 'a further 406 mm' is slightly loose."
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": 45.7,
+   "in_source": "45.7 on the end-view drawing, page 82",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": 12.7,
+   "in_source": "12.7mm slide thickness (14 mm with mounting bracket)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_per_pair_kg",
+   "recorded": 50,
+   "in_source": "L 50 kg, maximum for a pair, side mounted, 450 mm apart; vertical mounting only",
+   "pass": true,
+   "note": "The white DW finish is rated 45 kg; the record is the DZ finish, so fine. The 80,000 figure is only an icon with no word 'cycles' on the sheet."
+  },
+  {
+   "path": "properties.temperature_min_c / temperature_max_c",
+   "recorded": [
+    -20,
+    70
+   ],
+   "in_source": "-20 to +70 degC",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.screw_head_height_max_mm / diameter",
+   "recorded": [
+    2.5,
+    9.6
+   ],
+   "in_source": "Max head ht 2.5 mm / dia 9.6 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.inner_slots.params",
+   "recorded": {
+    "slot": "9.5 x 4.4",
+    "pitch": 128,
+    "last": 342
+   },
+   "in_source": "Drawing: 4.4 x 9.5 slot on the inner (TR side) member, 128.0 pitch, E 342 in row 0040",
+   "pass": true,
+   "note": "Drawing also shows a 4.7 x 7.9 slot and round 4.4 holes."
+  },
+  {
+   "path": "ports.outer_slots.params",
+   "recorded": {
+    "slot": "9.5 x 4.6",
+    "F": 224,
+    "G": 320,
+    "first_hole_mm": 35
+   },
+   "in_source": "Drawing: 4.6 x 9.5 slot on the outer (SL side) member, 35.0 from front, 128.0 second hole, F 224, G 320 in row 0040",
+   "pass": true,
+   "note": "The claim that the large holes are 6.4 mm at 128/224/320 is only partly readable on the drawing (the 6.4 callout points at the H position, absent on 0040). Round 4.6 (4x) holes also exist."
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "W 1.22 kg listed, not stated whether one slide or a pair",
+   "pass": true,
+   "note": "Null is correct and the note is accurate."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "plate_slotted/female on outer and inner members is plausible. Opposite z on the two members is right for a slide that sits between cabinet and drawer sides."
+ },
+ "roles": {
+  "pass": true,
+  "note": "prismatic_guide at envelope level with side play and stiffness as unknowns is reasonable. frame_member rows are not evaluated. No opened hazardous part needed."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list is reasonable for this plain variant (no spring). Finger pinch between members is not in the vocabulary. SC and HDSC variants carry a self-close spring but are not this record."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain and own wording, no banned words. 'Both outer members' is ambiguous (outer and inner members). revision_cues has no source of its own (the SC and TR variants do exist as separate Accuride sheets)."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Source copy used: Accuride 3832 datasheet 08/22 (saved copy), pages 82 and 83, drawing viewed as an image.",
+  "Clarify 'Both outer members' in the README as 'the outer and inner members'.",
+  "80,000 cycles in the rating condition is read from an icon; consider saying 'an 80,000 figure'."
+ ]
+}

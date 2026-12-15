@@ -117,15 +117,16 @@ def grid_plate(p: Params) -> Geometry:
     hole_h = p.draw("hole_h_mm", hole_w)
     p.only_drawn("hole margin and corner radius")
     board = round_vertical_edges(Box(width, height, thick, align=BOTTOM), 0.015 * width)
+    stagger = p.values.get("stagger_mm") or 0.0
     nx = int((width - pitch_x) / pitch_x)
-    ny = int((height - pitch_y) / pitch_y)
+    ny = int((height - pitch_y - stagger) / pitch_y)
+    shift = (-stagger / 2, stagger / 2)
     cutter = Box(hole_w, hole_h, 3 * thick)
     holes = [
-        Pos((i - (nx - 1) / 2) * pitch_x, (j - (ny - 1) / 2) * pitch_y, thick / 2) * cutter
+        Pos((i - (nx - 1) / 2) * pitch_x, (j - (ny - 1) / 2) * pitch_y + shift[i % 2], thick / 2)
+        * cutter
         for i in range(nx)
         for j in range(ny)
-        # Slots of neighbouring rows are offset when they would otherwise touch.
-        if hole_h < pitch_y or (i + j) % 2 == 0
     ]
     board -= holes
     return Geometry(
@@ -139,7 +140,8 @@ def grid_plate(p: Params) -> Geometry:
 
 
 def deck(p: Params) -> Geometry:
-    length, width, thick = p.need("length_mm", "width_mm", "thickness_mm")
+    length, width = p.need("length_mm", "width_mm")
+    thick = p.draw("thickness_mm", 0.05 * width)
     base = p.draw("wheelbase_mm", 0.45 * length)
     pitch_x = p.draw("truck_pitch_x_mm", 0.07 * length)
     pitch_y = p.draw("truck_pitch_y_mm", 0.2 * width)
@@ -199,6 +201,10 @@ def pipe_set(p: Params) -> Geometry:
     bore = p.draw("socket_id_mm", od)
     outer = p.draw("fitting_od_mm", od + 2.6 * wall)
     p.only_drawn("elbow body")
+    shown = 9 * od
+    if length > shown:  # a sales length would be a thread on the page
+        p.only_drawn("pipe cut short in the drawing")
+        length = shown
     reach = socket + 0.55 * outer
     solid = rod((0, 0, 0), (0, 0, reach), outer) + rod((0, 0, reach), (reach, 0, reach), outer)
     solid += Pos(0, 0, reach) * Sphere(outer / 2)
@@ -215,8 +221,8 @@ def pipe_set(p: Params) -> Geometry:
         solids={"pipe": tube(od, wall, length), "fitting": fitting},
         ports={
             "pipe_base": Placed((0, 0, 0), DOWN, X),
-            "pipe_top": Placed((0, 0, length), UP, X, ("length_mm",)),
-            "socket_base": Placed((0, 0, top), DOWN, X, ("length_mm", "socket_depth_mm")),
+            "pipe_top": Placed((0, 0, length), UP, X, ("pipe cut short in the drawing",)),
+            "socket_base": Placed((0, 0, top), DOWN, X, ("pipe cut short in the drawing",)),
             "socket_side": Placed((reach, 0, top + reach), X, UP, ("elbow body",)),
         },
         explode={"fitting": (0, 0, 2.5 * socket)},

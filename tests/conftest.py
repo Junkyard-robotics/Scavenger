@@ -88,3 +88,17 @@ def vocab():
 @pytest.fixture
 def policy():
     return load_policy()
+
+
+def pytest_addoption(parser):
+    parser.addoption("--update-golden", action="store_true", help="Rewrite tests/golden.")
+
+
+@pytest.fixture(scope="session")
+def dist(tmp_path_factory):
+    """One full build, shared by the tests that read the outputs."""
+    from scavenger.build.pipeline import build
+
+    folder = tmp_path_factory.mktemp("out") / "dist"
+    build(dist=folder)
+    return folder

@@ -1,0 +1,77 @@
+{
+ "id": "obj.enclosure.ikea_samla",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 390,
+   "in_source": "Breite 39 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 280,
+   "in_source": "Tiefe 28 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": 280,
+   "in_source": "Höhe 28 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.volume_l",
+   "recorded": 22,
+   "in_source": "Inhalt 22 l",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 3.95,
+   "in_source": "CHF 3.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.box",
+   "recorded": "pp",
+   "in_source": "Polypropylen",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 0.70 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Unchanged from the first check; plausible and outward."
+ },
+ "roles": {
+  "pass": true,
+  "note": "enclosure correctly not evaluated until inner size is known."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No gap found."
+ },
+ "text": {
+  "pass": true,
+  "note": "README now says only the separate lid keeps dust out, matching the IKEA lid text."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the first check: computed mass no longer given (wall, ribs and lip are drawn only; cross-check explains why); README dust wording fixed."
+ ]
+}

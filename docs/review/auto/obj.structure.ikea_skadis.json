@@ -1,0 +1,92 @@
+{
+ "id": "obj.structure.ikea_skadis",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 560,
+   "in_source": "Breite 56 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": 560,
+   "in_source": "Höhe 56 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 19.95,
+   "in_source": "CHF 19.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.board",
+   "recorded": "fibreboard",
+   "in_source": "Hartfaserplatte, Acrylfarbe",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.wall_screw_spacing_mm",
+   "recorded": 400,
+   "in_source": "Manual page 6: 56 x 56 cm, X = 40 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.hole_w_mm/hole_h_mm",
+   "recorded": "5 / 15",
+   "in_source": "slotDims = [5,15] and tower README 5 x 15 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.pitch_x_mm/pitch_y_mm",
+   "recorded": "20 / 40",
+   "in_source": "slotDist = [20,40]; 20 mm grid with every second cell",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": 5,
+   "in_source": "Sources say 5 mm, 5.2 mm and 3 mm (3 mm is for printed panels)",
+   "pass": true,
+   "note": "Conflicts are listed in the record."
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 1.74 kg with rail",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Slot grid and plain lower edge match the manual drawings and the community models."
+ },
+ "roles": {
+  "pass": true,
+  "note": "mounting_grid pass is fair. platform_plate pass with an unresolved thickness and no rating is generous; keep the conditions."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "None expected."
+ },
+ "text": {
+  "pass": true,
+  "note": "Accurate, own words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Thickness is precedent-only and conflicted (3, 5, 5.2 mm); roles with thickness_known pass should say so.",
+  "Thumbnail slot pattern looks right."
+ ]
+}

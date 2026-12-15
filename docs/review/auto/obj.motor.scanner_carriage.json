@@ -1,0 +1,94 @@
+{
+ "id": "obj.motor.scanner_carriage",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "envelope_mm.x.low",
+   "recorded": 249,
+   "in_source": "Epson V39II AU page: width 249 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.x.high",
+   "recorded": 375,
+   "in_source": "Epson ET-2850: 375 x 347 x 187 mm (W x D x H)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.y.low",
+   "recorded": 185,
+   "in_source": "Canon TR160: approx. 322 x 185 x 66 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.y.high",
+   "recorded": 367,
+   "in_source": "Canon LiDE 300: 250 x 367 x 42 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.z",
+   "recorded": [
+    38.1,
+    187
+   ],
+   "in_source": "Epson V39 US page 1.5 in (38.1 mm, recomputed); ET-2850 187 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    1400,
+    5400
+   ],
+   "in_source": "V39II: approx. 1.4 kg; ET-2850: 5,4 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.scan_length_mm.value",
+   "recorded": [
+    297,
+    297
+   ],
+   "in_source": "V39II: 216 x 297 mm (A4+Letter); V39 US: flatbed 8.5 x 11.7 in",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.scanner_supply.value",
+   "recorded": "USB, 5 V, 500 mA",
+   "in_source": "V39 US: rating 5 V, 500 mA; AU: USB 2.0 bus power (500mA, 5V); LiDE 300 also lists AC 100-240 V",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "No ports are described, as the dimensions are unknown. Honest."
+ },
+ "roles": {
+  "pass": true,
+  "note": "All roles not_evaluated or failing for lack of travel, rod and motor data; nothing claimed. Agreeable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Mains supply of printers is listed with keep-closed wording."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, no banned words; says the sizes are those of the whole machine."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "No thumbnail exists (archetype has no generator); geometry status pending.",
+  "Envelope is of donor machines, not of the axis; clearly said in notes."
+ ]
+}

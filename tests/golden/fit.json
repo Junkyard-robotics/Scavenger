@@ -1,0 +1,12 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "port_a": "inline_84mm#seat_left",
+ "port_b": "motor_shaft_6mm_d",
+ "result": "adapter_needed",
+ "reasons": [
+  "An adapter from bearing_seat to shaft_d can be generated."
+ ],
+ "missing": [],
+ "mating_transform_mm": null
+}

@@ -1,0 +1,160 @@
+id: obj.structure.ikea_lack
+kind: sku
+name: IKEA LACK side table, 55 x 55 cm
+family: structure
+summary: Light square table with a thick honeycomb-filled top and four square legs that screw in by hand.
+aliases: [lack, side table, coffee table, beistelltisch]
+brand: IKEA
+sku: "304.499.08"
+revision: "Manual AA-2606170, version 1"
+revision_cues:
+  - "The article number changes with the colour. A 35 x 35 cm table has the same name."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 9.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/lack-beistelltisch-weiss-30449908/
+    title: LACK Beistelltisch, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: under_10
+updated_at: 2026-12-15
+
+archetype: table
+archetype_params:
+  length_mm: &len
+    value: 550
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Länge 55 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/lack-beistelltisch-weiss-30449908/
+      title: LACK Beistelltisch, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+  width_mm: &wid
+    value: 550
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Breite 55 cm'" }
+    second_source: *de
+  height_mm: &hei
+    value: 450
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höhe 45 cm'" }
+    second_source: *de
+  top_thickness_mm: &thick
+    value: 50
+    unit: mm
+    basis: precedent
+    source: &model
+      url: https://github.com/thomasnordquist/openscad-ikea-lack-assembly/blob/HEAD/ikea_lack_table.scad
+      title: openscad-ikea-lack-assembly, table model
+      kind: repository
+      retrieved: 2026-12-15
+      location: tabletopWidth = 50
+    note: From one community model. The maker does not publish it.
+  leg_section_mm:
+    value: 50
+    unit: mm
+    basis: precedent
+    source: { <<: *model, location: tableBaseEdgeLength = 50 }
+    second_source:
+      url: https://github.com/rcj4747/3dp_lack_enclosure/blob/HEAD/bottom_corners.scad
+      title: 3dp_lack_enclosure, corner part
+      kind: repository
+      retrieved: 2026-12-15
+      location: leg_width = 50
+    note: Side of the square leg. The maker does not publish it.
+envelope_mm: { x: *len, y: *wid, z: *hei }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package, 3.59 kg.
+materials:
+  - component: top
+    material: fibreboard
+    basis: manufacturer
+    source: { <<: *ch, location: "'Deckplatte: Spanplatte, Papierfüllung in Wabenstruktur, Hartfaserplatte'" }
+    note: Hardboard skins over a paper honeycomb, with particleboard inside. Mostly hollow, so it is far lighter than solid board.
+  - component: legs
+    material: particleboard
+    basis: manufacturer
+    source: { <<: *ch, location: "'Beine: Spanplatte, Hartfaserplatte, Papierfolie'" }
+    note: Particleboard and hardboard under paper foil. A builder who shortened the legs reports that they are hollow.
+ratings:
+  load_top_kg:
+    value: 10
+    unit: kg
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höchstbelastung der Tischplatte: 10 kg'" }
+    second_source: &manual
+      url: https://www.ikea.com/ch/de/assembly_instructions/lack-beistelltisch-weiss__AA-2606170-1-2.pdf
+      title: LACK assembly instructions AA-2606170-1
+      kind: manual
+      retrieved: 2026-12-15
+      location: "page 2: maximum load 10 kg"
+    condition: On the top of the standing table. How the load is spread is not stated.
+
+components:
+  - { id: table, name: Complete table, separable: "no", count: 1 }
+  - { id: top, name: Table top, separable: "yes", count: 1 }
+  - { id: legs, name: Legs, separable: "yes", count: 4, note: Each turns onto a double-ended screw by hand. }
+
+ports:
+  - name: face_top
+    component: top
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: *len
+      h_mm: *wid
+      thickness_mm: *thick
+    frame: { at: Centre of the table top, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *ch, location: "dimensions 55 x 55 cm" }
+  - name: face_under
+    component: top
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: *len
+      h_mm: *wid
+      thickness_mm: *thick
+    frame: { at: Underside of the table top, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *ch, location: "dimensions 55 x 55 cm" }
+  - name: leg_screw
+    component: legs
+    type: thread
+    gender: male
+    count: 4
+    access: after_disassembly
+    params:
+      designation: { value: null, note: Double-ended wood screw; its size is not printed. }
+      length_mm: { value: null, unit: mm }
+    frame: { at: Upper end of a leg, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *manual, location: "page 1: four double-ended screws, part 115980" }
+
+modifiable_zones:
+  - component: top
+    operation: drill
+    region: Faces of the top, away from the legs
+    allowed: unknown
+    basis: inferred
+    source: { <<: *ch, location: material list of the top }
+    note: The core is paper honeycomb, so a screw holds only in the thin skin. Where solid board lies is not published.
+hazards: []
+missing:
+  - Net mass.
+  - Top thickness and leg section from the maker.
+  - Size of the leg screws.
+  - Thickness of the skins and the place of solid board inside the top.

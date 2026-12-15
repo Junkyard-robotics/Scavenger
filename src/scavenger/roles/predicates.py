@@ -10,9 +10,10 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import wraps
 from typing import Literal
 
-from scavenger.features import ComponentFeatures, Feature, weakest
+from scavenger.features import RANK, ComponentFeatures, Feature, weakest
 from scavenger.models import Port
 
 Status = Literal["pass", "fail", "not_evaluated"]
@@ -57,8 +58,19 @@ PREDICATES: dict[str, Predicate] = {}
 
 
 def predicate(fn: Predicate) -> Predicate:
-    PREDICATES[fn.__name__] = fn
-    return fn
+    """Register a predicate. Without an archetype nobody has looked at the shape, the
+    ports or the hazards yet, so their absence is a gap in the record, not a no."""
+
+    @wraps(fn)
+    def check(f: ComponentFeatures) -> Result:
+        result = fn(f)
+        assumed = result.status == "fail" or fn.__name__ == "hazard_check"
+        if not f.shape_known and assumed and not (f.hazards and result.category == "hazard"):
+            return Result("not_evaluated", (), ("archetype",), result.category)
+        return result
+
+    PREDICATES[fn.__name__] = check
+    return check
 
 
 def _trait(name: str, *traits: str) -> None:
@@ -67,7 +79,7 @@ def _trait(name: str, *traits: str) -> None:
         return Result("pass" if ok else "fail", ("archetype",), (), "shape")
 
     check.__name__ = name
-    PREDICATES[name] = check
+    predicate(check)
 
 
 def _known(name: str, *numbers: str) -> None:
@@ -75,7 +87,7 @@ def _known(name: str, *numbers: str) -> None:
         return _numbers(f, *numbers)
 
     check.__name__ = name
-    PREDICATES[name] = check
+    predicate(check)
 
 
 def _numbers(f: ComponentFeatures, *names: str) -> Result:
@@ -214,7 +226,9 @@ def swivel_axis_offset(f: ComponentFeatures) -> Result:
         return Result(status, offset.inputs, (), "geometry", offset.basis)
     # The maker calling it a swivel caster states the offset without giving its size.
     stated = _property(f, "swivel_stated", "geometry")
-    return stated if stated.status == "pass" else Result("not_evaluated", (), offset.missing)
+    return (
+        stated if stated.status == "pass" else Result("not_evaluated", (), offset.missing, "shape")
+    )
 
 
 # Ports.
@@ -236,7 +250,9 @@ def axle_port_present(f: ComponentFeatures) -> Result:
 @predicate
 def output_port_present(f: ComponentFeatures) -> Result:
     wanted = {"shaft_round", "shaft_d", "thread"}
-    return _ports([p for p in f.ports if p.type in wanted and p.name.startswith("output")])
+    outputs = [p for p in f.ports if p.type in wanted and p.name.startswith("output")]
+    # One good output is enough, so the best documented one speaks for the part.
+    return _ports(sorted(outputs, key=lambda p: RANK.index(p.basis))[:1])
 
 
 @predicate
@@ -306,6 +322,18 @@ def compliant_material(f: ComponentFeatures) -> Result:
     material = f.materials[f.component][0]
     soft = f.material_class.get(material or "", {}).get("compliant", False)
     return Result("pass" if soft else "fail", own.inputs, (), "material", own.basis)
+
+
+@predicate
+def rigid_material(f: ComponentFeatures) -> Result:
+    own = material_known(f)
+    if own.status != "pass":
+        return own
+    soft = any(
+        f.material_class.get(f.materials[i.removeprefix("materials.")][0], {}).get("compliant")
+        for i in own.inputs
+    )
+    return Result("fail" if soft else "pass", own.inputs, (), "material", own.basis)
 
 
 # Ratings, motors, springs, interfaces, hazards.

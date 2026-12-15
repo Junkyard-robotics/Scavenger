@@ -1,0 +1,6 @@
+id: wanted.junkyard_part_608
+kind: library_link
+subject: Part record for the 608 ball bearing in the Junkyard library
+why: The pinned library commit has no part records, so same_as stays null. The bearing should link to the library part once it exists.
+objects: [obj.bearing.ball_608]
+logged: 2026-12-15

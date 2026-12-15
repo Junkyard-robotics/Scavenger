@@ -1,0 +1,18 @@
+id: tr.trumi_camera_prongs
+object: obj.joint.action_camera_mount
+component: mount
+role: lockable_pivot
+robot: false
+built_by: community
+summary: A robotics supplier fixes an action camera to the printed holder of a handheld gripper that records training data. The prong joint is held by an M5 nut and the camera's thumbscrew.
+joints:
+  - { port_a: prongs, port_b: printed camera holder, method: M5 nut and thumbscrew }
+added_parts: [printed holder, M5 nut, action camera]
+outcome: unknown
+evidence: photo
+source:
+  url: https://docs.trossenrobotics.com/trumi/_downloads/10ce998c3f31c2429ea02107f14523ad/TRumi%20Assembly%20Guide.pdf
+  title: Trossen Robotics TRumi Assembly Guide
+  kind: manual
+  retrieved: 2026-12-15
+  location: camera mounting step

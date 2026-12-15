@@ -1,0 +1,16 @@
+id: tr.hoverbot_balancing
+object: obj.motor.hoverboard_hub_motor
+component: hub_motor
+role: hub_motor_wheel
+robot: true
+built_by: community
+summary: A radio-controlled robot balances on two hoverboard wheels. Its author notes that it falls if it is driven too fast.
+added_parts: [motor controller, microcontroller, inertial sensor]
+outcome: unknown
+evidence: repo
+source:
+  url: https://github.com/LuSeKa/HoverBot
+  title: HoverBot
+  kind: repository
+  retrieved: 2026-12-15
+  location: README

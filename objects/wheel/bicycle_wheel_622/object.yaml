@@ -1,0 +1,128 @@
+id: obj.wheel.bicycle_wheel_622
+kind: standard_part
+name: Bicycle front wheel, 622 mm rim (700C)
+family: wheel
+summary: Spoked front wheel with a 622 mm rim and a quick-release hub, 100 mm between the locknuts.
+aliases: [bike wheel, 700c wheel, 28 inch wheel, 29 inch wheel, spoked wheel]
+revision_cues:
+  - The tyre side or the rim carries a size mark with 622 in it.
+  - A hollow axle with a skewer, a solid axle with nuts and a thru axle are three different interfaces.
+  - A rim for rim brakes has a flat braking track; a disc hub has a rotor mount.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: "Only a bare rim was priced (from CHF 42), not a whole wheel." }
+updated_at: 2026-12-15
+
+archetype: spoked_wheel
+archetype_params:
+  rim_bsd_mm:
+    value: 622
+    unit: mm
+    basis: manufacturer
+    source:
+      url: https://www.schwalbe.com/en/technology-faq/tire-dimensions/
+      title: "Schwalbe: Tire dimensions"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'the tire size 37-622 fits on a 622 x 19C rim'"
+    second_source:
+      url: https://www.sheldonbrown.com/tire-sizing.html
+      title: "Sheldon Brown: Tire Sizing Systems"
+      kind: paper
+      retrieved: 2026-12-15
+      location: "'a 700 x 38 hybrid tire would be a 38-622'"
+  tyre_w_mm: { value: null, unit: mm, note: Depends on the tyre fitted. }
+  outer_diameter_mm: { value: null, unit: mm, note: Depends on the tyre fitted. Measure the wheel with its tyre. }
+  over_locknut_mm: &old
+    value: 100
+    unit: mm
+    basis: manufacturer
+    source: &hub
+      url: https://www.dtswiss.com/en/components/hubs-and-rws/hubs-road/350
+      title: DT Swiss 350 road hub
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "front, non disc, 32 holes (H350AAQXR32SA7236S): 'Built-in dimension 100 mm'"
+    second_source:
+      url: https://cdn.shopify.com/s/files/1/0232/3305/files/2023-NEW4130-SizeSpec.pdf
+      title: State Bicycle Co. 4130 Sizing and Specs
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 3, Hubs: 'F: 100mm'"
+  axle_d_mm: &axle { value: null, unit: mm, note: "The maker names a '5 mm quick release', which is the skewer, not the axle end. Measure the axle." }
+
+mass_g: { value: null, unit: g, note: "Only parts are published: rim 460 g and hub 146 g of the reference parts." }
+materials:
+  - component: rim
+    material: aluminium
+    basis: manufacturer
+    source: &rim
+      url: https://www.dtswiss.com/en/components/rims-road/performance/r-460
+      title: DT Swiss R 460 rim
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Material ALUMINIUM'"
+  - { component: tire, material: null, note: No tyre was read. }
+  - { component: hub, material: null, note: Not read from the maker page. }
+  - { component: spokes, material: null, note: Not published for the reference parts. }
+ratings:
+  system_weight_max_kg:
+    value: 110
+    unit: kg
+    basis: manufacturer
+    source: { <<: *rim, location: "'Max. System weight 110 kg'" }
+    condition: Rim R 460 on a bicycle, rider and bicycle together, road use. It is not a load per wheel.
+properties:
+  rim_erd_mm:
+    value: 596
+    unit: mm
+    basis: manufacturer
+    source: { <<: *rim, location: "rim brake, 32 holes: 'Reference diameter ERD 596 mm'" }
+    note: Differs per rim model; needed only to choose spokes.
+  rim_outer_width_mm:
+    value: 23
+    unit: mm
+    basis: manufacturer
+    source: { <<: *rim, location: "rim brake version: 'Outer width 23 mm'" }
+  rim_inner_width_mm:
+    value: 18
+    unit: mm
+    basis: manufacturer
+    source: { <<: *rim, location: "'Inner Width 18 mm'" }
+  spoke_holes:
+    value: 32
+    unit: count
+    basis: manufacturer
+    source: { <<: *rim, location: "RTR046RPN32S011270: 'Number of holes 32'" }
+
+components:
+  - { id: wheel, name: Wheel, separable: "yes", count: 1, note: "Described from two maker parts, a DT Swiss R 460 rim and a 350 hub. The maker page does not sell them as one wheel." }
+  - { id: tire, name: Tyre and tube, separable: with_tools, count: 1 }
+  - id: rim
+    name: Rim
+    separable: with_tools
+    count: 1
+    mass_g: { value: 460, unit: g, basis: manufacturer, source: { <<: *rim, location: "rim brake, 32 holes: 'Net weight 460 g'" } }
+  - id: hub
+    name: Front hub with bearings and axle
+    separable: with_tools
+    count: 1
+    mass_g: { value: 146, unit: g, basis: manufacturer, source: { <<: *hub, location: "32 holes: 'Net weight 146 g'" } }
+  - { id: spokes, name: Spokes and nipples, separable: with_tools, count: 32 }
+
+ports:
+  - name: axle
+    component: hub
+    type: axle_through
+    gender: male
+    params: { axle_d_mm: *axle, hub_width_mm: *old }
+    frame: { at: Centre of the hub on the wheel axis, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *hub, location: "'Axle system 5 mm quick release', 'Built-in dimension 100 mm'" }
+    note: The axle ends sit in the two dropouts of a fork. This hub has no seat for a chainring or a brake rotor, so a motor needs a hub that has one.
+hazards: []
+missing:
+  - Diameter of the axle end that enters the dropout.
+  - Outer diameter, width and material of the tyre.
+  - Hub flange diameter and spoke-hole circle.
+  - Mass of a whole wheel, and any load rating per wheel.

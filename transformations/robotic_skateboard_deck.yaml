@@ -1,0 +1,18 @@
+id: tr.robotic_skateboard_deck
+object: obj.structure.skateboard_deck
+component: deck
+role: platform_plate
+robot: true
+built_by: literature
+summary: A student team put motors, batteries and weighted arms on a skateboard. The robot swung itself higher in a half pipe and made a 180 degree spin. The deck carries the whole structure. Its brand and size are not stated.
+joints:
+  - { port_a: truck_front, port_b: skateboard truck, method: the skateboard's own mounting }
+added_parts: [aluminium frame, gearmotors, batteries, microcontroller]
+outcome: reported_working
+evidence: photo
+source:
+  url: https://sites.google.com/a/eng.ucsd.edu/156b-2012-spring-team21/final-design
+  title: UCSD Robotic Skateboard, MAE 156B 2012 team 21, Final Design
+  kind: paper
+  retrieved: 2026-12-15
+  location: results of the final prototype and Final Design

@@ -1,0 +1,6 @@
+id: wanted.staggered_slot_grid
+kind: port_type
+subject: Grid of upright slots with every second column shifted
+why: The hole_grid port has one hole diameter and a plain grid. It cannot state a slot's height or the shift between columns, which a clip for this board needs.
+objects: [obj.structure.ikea_skadis]
+logged: 2026-12-15

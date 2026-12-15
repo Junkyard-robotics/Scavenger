@@ -1,0 +1,16 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "port_a": "ikea_raskog#upright_left",
+ "port_b": "plate_m4_40",
+ "status": "needs_measurement",
+ "pair": {
+  "from": "tube_round",
+  "to": "bolt_pattern"
+ },
+ "measure": [
+  "od_mm"
+ ],
+ "why": "The record has no size for this that a standard fixes or two sources agree on.",
+ "files": []
+}

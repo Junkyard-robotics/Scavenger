@@ -1,0 +1,126 @@
+{
+ "id": "obj.motor.wiper_motor",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.shaft_d_mm.value",
+   "recorded": [
+    9.3,
+    15.7
+   ],
+   "in_source": "DOGA p33 knurled 9.3, p38 13.26, p44 15.70",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.length_mm.value",
+   "recorded": [
+    159.1,
+    275
+   ],
+   "in_source": "Bosch WDD2 drawing 159.1; DOGA 259 R drawing 275",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.y",
+   "recorded": [
+    108.4,
+    162.6
+   ],
+   "in_source": "Bosch drawing 108.4; DOGA 259 R drawing 162.6",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    1040,
+    1280
+   ],
+   "in_source": "Bosch WDD2: weight 1,040 g; Robotistan 12 V 55 rpm: Weight 1280gr",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.nominal_torque_nm.value",
+   "recorded": [
+    8,
+    20
+   ],
+   "in_source": "DOGA 319 R nominal 8 Nm; 259 R nominal 20 Nm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.stall_torque_nm.value",
+   "recorded": [
+    50,
+    130
+   ],
+   "in_source": "DOGA 319 R stall 50 Nm; 259 R stall 130 Nm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.output_speed_rpm.value",
+   "recorded": [
+    30,
+    63
+   ],
+   "in_source": "259 R: 30, 30/45, 35, 35/52; 319 R: 34 to 40/63 (and 50)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.mount_hole_radius_mm.value",
+   "recorded": [
+    36,
+    45
+   ],
+   "in_source": "319 R: (3x) R36, 120 deg, M6x20; 259 R: R36 and R45 variants",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.output_thread.params.length_mm.value",
+   "recorded": [
+    13,
+    13
+   ],
+   "in_source": "Bosch WDD2 detail A: 13, M10",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.mount_holes.params.designation",
+   "recorded": "M6, M8 or M10",
+   "in_source": "319 R M6x20 on p33. The M8 / M10 DIN 933 labels on p44 sit at the shaft end; mount-hole sizes M8 (R36) and M10 (R45) are on p45, the references guide",
+   "pass": true,
+   "note": "Location cite should read p45 for M8 and M10 mount holes."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Male threaded shaft end and three female mount holes around it, z along the shaft: plausible. Record admits knurled shafts have no matching port type."
+ },
+ "roles": {
+  "pass": true,
+  "note": "gearmotor at envelope with adapter to a shaft; agreeable. Nothing hazardous opened."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Vocabulary has no crush or pinch entry; README states the crush risk and the current limit. Nothing missing from the vocabulary."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, no banned words. Scope (one supplier, one Bosch sheet) stated."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Fix location cite for mount-hole M8/M10: page 45, not 44.",
+  "Mass range mixes a small shop motor with the Bosch direct-drive unit; the large DOGA types are heavier (disclosed)."
+ ]
+}

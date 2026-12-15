@@ -1,0 +1,177 @@
+id: obj.structure.pvc_pipe_32
+kind: standard_part
+name: PVC pressure pipe 32 mm with 90 degree elbow
+family: structure
+summary: Grey or clear PVC-U pipe, 32 mm outside and 2.4 mm wall, with a matching glued elbow.
+aliases: [pvc pipe, pvc-u pipe, pressure pipe, plumbing pipe, pvc elbow]
+revision_cues:
+  - "Metric pipe is named by its outside diameter. Inch sizes look alike and do not fit."
+regions: [EU]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: The pages read show no price. }
+updated_at: 2026-12-15
+
+archetype: pipe_set
+archetype_params:
+  od_mm: &od
+    value: 32
+    unit: mm
+    basis: standard
+    source: &en
+      url: https://www.engineeringtoolbox.com/EN-1452-PVC-U-pipes-d_2142.html
+      title: EN 1452 PVC-U pipe dimensions, The Engineering ToolBox
+      kind: standard
+      retrieved: 2026-12-15
+      location: "row 32, nominal outside diameter"
+    second_source: &bosta
+      url: https://www.bosta.com/datasheet/download/6ec7e73d61e922181e1816ce854f58a0
+      title: "Bosta data sheet: Pressure pipe PVC-U 32 mm x 2,4 mm ISO-PN16"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Size 32 mm', 'ISO 1452 PN16'"
+  wall_mm: &wall
+    value: 2.4
+    unit: mm
+    basis: standard
+    source: { <<: *en, location: "row 32, column PN 16: 2.4" }
+    second_source: { <<: *bosta, location: "'Wall thickness 2,4 mm'" }
+    note: The standard gives it as a minimum.
+  length_mm: &len
+    value: 5000
+    unit: mm
+    basis: inferred
+    source: { <<: *bosta, location: "'Length 5m'" }
+    note: Length as sold by one supplier. It is cut to size, so use the length of your own piece.
+  socket_depth_mm: &depth
+    value: 22
+    unit: mm
+    basis: manufacturer
+    source: &gf
+      url: https://www.mecafluid.eu/assets/00144afb-ca83-4d7b-87d7-d092de7251b1/635631-datasheet-317061.pdf
+      title: "Georg Fischer data sheet: PRO-FIT elbow 90° PVC-U metric"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "row d 32: L '39' minus z '17'"
+    second_source: &flow
+      url: https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10256.pdf
+      title: "Flowtech Tech Data Sheet 10256: PVC-U Metric"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 3, 90° elbow, d 32: L '22'"
+  socket_id_mm: &sid
+    value: 32
+    unit: mm
+    basis: manufacturer
+    source: { <<: *gf, location: "row d '32'" }
+    second_source:
+      url: https://www.bosta.com/datasheet/download/df90e8d136071e82071dcd999999c4d0
+      title: "Bosta data sheet: Profec Elbow 90° PVC-U 32 mm"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'ØDi-1 32 mm'"
+    note: Nominal size. The fit between pipe and socket was not read.
+  fitting_od_mm:
+    value: 38
+    unit: mm
+    basis: manufacturer
+    source: { <<: *gf, location: "row d 32: D '38'" }
+    conflicts:
+      - value: 41
+        unit: mm
+        basis: inferred
+        source: { <<: *flow, location: "page 3, 90° elbow, d 32: E '41'" }
+    note: Differs per make of fitting. Clamp on the pipe, not on the fitting.
+
+mass_g: { value: null, unit: g, note: The mass per metre is not on the pages read. }
+materials:
+  - { component: pipe, material: pvc_u, basis: standard, source: { <<: *en, location: "title: pipes of unplasticised PVC (PVC-U)" } }
+  - { component: fitting, material: pvc_u, basis: manufacturer, source: { <<: *gf, location: "title: elbow 90° PVC-U metric" } }
+ratings:
+  pressure_class_bar:
+    value: 16
+    unit: bar
+    basis: standard
+    source: { <<: *en, location: "row 32, wall 2.4 in column PN 16" }
+    second_source: { <<: *gf, location: "row d 32: PN '16'" }
+    condition: Water pressure inside the pipe. It says nothing about bending or carrying loads.
+properties:
+  temperature_max_c: { value: 60, unit: degC, basis: inferred, source: { <<: *bosta, location: "'Max. temp. 60 °C'" }, note: Stated by a supplier. }
+  elbow_centre_to_face_mm: { value: 39, unit: mm, basis: manufacturer, source: { <<: *gf, location: "row d 32: L '39'" } }
+  elbow_centre_to_pipe_stop_mm: { value: 17, unit: mm, basis: manufacturer, source: { <<: *gf, location: "row d 32: z '17'" }, second_source: { <<: *flow, location: "page 3, 90° elbow, d 32: Z '17'" } }
+
+components:
+  - { id: pipe, name: Pipe, separable: "yes", count: 1 }
+  - id: fitting
+    name: 90 degree elbow
+    separable: "yes"
+    count: 1
+    mass_g:
+      value: 38
+      unit: g
+      basis: manufacturer
+      source: { <<: *gf, location: "row d 32: '0.038' kg" }
+      conflicts:
+        - { value: 50, unit: g, basis: inferred, source: { <<: *flow, location: "page 3, 90° elbow, d 32: '50' g" } }
+      note: Differs per make of fitting.
+    note: Once glued, it no longer comes off.
+
+ports:
+  - name: pipe_base
+    component: pipe
+    type: tube_round
+    gender: male
+    params: { od_mm: *od, wall_mm: *wall, length_mm: *len }
+    frame: { at: "Lower end of the pipe, z out of the end", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *en
+  - name: pipe_top
+    component: pipe
+    type: tube_round
+    gender: male
+    params: { od_mm: *od, wall_mm: *wall, length_mm: *len }
+    frame: { at: "Upper end of the pipe, z out of the end", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *en
+  - name: socket_base
+    component: fitting
+    type: tube_socket
+    gender: female
+    params: { id_mm: *sid, depth_mm: *depth }
+    frame: { at: "Mouth of the lower socket, z out of the socket", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *gf
+  - name: socket_side
+    component: fitting
+    type: tube_socket
+    gender: female
+    params: { id_mm: *sid, depth_mm: *depth }
+    frame: { at: "Mouth of the side socket, z out of the socket", z_axis: [1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: *flow
+
+modifiable_zones:
+  - component: pipe
+    operation: cut
+    region: Anywhere along the pipe
+    allowed: "yes"
+    basis: precedent
+    source:
+      url: https://seagrant.mit.edu/wp-content/uploads/2024/05/Basic-SeaPerch-Build-Guide.pdf
+      title: SeaPerch Robot Build Guide, MIT Sea Grant
+      kind: manual
+      retrieved: 2026-12-15
+      location: tool list and the step on using the pipe cutter
+  - component: pipe
+    operation: glue
+    region: "Pipe end, over the depth of the socket"
+    allowed: "yes"
+    basis: manufacturer
+    source: { <<: *gf, location: "outlet A: solvent cemented socket" }
+    note: The joint is permanent. Solvent cement gives off vapour, so work with fresh air.
+hazards:
+  - { id: unknown_plastic_fumes, component: pipe, note: Do not heat the pipe to bend it without extraction. }
+  - { id: unknown_plastic_fumes, component: fitting }
+missing:
+  - Mass per metre and diameter tolerances.
+  - Any bending or load figure.
+  - Price.

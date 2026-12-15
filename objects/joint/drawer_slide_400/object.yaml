@@ -1,0 +1,110 @@
+id: obj.joint.drawer_slide_400
+kind: standard_part
+name: Ball-bearing drawer slide, 400 mm, full extension
+family: joint
+summary: Ball-bearing drawer slide, 400 mm closed, that opens by a further 406 mm.
+aliases: [drawer runner, telescopic slide, linear slide, full extension slide]
+brand: Accuride
+sku: DZ3832-0040
+revision_cues:
+  - "The prefix is the finish: DZ bright zinc, DB black zinc, DW white."
+  - "The suffixes SC (closes itself) and TR (opens on a push) mark variants with other hole positions."
+regions: [EU]
+availability: { status: current, checked: 2026-12-15, note: Listed in the maker's datasheet of August 2022. }
+price: { value: null, note: The maker's sheet shows no price. }
+updated_at: 2026-12-15
+
+archetype: slide
+archetype_params:
+  length_mm:
+    value: 400
+    unit: mm
+    basis: manufacturer
+    source: &sheet
+      url: https://hs-europe.accuride.com/hubfs/Datasheets/3832_en.pdf
+      title: Accuride 3832 datasheet, 08/22
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 83, row 3832-0040: SL '400'"
+    note: Closed length.
+  travel_mm:
+    value: 406
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 83, row 3832-0040: TR '406'" }
+  height_mm:
+    value: 45.7
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 82, section: '45.7'" }
+  thickness_mm:
+    value: 12.7
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 82: '12.7mm slide thickness'" }
+
+mass_g: { value: null, unit: g, note: "The maker lists 1.22 kg but does not say whether for one slide or a pair. Weigh yours." }
+materials:
+  - { component: slide, material: null, note: The sheet states a zinc finish but not the metal under it. }
+ratings:
+  load_per_pair_kg:
+    value: 50
+    unit: kg
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 83, row 3832-0040: L '50'" }
+    condition: Two slides together, mounted upright on the sides of a drawer, 450 mm apart. 80,000 cycles marked on the sheet. Not for flat mounting.
+properties:
+  temperature_min_c: { value: -20, unit: degC, basis: manufacturer, source: &temp { <<: *sheet, location: "page 82: 'Temperature -20°C to +70°C'" } }
+  temperature_max_c: { value: 70, unit: degC, basis: manufacturer, source: *temp }
+  recommended_screw: { value: "M4 screw, 4 mm wood screw or 6 mm Euro screw", basis: manufacturer, source: &notes { <<: *sheet, location: "page 83, notes" } }
+  screw_head_height_max_mm: { value: 2.5, unit: mm, basis: manufacturer, source: *notes }
+  screw_head_diameter_max_mm: { value: 9.6, unit: mm, basis: manufacturer, source: *notes }
+
+components:
+  - { id: slide, name: Slide, separable: "yes", count: 1, note: One slide. Drawers use two. }
+  - { id: outer_member, name: Outer member, separable: "no", count: 1, note: "The fixed, widest rail." }
+  - { id: middle_member, name: Middle member, separable: "no", count: 1 }
+  - { id: inner_member, name: Inner member, separable: "yes", count: 1, note: Releases with a lever at the front. }
+
+ports:
+  - name: outer_slots
+    component: outer_member
+    type: plate_slotted
+    gender: female
+    params:
+      slot_l_mm:
+        value: 9.5
+        unit: mm
+        basis: manufacturer
+        source: &oslot { <<: *sheet, location: "page 82, drawing: '4.6 x 9.5'" }
+      slot_w_mm: { value: 4.6, unit: mm, basis: manufacturer, source: *oslot }
+      pitch_mm: { value: null, unit: mm, note: "Not evenly spaced; see the note on the port." }
+    frame: { at: "First large hole, 35 mm from the front end; z out of the flat back", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 82 drawing and page 83, row 3832-0040: F '224', G '320'" }
+    note: "Large 6.4 mm holes lie 128, 224 and 320 mm behind the first one, with slots beside them. The drawing also marks round 4.6 mm holes."
+  - name: inner_slots
+    component: inner_member
+    type: plate_slotted
+    gender: female
+    params:
+      slot_l_mm:
+        value: 9.5
+        unit: mm
+        basis: manufacturer
+        source: &islot { <<: *sheet, location: "page 82, drawing: '4.4 x 9.5'" }
+      slot_w_mm: { value: 4.4, unit: mm, basis: manufacturer, source: *islot }
+      pitch_mm:
+        value: 128
+        unit: mm
+        basis: manufacturer
+        source: { <<: *sheet, location: "page 82, drawing: '128.0'" }
+        note: From the first slot to the second. The last slot is 342 mm from the first.
+    frame: { at: "First upright slot, 35 mm from the front end; z out of the flat face", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *sheet, location: "page 82 drawing and page 83, row 3832-0040: E '342'" }
+hazards: []
+missing:
+  - The metal, and whether the listed mass is for one slide or two.
+  - An independent second source for the hole positions; every document found is the maker's.
+  - Load of a single slide, side play and price.

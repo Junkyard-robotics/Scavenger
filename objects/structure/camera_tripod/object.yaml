@@ -1,0 +1,164 @@
+id: obj.structure.camera_tripod
+kind: class
+name: Camera tripod with ball head
+family: structure
+summary: Folding aluminium stand with three telescopic legs and a ball head that locks at any angle.
+aliases: [tripod, travel tripod, photo tripod, camera stand, ball head]
+revision_cues:
+  - Legs lock with twist collars or with flip levers.
+  - "The head unscrews on many kits and is fixed on others; the stud below it is 3/8 inch or 1/4 inch."
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: The maker pages read show no price. }
+updated_at: 2026-12-15
+
+archetype: tripod
+archetype_params:
+  max_height_mm:
+    value: [1500, 1890]
+    unit: mm
+    basis: inferred
+    source: &befree
+      url: https://www.manfrotto.com/global-en/befree-advanced-aluminum-travel-tripod-twist-ball-head-mkbfrta4bk-bhus/
+      title: Manfrotto Befree Advanced aluminium tripod with ball head (MKBFRTA4BK-BHUS)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "low end: 'Maximum Height 150 cm'"
+    second_source: &bucky
+      url: https://www.cliftoncameras.co.uk/uploads/specifications/3%20Legged%20Thing%20LEGENDS%20Bucky%20Tripod%20Kit%20Specifications.pdf
+      title: "Clifton Cameras specification sheet: 3 Legged Thing LEGENDS Bucky Tripod Kit"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "high end: 'Max Height w AirHed 1.89 m'"
+    note: With head and column up. The sources are the two ends; the high end comes from a shop's sheet.
+  min_height_mm:
+    value: [400, 465]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *befree, location: "low end: 'Min Height 40 cm'" }
+    second_source: &compact
+      url: https://www.manfrotto.com/global-en/compact-advanced-aluminium-tripod-with-ball-head-black-mkcompactadvbh/
+      title: Manfrotto Compact Advanced aluminium tripod with ball head (MKCOMPACTADVBH)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "high end: 'Min Height 46.5 cm'"
+    note: The sources are the two ends of the range.
+  folded_length_mm:
+    value: [400, 470]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *befree, location: "low end: 'Closed Length 40 cm'" }
+    second_source: { <<: *compact, location: "high end: 'Closed Length 47 cm'" }
+    note: The sources are the two ends of the range.
+  leg_od_mm: &leg
+    value: [22.5, 28.1]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *befree, location: "low end: '12, 15.5, 19, 22.5 mm'" }
+    second_source: { <<: *compact, location: "high end: '15.2, 18.5, 21.7, 24.9, 28.1 mm'" }
+    note: Top tube of each leg, the widest. Lower tubes step down to between 12 and 15.2 mm. The sources are the two ends of the range.
+
+mass_g:
+  value: [1390, 1870]
+  unit: g
+  basis: inferred
+  source: { <<: *compact, location: "low end: 'Weight 1.39 kg'" }
+  second_source: { <<: *bucky, location: "high end: 'Kit Weight (incl AirHed) 1.87 kg'" }
+  note: With head. The high end comes from a shop's sheet.
+materials:
+  - component: legs
+    material: aluminium
+    basis: manufacturer
+    source: { <<: *befree, location: "'Material Aluminum'" }
+    note: Carbon-fibre versions also exist.
+  - { component: column, material: null, note: Not stated separately. }
+  - { component: head, material: null, note: Not stated separately. }
+ratings:
+  load_total_kg:
+    value: [3, 30]
+    unit: kg
+    basis: inferred
+    source: { <<: *compact, location: "low end: payload 3 kg" }
+    second_source: { <<: *bucky, location: "high end: 'Maximum Load Capability: 30 kg'" }
+    condition: Camera on a standing tripod. Not a load on a moving robot.
+    note: The high end comes from a shop's sheet. Makers use different methods, so the two figures cannot be compared.
+properties:
+  leg_sections: { value: [4, 5], unit: count, basis: manufacturer, source: { <<: *befree, location: "'Leg Sections 4'" }, second_source: { <<: *compact, location: "'Leg Sections 5'" } }
+  head_base_d_mm:
+    value: [42, 42]
+    unit: mm
+    basis: inferred
+    source: { <<: *bucky, location: "'AirHed Base Diameter: 4.2 cm'" }
+    note: One model, from a shop's sheet.
+
+components:
+  - { id: tripod, name: Tripod with head, separable: "yes", count: 1 }
+  - { id: legs, name: Telescopic legs, separable: with_tools, count: 3, note: "Four or five tubes each, stepped in diameter." }
+  - { id: column, name: Centre column, separable: with_tools, count: 1, note: Slides up and carries the head. }
+  - { id: head, name: Ball head, separable: "yes", count: 1, note: Unscrews on kits; fixed on some models. }
+  - { id: plate, name: Quick-release plate, separable: "yes", count: 1 }
+
+ports:
+  - name: top_camera_screw
+    component: head
+    type: thread
+    gender: male
+    params:
+      designation:
+        value: 1/4-20 UNC
+        basis: standard
+        source: &iso
+          url: https://cdn.standards.iteh.ai/samples/55918/c73a7958dcef45ada49bf2fdcc959786/ISO-1222-2010.pdf
+          title: "ISO 1222:2010 Photography - Tripod connections (public sample)"
+          kind: standard
+          retrieved: 2026-12-15
+          location: "Table 2: 1/4, 20 threads per inch"
+        second_source: { <<: *compact, location: "'quick release - with 1/4-20 screw'" }
+      length_mm: { value: null, unit: mm, note: Not published on the pages read. }
+    frame: { at: "Screw in the quick-release plate, pointing up", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *iso
+  - name: top_head_stud
+    component: column
+    type: thread
+    gender: male
+    access: after_disassembly
+    params:
+      designation:
+        value: 3/8-16 UNC
+        basis: manufacturer
+        source: { <<: *befree, location: "'Top Attachment 3/8in screw'" }
+        second_source: { <<: *bucky, location: "'AirHed Base Mount: 3/8in-16 Thread Female'" }
+        conflicts:
+          - { value: 1/4 inch, basis: manufacturer, source: { <<: *compact, location: "'Top Attachment 1/4 screw'" } }
+        note: "Not the same on every tripod: look at the stud first. The thread pitch is from ISO 1222."
+      length_mm: { value: null, unit: mm, note: Not published on the pages read. }
+    frame: { at: "Stud on top of the centre column, with the head removed", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *befree, location: "'Top Attachment 3/8in screw'" }
+  - name: leg_tube
+    component: legs
+    type: tube_round
+    gender: male
+    count: 3
+    params:
+      od_mm: *leg
+      wall_mm: { value: null, unit: mm, note: Not published. }
+      length_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: "Top tube of a leg, half way along", z_axis: [1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: { <<: *befree, location: "'Legs Tube Diameter'" }
+
+modifiable_zones:
+  - component: legs
+    operation: clamp
+    region: Top tube of each leg
+    allowed: unknown
+    basis: computed
+    note: Wall thickness is not published, so the clamping force the tube takes is not known.
+hazards: []
+missing:
+  - Tube wall thickness.
+  - "A lower mounting interface common to the class: of three products read, one lists threads at the feet (1/4-20 and 3/8-16, from a shop's sheet)."
+  - Holding torque of the ball head.
+  - A robot built with a tripod or ball head.
