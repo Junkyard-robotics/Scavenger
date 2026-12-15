@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import { docs } from "../../lib/docs.js";
+import { catalog, url } from "../../lib/data.js";
+const what = { agents: "MCP, command line, Python and files, and how to read an answer.", "contributing-an-object": "What a record needs before it can join.", confidence: "What each basis and each allowed-use level means.", decisions: "Every default taken during the build, with its reason and how to undo it." };
+---
+<Base title="Docs" current="docs/">
+  <div class="head"><h1>Docs</h1></div>
+  <ul>{docs.map((d) => <li><a href={url(`docs/${d.slug}/`)}><b>{d.title}</b></a>. {what[d.slug]}</li>)}</ul>
+  <p>The specification is <a href={`${catalog.repository}/tree/main/docs/spec`}>in the repository</a>.</p>
+</Base>

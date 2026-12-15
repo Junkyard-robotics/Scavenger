@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { hash, label, objects, roleById, show, transplants, unit, url, words } from "../../lib/data.js";
+export const getStaticPaths = () => transplants.map((t) => ({ params: { id: t.object }, props: { t } }));
+const { t } = Astro.props;
+const o = objects.find((x) => x.id === t.object);
+const claim = o.roles.find((c) => c.role === t.role && c.component === t.component);
+const port = o.ports.find((p) => p.name === t.port);
+const a = t.adapter;
+const data = { object: url(o.views.model), adapter: url(t.adapter_model), robot: url(t.context_model), toward: port.gizmo.z, leave: o.views.nodes.filter((n) => !n.reused).map((n) => n.node) };
+const used = [["On the object", a.object_values_used], ["On the robot", a.robot_side_values_used]];
+---
+<Base title={t.title} description={t.story}>
+  <div class="head"><h1>{t.title}</h1><p class="lead">{t.story}</p></div>
+  <figure id="stage">
+    <div class="view wide" data-host><img src={url(o.views.thumbnail)} width="480" height="480" alt={`${o.name} and the printed adapter, joined to a robot`} fetchpriority="high" /></div>
+    <figcaption>{t.caption}</figcaption>
+    <div class="controls">
+      <button class="btn main" type="button" data-play>Show the move</button>
+      <label>Object to robot<input type="range" min="0" max="1" step="0.005" value="0" /></label>
+    </div>
+  </figure>
+  <p class="key"><span><i style="background:var(--reused-fill)"></i>{o.name}</span><span><i style="background:var(--adapter-fill)"></i>printed adapter</span><span><i style="background:#cdc8bc"></i>robot side, schematic</span></p>
+  <div class="two">
+    <div>
+      <h2>The role</h2>
+      <p><b>{roleById[t.role].label}</b>: {roleById[t.role].definition}</p>
+      <p><span class="badge pass">passes</span> <span class="badge">{words(claim.allowed_use)}</span></p>
+      <ul>{[...claim.level_reasons, ...claim.conditions].map((r) => <li>{r}</li>)}</ul>
+      <p><a href={url(`objects/${o.id}/`)}>All facts about the {o.name}</a></p>
+    </div>
+    <div>
+      <h2>The adapter</h2>
+      <p>From <span class="mono">{t.port}</span> ({words(a.pair.from)}) to <span class="mono">{t.robot_side}</span> ({words(a.pair.to)}). {a.claim}</p>
+      <p class="controls"><a class="btn" href={url(a.files.step)} download>STEP</a><a class="btn" href={url(a.files.glb)} download>glTF</a><a class="btn" href={url(a.files.glb.replace("glb", "json"))}>Record</a></p>
+      {used.filter(([, v]) => Object.keys(v ?? {}).length).map(([title, values]) => (
+        <><h3>{title}</h3><table><tbody>{Object.entries(values).map(([k, v]) => <tr><td>{label(k)}</td><td class="num">{show(v.value)} {unit(v.unit ?? (k.endsWith("_mm") ? "mm" : ""))}</td><td><span class="badge">{v.basis}</span></td></tr>)}</tbody></table></>
+      ))}
+      {a.hardware?.length > 0 && <><h3 style="margin-top:1rem">You also need</h3><ul>{a.hardware.map((h) => <li>{h}</li>)}</ul></>}
+      <ul>{[...(a.notes ?? []), ...(a.print_hints ?? []).slice(1)].map((n) => <li>{n}</li>)}</ul>
+    </div>
+  </div>
+  <p class="soft small">Catalog <span class="mono">{hash}</span></p>
+  <script type="application/json" id="stage-data" set:html={JSON.stringify(data)} />
+  <script>
+    const figure = document.getElementById("stage")!;
+    const slider = figure.querySelector<HTMLInputElement>("input")!;
+    const button = figure.querySelector<HTMLButtonElement>("[data-play]")!;
+    let ready: Promise<any> | undefined;
+    const open = () => (ready ??= import("../../scripts/viewer.js").then((m) => m.transplantViewer(figure, JSON.parse(document.getElementById("stage-data")!.textContent!))).then((v) => (v.at(+slider.value), v)));
+    slider.addEventListener("input", async () => (await open()).at(+slider.value));
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      (await open()).play((t: number) => (slider.value = String(t)), () => (button.disabled = false));
+    });
+    addEventListener("load", () => setTimeout(open, 200));
+  </script>
+</Base>

@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import { LEVEL, PHRASE, PRICE, hash, roles, url, vocabulary, words } from "../lib/data.js";
+import { rows } from "../lib/rows.js";
+const groups = [...new Set(roles.map((r) => r.group))];
+const site = { rows, derating: vocabulary.policy.dynamic_derating_factor, base: url(), hash, PHRASE, LEVEL, PRICE, roles: Object.fromEntries(roles.map((r) => [r.id, [r.label, r.definition]])) };
+---
+<Base title="Find a part" description="Pick a robot role and constraints; see which everyday objects fill it." current="find/">
+  <div class="head"><h1>Find a part</h1><p class="lead">Say what the robot needs. You get the objects that pass, and apart from them the ones with an open question.</p></div>
+  <form class="toolbar" id="ask">
+    <label>Role<select name="role">{groups.map((g) => <optgroup label={words(g)}>{roles.filter((r) => r.group === g).map((r) => <option value={r.id} selected={r.id === "chassis_frame"}>{r.label}</option>)}</optgroup>)}</select></label>
+    <label>Carries at least (kg)<input type="number" name="payload" min="0" step="any" inputmode="decimal" /></label>
+    <label>Covers at least, long side (mm)<input type="number" name="long" min="0" step="any" inputmode="decimal" /></label>
+    <label>Covers at least, short side (mm)<input type="number" name="short" min="0" step="any" inputmode="decimal" /></label>
+    <label>Diameter at most (mm)<input type="number" name="diameter" min="0" step="any" inputmode="decimal" /></label>
+    <label>Price at most<select name="price"><option value="">any</option>{Object.entries(PRICE).slice(0, 3).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+    <label>Allowed use at least<select name="level"><option value="">any</option>{Object.entries(LEVEL).slice(0, 3).map(([k, v]) => <option value={k}>{words(k)}: {v}</option>)}</select></label>
+    <label>Order<select name="order"><option value="">best evidence first</option><option value="cheap">then cheapest first</option></select></label>
+  </form>
+  <p class="soft small">The published load is divided by {vocabulary.policy.dynamic_derating_factor} before the comparison, because a robot moves. That factor is provisional.</p>
+  <section aria-live="polite" id="out"><noscript>This page needs JavaScript. The same question on the command line: <code>scavenger find-for-role chassis_frame</code></noscript></section>
+  <script type="application/json" id="site" set:html={JSON.stringify(site).replaceAll("<", "\\u003c")} />
+  <script>
+    import { find } from "../scripts/find.js";
+    const site = JSON.parse(document.getElementById("site")!.textContent!);
+    const form = document.getElementById("ask") as HTMLFormElement;
+    const out = document.getElementById("out")!;
+    const el = (tag: string, cls = "", text = "") => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+    const words = (s: string) => s.replaceAll("_", " ");
+    const card = (r: any, open: boolean) => {
+      const a = Object.assign(el("a", "card"), { href: `${site.base}objects/${r.id}/` });
+      const view = el("div", "view");
+      if (open) view.style.borderStyle = "dashed";
+      if (r.thumb) view.append(Object.assign(new Image(480, 480), { src: site.base + r.thumb, alt: "", loading: "lazy" }));
+      else view.append(el("div", "none", "No view yet"));
+      a.append(view, el("div", "name", r.name));
+      const line = (t: string) => t && a.append(el("div", "does", t));
+      line(`Use the ${words(r.component)}${r.level ? `. ${words(r.level)}: ${site.LEVEL[r.level]}` : ""}`);
+      for (const c of r.checks) if (c.status === "pass" && c.note) line(`${c.constraint}: ${c.note}`);
+      line(r.band ? `Price: ${site.PRICE[r.band]}` : "Price unknown");
+      if (open) line(`Missing: ${r.missing.join(", ")}`);
+      else {
+        line(r.adapters.length ? `Needs an adapter from its ${r.adapters.join(" or ")}` : "Fits without an adapter");
+        line(r.unknownWords.length ? `Unknown: ${r.unknownWords.join("; ")}` : "");
+      }
+      a.append(el("div", "meta", `${r.id} · ${site.hash}${r.thumb ? ` · ${site.PHRASE}` : ""}`));
+      return a;
+    };
+    const wall = (rows: any[], open: boolean) => { const w = el("div", "wall"); w.append(...rows.map((r) => card(r, open))); return w; };
+    const ask = () => {
+      const q = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const want: any = {};
+      if (+q.payload) want.payload_kg_min = +q.payload;
+      if (+q.long || +q.short) want.footprint_min_mm = [+q.long || 0, +q.short || 0];
+      if (+q.diameter) want.diameter_max_mm = +q.diameter;
+      if (q.price) want.price_band_max = q.price;
+      if (q.level) want.level_min = q.level;
+      const { passing, pending } = find(site.rows, q.role, want, site.derating, q.order === "cheap");
+      const [label, definition] = site.roles[q.role];
+      out.replaceChildren(el("h2", "", `${label}: ${passing.length || "nothing"} pass${passing.length === 1 ? "es" : passing.length ? "" : "es"}`), el("p", "soft", definition));
+      if (passing.length) out.append(wall(passing, false));
+      else out.append(el("p", "", "Nothing weaker is shown in its place. If you know an object that could do this, log the gap:"), el("pre", "", `uv run scavenger log-gap "${label.toLowerCase()}"`));
+      if (pending.length) out.append(el("h2", "", "Not evaluated: a fact is missing"), wall(pending, true));
+      history.replaceState(null, "", `?${new URLSearchParams(Object.entries(q).filter(([, v]) => v))}`);
+    };
+    for (const [k, v] of new URLSearchParams(location.search)) {
+      const field = form.elements.namedItem(k) as HTMLInputElement | null;
+      if (field) field.value = v;
+    }
+    if (!(form.elements.namedItem("role") as HTMLSelectElement).value) (form.elements.namedItem("role") as HTMLSelectElement).value = "chassis_frame";
+    form.addEventListener("input", ask);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    ask();
+  </script>
+</Base>

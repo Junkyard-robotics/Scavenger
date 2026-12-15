@@ -1,0 +1,22 @@
+/* Colour roles shared with the Junkyard library site, plus the two Scavenger adds:
+   the reused object and the printed adapter. */
+:root {
+  --jy-bg: #f7f5f0; --jy-frame: #e4dfd4; --jy-ink: #22262b; --jy-text: #22262b; --jy-muted: #8b9099;
+  --jy-input: #f2711c; --jy-output: #2177d9; --jy-fixed: #dcd7cb;
+  --reused: #1c7f4d; --reused-fill: #27a567; --adapter: #a35f00; --adapter-fill: #f2991c;
+  --page: #fbfaf7; --soft: #5f646d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --jy-bg: #16181c; --jy-frame: #2a2e35; --jy-ink: #e7e9ec; --jy-text: #e7e9ec; --jy-muted: #727985;
+    --jy-input: #ff8b47; --jy-output: #5aa7ff; --jy-fixed: #30343c;
+    --reused: #4bd08e; --reused-fill: #2fae70; --adapter: #ffb547; --adapter-fill: #f2991c;
+    --page: #0f1114; --soft: #9aa1ad;
+  }
+}
+:root[data-theme="dark"] {
+  --jy-bg: #16181c; --jy-frame: #2a2e35; --jy-ink: #e7e9ec; --jy-text: #e7e9ec; --jy-muted: #727985;
+  --jy-input: #ff8b47; --jy-output: #5aa7ff; --jy-fixed: #30343c;
+  --reused: #4bd08e; --reused-fill: #2fae70; --adapter: #ffb547; --adapter-fill: #f2991c;
+  --page: #0f1114; --soft: #9aa1ad;
+}

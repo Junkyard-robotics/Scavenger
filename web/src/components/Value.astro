@@ -1,0 +1,12 @@
+---
+import { host, isOpen, show, unit } from "../lib/data.js";
+const { row } = Astro.props;
+---
+<td class="num">{row.value === null ? <span class="badge open">unknown</span> : `${show(row.value)} ${unit(row.unit)}`}</td>
+<td>
+  {row.basis && <span class:list={["badge", isOpen(row.basis) && "open"]}>{row.basis}</span>}
+  {row.source && <> <a href={row.source.url} rel="noopener nofollow" title={row.source.title}>{host(row.source.url)}</a></>}
+  {row.second_source && <> and <a href={row.second_source.url} rel="noopener nofollow" title={row.second_source.title}>{host(row.second_source.url)}</a></>}
+  {row.note && <div class="soft small">{row.note}</div>}
+  {row.conflicts?.length > 0 && <div class="small">Sources disagree: {row.conflicts.map((c, i) => <>{i > 0 && ", "}<a href={c.source.url} rel="noopener nofollow">{show(c.value)} {unit(c.unit)}</a></>)}</div>}
+</td>

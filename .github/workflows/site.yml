@@ -1,0 +1,80 @@
+# Builds and checks the website on every change. Publishing to GitHub Pages happens on
+# main only, and only when the repository variable SCAVENGER_PAGES is "on" (docs/BLOCKED.md).
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - id: where
+        if: vars.SCAVENGER_PAGES == 'on'
+        uses: actions/configure-pages@v5
+      - name: Build the library
+        run: |
+          uv sync --locked
+          uv run scavenger build --strict
+      - name: Build the site
+        working-directory: web
+        env:
+          SCAVENGER_SITE_URL: ${{ steps.where.outputs.origin }}
+          SCAVENGER_BASE: ${{ steps.where.outputs.base_path }}/
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - run: uv run python web/scripts/check_site.py web/dist
+      - name: Open every page at two widths and in two themes
+        working-directory: web
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        if: vars.SCAVENGER_PAGES != 'on'
+        run: |
+          npx astro preview --host 127.0.0.1 --port 4321 &
+          sleep 5
+          node scripts/screenshots.mjs http://127.0.0.1:4321/ screenshots
+      - uses: actions/upload-artifact@v4
+        if: vars.SCAVENGER_PAGES != 'on'
+        with:
+          name: screenshots
+          path: web/screenshots
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.SCAVENGER_PAGES == 'on' && github.ref == 'refs/heads/main'
+        with:
+          path: web/dist
+  deploy:
+    if: vars.SCAVENGER_PAGES == 'on' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

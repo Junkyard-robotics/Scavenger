@@ -1,0 +1,7 @@
+---
+import Base from "../../layouts/Base.astro";
+import { docs } from "../../lib/docs.js";
+export const getStaticPaths = () => docs.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props;
+---
+<Base title={d.title} current="docs/"><article class="prose" style="padding-top:28px" set:html={d.html} /></Base>
