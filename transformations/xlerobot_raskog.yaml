@@ -1,0 +1,20 @@
+id: tr.xlerobot_raskog
+object: obj.structure.ikea_raskog
+component: frame
+role: chassis_frame
+robot: true
+built_by: community
+summary: An open household robot uses the trolley as its body. A driven wheel base is screwed through the mesh floor, two arms clamp to the top basket and the battery sits on a lower shelf.
+joints:
+  - { port_a: mesh_bottom, port_b: driven wheel base, method: M3 screws through the mesh }
+  - { port_a: rim_top_front, port_b: arm base, method: table clamps on the basket rim }
+added_parts: [omni-wheel drive base, two arms, battery, computer]
+operations: [clamp, screw]
+outcome: reported_working
+evidence: repo
+source:
+  url: https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/assemble.html
+  title: XLeRobot documentation, Assembly
+  kind: repository
+  retrieved: 2026-12-15
+  location: Wheel Base and Final Assembly sections

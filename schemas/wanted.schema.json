@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^wanted\\.[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "archetype",
+        "port_type",
+        "adapter_pair",
+        "library_link",
+        "role",
+        "query"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "logged": {
+      "format": "date",
+      "title": "Logged",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "pattern": "^obj\\.[a-z]+\\.[a-z0-9_]+$",
+        "type": "string"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "subject": {
+      "title": "Subject",
+      "type": "string"
+    },
+    "why": {
+      "title": "Why",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "subject",
+    "why",
+    "logged"
+  ],
+  "title": "Wanted",
+  "type": "object"
+}

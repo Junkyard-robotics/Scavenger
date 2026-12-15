@@ -1,0 +1,439 @@
+# Archetypes (docs 02 section 3, 06 section 3).
+#
+# params: what a record may give; `required` ones stop the build when null.
+# components: the pieces the archetype knows, with
+#   traits    what the shape or mechanism is, as a fact of the archetype. A trait
+#             that is not listed is absent, so a role that needs it fails.
+#   includes  pieces that belong to this one (their ports count for it too).
+#   dims      feature name -> parameter that gives it.
+# generator: built | pending. A pending archetype has no geometry yet.
+schema_version: 1.0.0
+archetypes:
+  - id: wheel
+    label: Solid wheel with bearing seats
+    generator: built
+    params:
+      outer_diameter_mm: { required: true }
+      width_mm: { required: true }
+      seat_d_mm: { required: true, doc: Bearing seat diameter }
+      seat_depth_mm: { required: true, doc: Bearing seat depth }
+      core_d_mm: { doc: Diameter where the tread meets the core }
+      bore_d_mm: { doc: Bore between the two seats }
+    components:
+      wheel: { includes: [tire, core], traits: [rotational_symmetry, tread], dims: { diameter: outer_diameter_mm, width: width_mm } }
+      tire: { traits: [tread_layer] }
+      core: { traits: [hub_part] }
+
+  - id: tube_cart
+    label: Trolley with tube frame and baskets
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      height_mm: { required: true }
+      basket_count: { required: true, unit: count }
+      basket_depth_mm: {}
+      basket_length_mm: {}
+      basket_width_mm: {}
+      upright_od_mm: {}
+      upright_wall_mm: {}
+      upright_spacing_mm: {}
+      rim_thickness_mm: {}
+      rim_depth_mm: {}
+      caster_d_mm: {}
+    components:
+      frame: { includes: [uprights, baskets], traits: [closed_frame], dims: { footprint_l: length_mm, footprint_w: width_mm, height: height_mm } }
+      uprights: { traits: [constant_section, upright_member], dims: { section_od: upright_od_mm, section_wall: upright_wall_mm } }
+      baskets: { traits: [open_tray], dims: { interior_h: basket_depth_mm, interior_l: basket_length_mm, interior_w: basket_width_mm } }
+      casters: { traits: [swivel, rotational_symmetry, tread], dims: { diameter: caster_d_mm } }
+
+  - id: shell_mesh
+    label: Thin domed shell
+    generator: built
+    params:
+      length_mm: { required: true, doc: Outer length front to back }
+      width_mm: { required: true, doc: Outer width }
+      height_mm: { required: true, doc: Outer height }
+      thickness_mm: { required: true, doc: Liner and shell thickness together }
+      shell_thickness_mm: { doc: Outer skin alone }
+      strap_w_mm: {}
+      head_circumference_mm: {}
+    components:
+      helmet: { includes: [shell, liner, straps], traits: [thin_wall, curved_shell, impact_shell], dims: { length: length_mm, width: width_mm, depth: height_mm, thickness: thickness_mm, inner_circumference: head_circumference_mm } }
+      shell: { traits: [thin_wall, impact_shell] }
+      liner: { traits: [impact_shell], dims: { thickness: thickness_mm } }
+      straps: { traits: [flexible] }
+
+  - id: ball_bearing
+    label: Deep-groove ball bearing
+    generator: built
+    params:
+      bore_d_mm: { required: true }
+      outer_d_mm: { required: true }
+      width_mm: { required: true }
+    components:
+      bearing: { includes: [inner_ring, outer_ring, balls], traits: [rotational_symmetry, bearing_races], dims: { bearing_bore: bore_d_mm, bearing_od: outer_d_mm, width: width_mm } }
+      inner_ring: { traits: [bearing_part] }
+      outer_ring: { traits: [bearing_part] }
+      balls: { traits: [bearing_part] }
+
+  - id: dome
+    label: Bowl or dome
+    generator: built
+    params:
+      outer_diameter_mm: { required: true }
+      depth_mm: { required: true }
+      thickness_mm: {}
+    components:
+      bowl: { traits: [rotational_symmetry, thin_wall, curved_shell, hollow_revolved], dims: { diameter: outer_diameter_mm, depth: depth_mm, thickness: thickness_mm, length: outer_diameter_mm, width: outer_diameter_mm } }
+
+  - id: box
+    label: Open box with rim
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      height_mm: { required: true }
+      base_length_mm: {}
+      base_width_mm: {}
+      inner_length_mm: {}
+      inner_width_mm: {}
+      inner_height_mm: {}
+      wall_mm: {}
+    components:
+      box: { traits: [closed_box, opening, thin_wall], dims: { footprint_l: length_mm, footprint_w: width_mm, height: height_mm, interior_l: inner_length_mm, interior_w: inner_width_mm, interior_h: inner_height_mm, thickness: wall_mm } }
+      lid: { traits: [] }
+
+  - id: crate
+    label: Stacking crate
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      height_mm: { required: true }
+      inner_length_mm: {}
+      inner_width_mm: {}
+      inner_height_mm: {}
+      wall_mm: {}
+    components:
+      crate: { traits: [closed_box, opening, closed_shell], dims: { footprint_l: length_mm, footprint_w: width_mm, height: height_mm, interior_l: inner_length_mm, interior_w: inner_width_mm, interior_h: inner_height_mm, thickness: wall_mm } }
+
+  - id: sheet
+    label: Flat sheet
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      thickness_mm: { required: true }
+    components:
+      sheet: { traits: [flat_face], dims: { face_l: length_mm, face_w: width_mm, thickness: thickness_mm } }
+
+  - id: grid_plate
+    label: Plate with a hole grid
+    generator: built
+    params:
+      width_mm: { required: true }
+      height_mm: { required: true }
+      thickness_mm: { required: true }
+      pitch_x_mm: {}
+      pitch_y_mm: {}
+      hole_w_mm: {}
+      hole_h_mm: {}
+    components:
+      board: { traits: [flat_face, hole_grid], dims: { face_l: width_mm, face_w: height_mm, thickness: thickness_mm, hole_pitch_x: pitch_x_mm, hole_pitch_y: pitch_y_mm, hole_w: hole_w_mm, hole_h: hole_h_mm } }
+
+  - id: deck
+    label: Skateboard deck
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      thickness_mm: { required: true }
+      wheelbase_mm: {}
+      truck_pitch_x_mm: {}
+      truck_pitch_y_mm: {}
+      truck_hole_d_mm: {}
+    components:
+      deck: { traits: [flat_face], dims: { face_l: length_mm, face_w: width_mm, thickness: thickness_mm } }
+
+  - id: table
+    label: Table with a thick top and square legs
+    generator: built
+    params:
+      length_mm: { required: true }
+      width_mm: { required: true }
+      height_mm: { required: true }
+      top_thickness_mm: { required: true }
+      leg_section_mm: { required: true }
+    components:
+      table: { includes: [top, legs], traits: [assembly], dims: { footprint_l: length_mm, footprint_w: width_mm, height: height_mm } }
+      top: { traits: [flat_face], dims: { face_l: length_mm, face_w: width_mm, thickness: top_thickness_mm } }
+      legs: { traits: [constant_section, upright_member], dims: { section_od: leg_section_mm } }
+
+  - id: pipe_set
+    label: Pipe and fitting
+    generator: built
+    params:
+      od_mm: { required: true }
+      wall_mm: { required: true }
+      length_mm: { required: true }
+      socket_depth_mm: { required: true }
+      socket_id_mm: {}
+      fitting_od_mm: {}
+    components:
+      pipe: { traits: [constant_section, upright_member], dims: { section_od: od_mm, section_wall: wall_mm, length: length_mm } }
+      fitting: { traits: [socket_part] }
+
+  - id: hinge
+    label: Hinge with two leaves
+    generator: built
+    params:
+      length_mm: { required: true }
+      open_width_mm: { required: true }
+      thickness_mm: { required: true }
+      knuckle_d_mm: {}
+      hole_d_mm: {}
+      holes_per_leaf: { unit: count }
+    components:
+      hinge: { includes: [leaf_a, leaf_b, pin], traits: [revolute_axis, two_members], dims: { length: length_mm, thickness: thickness_mm } }
+      leaf_a: { traits: [member_a] }
+      leaf_b: { traits: [member_b] }
+      pin: { traits: [] }
+
+  - id: truck
+    label: Skateboard truck with wheels
+    generator: pending
+    params:
+      axle_length_mm: {}
+      axle_d_mm: {}
+      hanger_mm: {}
+      wheel_d_mm: {}
+      wheel_w_mm: {}
+      base_pitch_x_mm: {}
+      base_pitch_y_mm: {}
+      height_mm: {}
+    components:
+      truck: { includes: [baseplate, hanger], traits: [revolute_axis], dims: {} }
+      baseplate: { traits: [] }
+      hanger: { traits: [] }
+      wheels: { traits: [rotational_symmetry, tread, tread_layer], dims: { diameter: wheel_d_mm, width: wheel_w_mm } }
+
+  - id: caster
+    label: Swivel caster
+    generator: pending
+    params:
+      wheel_d_mm: {}
+      wheel_w_mm: {}
+      total_height_mm: {}
+      swivel_offset_mm: {}
+      plate_l_mm: {}
+      plate_w_mm: {}
+    components:
+      caster: { includes: [fork, mount, wheel], traits: [swivel], dims: { diameter: wheel_d_mm, swivel_offset: swivel_offset_mm, height: total_height_mm } }
+      wheel: { traits: [rotational_symmetry, tread, tread_layer], dims: { diameter: wheel_d_mm, width: wheel_w_mm } }
+      fork: { traits: [] }
+      mount: { traits: [] }
+
+  - id: hub_motor
+    label: Wheel with a motor in the hub
+    generator: pending
+    params:
+      wheel_d_mm: {}
+      wheel_w_mm: {}
+      axle_d_mm: {}
+      axle_flat_mm: {}
+      axle_length_mm: {}
+    components:
+      hub_motor: { includes: [tire, motor, axle], traits: [rotational_symmetry, tread, motor], dims: { diameter: wheel_d_mm, width: wheel_w_mm } }
+      tire: { traits: [tread_layer] }
+      motor: { traits: [motor] }
+      axle: { traits: [] }
+      battery: { traits: [] }
+
+  - id: spoked_wheel
+    label: Spoked bicycle wheel
+    generator: pending
+    params:
+      rim_bsd_mm: { doc: Bead seat diameter }
+      tyre_w_mm: {}
+      outer_diameter_mm: {}
+      over_locknut_mm: {}
+      axle_d_mm: {}
+    components:
+      wheel: { includes: [rim, hub, spokes, tire], traits: [rotational_symmetry, tread], dims: { diameter: outer_diameter_mm, width: tyre_w_mm } }
+      tire: { traits: [tread_layer] }
+      rim: { traits: [] }
+      hub: { traits: [hub_part] }
+      spokes: { traits: [] }
+
+  - id: disc_base
+    label: Round driving base
+    generator: pending
+    params:
+      diameter_mm: {}
+      height_mm: {}
+    components:
+      base: { includes: [body, drive], traits: [driven_wheels], dims: { footprint_l: diameter_mm, footprint_w: diameter_mm, height: height_mm } }
+      body: { traits: [] }
+      drive: { traits: [motor, reduction, tread] }
+      battery: { traits: [] }
+
+  - id: turntable
+    label: Lazy Susan
+    generator: pending
+    params:
+      diameter_mm: {}
+      height_mm: {}
+    components:
+      turntable: { includes: [top, base], traits: [rotational_symmetry, coaxial_rings, two_members], dims: { diameter: diameter_mm, height: height_mm } }
+      top: { traits: [flat_face, member_a], dims: { face_l: diameter_mm, face_w: diameter_mm } }
+      base: { traits: [member_b] }
+
+  - id: slide
+    label: Ball-bearing drawer slide
+    generator: pending
+    params:
+      length_mm: {}
+      travel_mm: {}
+      height_mm: {}
+      thickness_mm: {}
+    components:
+      slide: { includes: [outer_member, inner_member, middle_member], traits: [sliding_axis, two_members], dims: { travel: travel_mm, length: length_mm } }
+      outer_member: { traits: [member_a, constant_section] }
+      middle_member: { traits: [constant_section] }
+      inner_member: { traits: [member_b, constant_section] }
+
+  - id: prong_pivot
+    label: Action-camera prong mount
+    generator: pending
+    params:
+      prong_pitch_mm: {}
+      prong_w_mm: {}
+      bolt_d_mm: {}
+    components:
+      mount: { includes: [prongs, base, screw], traits: [revolute_axis, clamp], dims: {} }
+      prongs: { traits: [] }
+      base: { traits: [] }
+      screw: { traits: [] }
+
+  - id: tripod
+    label: Camera tripod with head
+    generator: pending
+    params:
+      max_height_mm: {}
+      min_height_mm: {}
+      folded_length_mm: {}
+      leg_od_mm: {}
+    components:
+      tripod: { includes: [legs, column, head], traits: [upright_member], dims: { length: max_height_mm } }
+      legs: { traits: [constant_section], dims: { section_od: leg_od_mm } }
+      column: { traits: [] }
+      head: { traits: [revolute_axis, clamp] }
+
+  - id: balanced_arm
+    label: Spring-balanced lamp arm
+    generator: pending
+    params:
+      arm_length_mm: {}
+      shade_d_mm: {}
+      bar_section_mm: {}
+    components:
+      arm: { includes: [lower_arm, upper_arm, springs, base_pin], traits: [closed_linkage, spring, revolute_axis], dims: { length: arm_length_mm, section_od: bar_section_mm } }
+      lower_arm: { traits: [] }
+      upper_arm: { traits: [] }
+      springs: { traits: [spring] }
+      base_pin: { traits: [] }
+      clamp_base: { traits: [clamp] }
+      shade: { traits: [rotational_symmetry, thin_wall, curved_shell, hollow_revolved], dims: { diameter: shade_d_mm } }
+      wiring: { traits: [] }
+
+  - id: chain_set
+    label: Roller chain and sprocket
+    generator: pending
+    params:
+      pitch_mm: {}
+      roller_width_mm: {}
+      teeth: { unit: count }
+    components:
+      chain_set: { includes: [chain, sprocket], traits: [chain_and_sprocket], dims: { chain_pitch: pitch_mm, teeth: teeth } }
+      chain: { traits: [] }
+      sprocket: { traits: [rotational_symmetry] }
+
+  - id: bowden
+    label: Sheathed cable
+    generator: pending
+    params:
+      cable_d_mm: {}
+      housing_d_mm: {}
+      length_mm: {}
+    components:
+      cable_set: { includes: [cable, housing], traits: [sheathed_cable], dims: { cable_d: cable_d_mm, housing_d: housing_d_mm, length: length_mm } }
+      cable: { traits: [] }
+      housing: { traits: [] }
+
+  - id: tape_spring
+    label: Tape measure
+    generator: pending
+    params:
+      blade_length_mm: {}
+      blade_width_mm: {}
+    components:
+      tape: { includes: [blade, case], traits: [spring], dims: { stroke: blade_length_mm, width: blade_width_mm } }
+      blade: { traits: [] }
+      case: { traits: [] }
+
+  - id: drill_gearmotor
+    label: Cordless drill
+    generator: pending
+    params:
+      chuck_capacity_mm: {}
+      length_mm: {}
+      height_mm: {}
+    components:
+      drill: { includes: [gearmotor, chuck, body], traits: [motor, reduction], dims: {} }
+      gearmotor: { traits: [motor, reduction] }
+      chuck: { traits: [clamp] }
+      body: { traits: [] }
+      battery: { traits: [] }
+
+  - id: worm_gearmotor
+    label: Wiper motor
+    generator: pending
+    params:
+      shaft_d_mm: {}
+      length_mm: {}
+    components:
+      motor: { traits: [motor, reduction], dims: {} }
+
+  - id: belt_axis
+    label: Scanner or printer carriage axis
+    generator: pending
+    params:
+      travel_mm: {}
+      rod_d_mm: {}
+      belt_w_mm: {}
+    components:
+      axis: { includes: [rod, belt, carriage, motor], traits: [sliding_axis, guide, belt, motor, two_members], dims: { travel: travel_mm } }
+      rod: { traits: [constant_section, member_a], dims: { section_od: rod_d_mm } }
+      belt: { traits: [] }
+      carriage: { traits: [member_b] }
+      motor: { traits: [motor] }
+      supply: { traits: [] }
+
+  - id: tube_frame
+    label: Bicycle frame
+    generator: pending
+    params:
+      seat_tube_mm: {}
+      top_tube_mm: {}
+      wheelbase_mm: {}
+      rear_spacing_mm: {}
+      top_tube_od_mm: {}
+      down_tube_od_mm: {}
+    components:
+      frame: { includes: [tubes, dropouts, head_tube, seat_tube, bottom_bracket], traits: [closed_frame], dims: { footprint_l: wheelbase_mm, footprint_w: rear_spacing_mm } }
+      tubes: { traits: [constant_section], dims: { section_od: down_tube_od_mm, length: top_tube_mm } }
+      dropouts: { traits: [] }
+      head_tube: { traits: [] }
+      seat_tube: { traits: [] }
+      bottom_bracket: { traits: [] }

@@ -1,0 +1,16 @@
+id: tr.dual_arm_raskog
+object: obj.structure.ikea_raskog
+component: frame
+role: chassis_frame
+robot: true
+built_by: literature
+summary: A research mobile manipulator with two arms uses the trolley as its steel frame, with printed interfaces, and stands 1.20 m high.
+added_parts: [two arms, printed interfaces]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/html/2603.09051
+  title: arXiv 2603.09051, dual-arm mobile manipulator
+  kind: paper
+  retrieved: 2026-12-15
+  location: system description and bill of materials

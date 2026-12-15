@@ -1,0 +1,1033 @@
+{
+  "$defs": {
+    "AlternateValue": {
+      "additionalProperties": false,
+      "description": "A disagreeing value kept beside the one the checks use (doc 04 section 4).",
+      "properties": {
+        "basis": {
+          "enum": [
+            "manufacturer",
+            "standard",
+            "computed",
+            "precedent",
+            "inferred"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "basis",
+        "source"
+      ],
+      "title": "AlternateValue",
+      "type": "object"
+    },
+    "Availability": {
+      "additionalProperties": false,
+      "properties": {
+        "checked": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checked"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "status": {
+          "default": "unknown",
+          "enum": [
+            "current",
+            "discontinued",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "title": "Availability",
+      "type": "object"
+    },
+    "Component": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 1,
+          "title": "Count"
+        },
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "mass_g": {
+          "$ref": "#/$defs/Value"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "part": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9_]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Component of the archetype this is; defaults to the id.",
+          "title": "Part"
+        },
+        "separable": {
+          "enum": [
+            "yes",
+            "with_tools",
+            "destructive",
+            "no"
+          ],
+          "title": "Separable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "separable"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "description": "Where a port sits: z points out of the object, x fixes the rotation.\n\n``origin_mm`` stays null until the archetype is built; the build then fills it.",
+      "properties": {
+        "at": {
+          "description": "The place in words, e.g. 'centre of the left bearing seat'.",
+          "title": "At",
+          "type": "string"
+        },
+        "origin_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Mm"
+        },
+        "x_axis": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "X Axis",
+          "type": "array"
+        },
+        "z_axis": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Z Axis",
+          "type": "array"
+        }
+      },
+      "required": [
+        "at",
+        "z_axis",
+        "x_axis"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "HazardTag": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Component",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "component"
+      ],
+      "title": "HazardTag",
+      "type": "object"
+    },
+    "MaterialUse": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "manufacturer",
+                "standard",
+                "computed",
+                "precedent",
+                "inferred"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
+        "component": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Component",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id from vocab/materials.yaml, null when unknown.",
+          "title": "Material"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "component",
+        "material"
+      ],
+      "title": "MaterialUse",
+      "type": "object"
+    },
+    "Port": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "default": "open",
+          "enum": [
+            "open",
+            "after_disassembly"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "manufacturer",
+            "standard",
+            "computed",
+            "precedent",
+            "inferred"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "component": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Component",
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 1,
+          "title": "Count"
+        },
+        "frame": {
+          "$ref": "#/$defs/Frame"
+        },
+        "gender": {
+          "enum": [
+            "male",
+            "female",
+            "neutral"
+          ],
+          "title": "Gender",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "origin": {
+          "default": "native",
+          "enum": [
+            "native",
+            "made"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Value"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "requires_operation": {
+          "anyOf": [
+            {
+              "enum": [
+                "drill",
+                "cut",
+                "clamp",
+                "glue",
+                "tap"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Requires Operation"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "component",
+        "type",
+        "gender",
+        "frame",
+        "basis"
+      ],
+      "title": "Port",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "Where a value was read. ``location`` may hold the original string.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "product_page",
+            "manual",
+            "datasheet",
+            "standard",
+            "paper",
+            "repository",
+            "contributor"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "retrieved": {
+          "format": "date",
+          "title": "Retrieved",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "title",
+        "kind",
+        "retrieved"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Value": {
+      "additionalProperties": false,
+      "description": "A measurable value with its evidence. Unknown is null, never 0 or ''.",
+      "properties": {
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "manufacturer",
+                "standard",
+                "computed",
+                "precedent",
+                "inferred"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Basis"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/AlternateValue"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "second_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "title": "Value",
+      "type": "object"
+    },
+    "Zone": {
+      "additionalProperties": false,
+      "description": "A place where the object may, or must not, be modified.",
+      "properties": {
+        "allowed": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "title": "Allowed",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "manufacturer",
+            "standard",
+            "computed",
+            "precedent",
+            "inferred"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "component": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Component",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "operation": {
+          "enum": [
+            "drill",
+            "cut",
+            "clamp",
+            "glue",
+            "tap"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Source"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "component",
+        "operation",
+        "region",
+        "allowed",
+        "basis"
+      ],
+      "title": "Zone",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "alternatives": {
+      "items": {
+        "pattern": "^obj\\.[a-z]+\\.[a-z0-9_]+$",
+        "type": "string"
+      },
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "archetype": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9_]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Archetype"
+    },
+    "archetype_params": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "title": "Archetype Params",
+      "type": "object"
+    },
+    "availability": {
+      "$ref": "#/$defs/Availability"
+    },
+    "brand": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Brand"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/Component"
+      },
+      "minItems": 1,
+      "title": "Components",
+      "type": "array"
+    },
+    "envelope_mm": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "propertyNames": {
+        "enum": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      "title": "Envelope Mm",
+      "type": "object"
+    },
+    "family": {
+      "enum": [
+        "wheel",
+        "bearing",
+        "joint",
+        "linkage",
+        "transmission",
+        "motor",
+        "structure",
+        "shell",
+        "enclosure",
+        "soft"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "former_ids": {
+      "items": {
+        "pattern": "^obj\\.[a-z]+\\.[a-z0-9_]+$",
+        "type": "string"
+      },
+      "title": "Former Ids",
+      "type": "array"
+    },
+    "gtin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gtin"
+    },
+    "hazards": {
+      "items": {
+        "$ref": "#/$defs/HazardTag"
+      },
+      "title": "Hazards",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^obj\\.[a-z]+\\.[a-z0-9_]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "sku",
+        "standard_part",
+        "class"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "mass_g": {
+      "$ref": "#/$defs/Value"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/MaterialUse"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "mesh_ref": {
+      "default": null,
+      "title": "Mesh Ref",
+      "type": "null"
+    },
+    "missing": {
+      "description": "Values looked for and not found, in words.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "modifiable_zones": {
+      "items": {
+        "$ref": "#/$defs/Zone"
+      },
+      "title": "Modifiable Zones",
+      "type": "array"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "passport_id": {
+      "default": null,
+      "title": "Passport Id",
+      "type": "null"
+    },
+    "ports": {
+      "items": {
+        "$ref": "#/$defs/Port"
+      },
+      "title": "Ports",
+      "type": "array"
+    },
+    "price": {
+      "$ref": "#/$defs/Value"
+    },
+    "price_band": {
+      "anyOf": [
+        {
+          "enum": [
+            "under_10",
+            "10_to_30",
+            "30_to_100",
+            "over_100"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Price Band"
+    },
+    "properties": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "description": "Other sourced facts a role check may need.",
+      "title": "Properties",
+      "type": "object"
+    },
+    "ratings": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Value"
+      },
+      "title": "Ratings",
+      "type": "object"
+    },
+    "realizes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Realizes",
+      "type": "array"
+    },
+    "regions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Regions",
+      "type": "array"
+    },
+    "review_status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "reviewed",
+        "rejected"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "revision_cues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Revision Cues",
+      "type": "array"
+    },
+    "revision_suspected": {
+      "default": false,
+      "title": "Revision Suspected",
+      "type": "boolean"
+    },
+    "same_as": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Same As"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sku": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sku"
+    },
+    "summary": {
+      "maxLength": 200,
+      "title": "Summary",
+      "type": "string"
+    },
+    "updated_at": {
+      "format": "date",
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "name",
+    "family",
+    "summary",
+    "updated_at",
+    "components"
+  ],
+  "title": "ObjectRecord",
+  "type": "object"
+}
