@@ -1,0 +1,45 @@
+# What an adapter connects to on the robot. `sourced` values describe a real part
+# and carry their source; `chosen` values are design choices of the printed part.
+schema_version: 1.0.0
+robot_side:
+  - id: motor_shaft_6mm_d
+    label: 6 mm D-shaft of a 37 mm gearmotor
+    type: shaft_d
+    gender: male
+    sourced:
+      diameter_mm:
+        value: 6
+        unit: mm
+        basis: manufacturer
+        source:
+          url: https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf
+          title: Pololu 37D mm Metal Gearmotors dimension diagram
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "shaft diameter '6.0'"
+      flat_depth_mm:
+        value: 0.6
+        unit: mm
+        basis: computed
+        source:
+          url: https://www.pololu.com/file/0J1735/37d-metal-gearmotors-dimension-diagram.pdf
+          title: Pololu 37D mm Metal Gearmotors dimension diagram
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "shaft 6.0, across the flat 5.4"
+        note: 6.0 minus 5.4.
+      length_mm:
+        value: 16
+        unit: mm
+        basis: manufacturer
+        source:
+          url: https://www.pololu.com/product/4745
+          title: Pololu 100:1 Metal Gearmotor 37Dx57L mm 12V (item 4745)
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "16 mm-long, 6 mm-diameter D-shaped output shaft"
+  - id: plate_m4_40
+    label: Plate with four M4 holes, 40 x 40 mm
+    type: bolt_pattern
+    gender: female
+    chosen: { screw: M4, count: 4, pitch_x_mm: 40, pitch_y_mm: 40 }

@@ -12,5 +12,6 @@ node_modules/
 web/.astro/
 web/dist/
 web/public/
-web/src/styles/tokens.css
 web/screenshots/
+/drafts/
+/adapters/

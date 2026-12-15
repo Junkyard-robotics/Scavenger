@@ -1,0 +1,154 @@
+id: obj.motor.wiper_motor
+kind: class
+name: Windscreen wiper motor
+family: motor
+summary: Slow, strong 12 or 24 V motor with its gear in one housing, made to swing the wipers of a vehicle.
+aliases: [wiper motor, windshield wiper motor, car wiper motor]
+revision_cues:
+  - The voltage is on the label. The catalogue read offers each type for 12 V and for 24 V.
+  - A many-pin plug with electronics in the housing marks a reversing type that needs CAN or LIN messages.
+  - The shaft end is either knurled or a taper with a thread.
+regions: []
+availability: { status: current, checked: 2026-12-15 }
+updated_at: 2026-12-15
+
+archetype: worm_gearmotor
+archetype_params:
+  shaft_d_mm:
+    value: [9.3, 15.7]
+    unit: mm
+    basis: manufacturer
+    source: &doga
+      url: https://res.cloudinary.com/lojaali/image/upload/v1572955184/FINSNWEB19/Tuote_esitteet_2019/Ohjaamokomponentit/DOGA_PRODUCTS_WIPERS.pdf
+      title: DOGA Windshield Wiper Motors catalogue (DOGA document, distributor-hosted copy)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "PDF pages 33, 38 and 44: knurled ends of 9.3, 13.26 and 15.70 mm"
+    note: Knurled ends of three types of one maker. Not a smooth shaft.
+  length_mm: &len
+    value: [159.1, 275]
+    unit: mm
+    basis: manufacturer
+    source: &wdd
+      url: https://www.bosch-motorsport.com/content/downloads/Raceparts/Resources/pdf/Data%20Sheet_359619595_Wiper_Direct_Drive_WDD2.pdf
+      title: Bosch Motorsport Wiper Direct Drive WDD2 data sheet
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 3 drawing: '159.1'"
+    second_source: { <<: *doga, location: "PDF page 44: '275'" }
+envelope_mm:
+  x: *len
+  y:
+    value: [108.4, 162.6]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *wdd, location: "page 3 drawing: '108.4'" }
+    second_source: { <<: *doga, location: "PDF page 44: '162.6'" }
+  z:
+    value: [116.3, 136.3]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *wdd, location: "page 1 table: '116.3/136.3 x 160 x 111 mm'" }
+    second_source: { <<: *doga, location: "PDF page 44: '134' with the shaft" }
+    note: Along the shaft, for a short and a long one.
+
+mass_g:
+  value: [1040, 1280]
+  unit: g
+  basis: inferred
+  source:
+    url: https://www.robotistan.com/12v-55-rpm-windscreen-wiper-motor
+    title: 12V 55 Rpm Windscreen Wiper Motor
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'Weight:1280gr'"
+  second_source: { <<: *wdd, location: "'Weight 1,040 g'" }
+  note: The low figure is the maker's, the high one a shop's. No mass is given for the larger DOGA types.
+materials:
+  - { component: motor, material: null, note: Neither housing nor gear material is stated. }
+ratings:
+  nominal_torque_nm:
+    value: [8, 20]
+    unit: N*m
+    basis: manufacturer
+    source: { <<: *doga, location: "PDF page 33: 'Nominal torque 8 Nm'" }
+    second_source: { <<: *doga, location: "PDF page 44: '20 Nm'" }
+    condition: Duty cycle not stated
+    note: Three types of one maker.
+  stall_torque_nm:
+    value: [50, 130]
+    unit: N*m
+    basis: manufacturer
+    source: { <<: *doga, location: "PDF page 33: 'Stall torque 50 Nm'" }
+    second_source: { <<: *doga, location: "PDF page 44: '130 Nm'" }
+    condition: Shaft held still. Not a working load.
+    note: A shop lists 45 kg·cm for a small unbranded 12 V motor, far below these.
+  output_speed_rpm:
+    value: [30, 63]
+    unit: rpm
+    basis: manufacturer
+    source: { <<: *doga, location: "PDF page 44: '30', '30/45', '35/52'" }
+    second_source: { <<: *doga, location: "PDF page 33: '34' to '40/63'" }
+    note: Each motor has one or two fixed speeds inside this range.
+properties:
+  motor_class:
+    value: "12 or 24 V wiper gearmotor, 8 to 20 N·m nominal"
+    basis: manufacturer
+    source: { <<: *doga, location: "PDF page 33: 'Volts 12 24'" }
+    second_source: { <<: *wdd, location: "'Power supply 12 V / 24 V typical'; gear and motor in one housing" }
+  mount_hole_radius_mm:
+    value: [36, 45]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *doga, location: "PDF page 33: '(3x) R36, 120°, M6x20'" }
+    second_source: { <<: *doga, location: "PDF page 44: variant (b) 'R45'" }
+    note: Distance of each hole from the shaft, 120 degrees apart. A pattern of one maker, not a standard; the Bosch WDD2 has an irregular triangle instead.
+
+components:
+  - { id: motor, name: Complete wiper motor, separable: with_tools, count: 1, note: "Motor, gear housing and output shaft. Use it whole." }
+  - { id: park_switch, name: Park switch and connector, separable: "no", count: 1, note: Stops the wipers at the rest position. Wiring differs between one- and two-speed types. }
+
+ports:
+  - name: output_thread
+    component: motor
+    type: thread
+    gender: male
+    params:
+      designation:
+        value: M8 or M10
+        basis: manufacturer
+        source: { <<: *doga, location: "PDF page 33: taper ends 'M 8' and 'M10', with reference to DIN 72783" }
+        second_source: { <<: *wdd, location: "page 3, detail A: 'M 10'" }
+      length_mm:
+        value: [13, 13]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *wdd, location: "page 3, detail A: '13'" }
+        note: Bosch WDD2 only.
+    frame: { at: "End of the output shaft, on its axis", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *doga
+    note: On tapered ends. Torque goes through the taper or knurl below; the nut only holds the arm on. Some types are knurled without a thread.
+  - name: mount_holes
+    component: motor
+    type: thread
+    gender: female
+    count: 3
+    params:
+      designation:
+        value: M6, M8 or M10
+        basis: manufacturer
+        source: { <<: *doga, location: "PDF page 33: 'M6x20'" }
+        second_source: { <<: *doga, location: "PDF page 45: 'M8 DIN 933', 'M10 DIN 933'" }
+      length_mm: { value: null, unit: mm, note: Depth of the threaded holes not read. }
+    frame: { at: "Three holes around the output shaft, on the same face", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *doga
+    note: The Bosch WDD2 uses M6 thread-forming screws in plain blind holes instead.
+
+hazards: []
+missing:
+  - A drawing of an ordinary passenger-car motor from its maker.
+  - Gear ratio, gear material and housing material.
+  - Duty cycle, and mass of the DOGA types.
+  - Angle and size of the taper in DIN 72783; the standard was not read.

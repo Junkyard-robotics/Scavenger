@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from scavenger.archetypes import hero, simple
+from scavenger.archetypes import hero, rest, simple
 from scavenger.archetypes.base import Geometry, Params
 
 GENERATORS: dict[str, Callable[[Params], Geometry]] = {
@@ -25,6 +25,22 @@ GENERATORS: dict[str, Callable[[Params], Geometry]] = {
     "table": simple.table,
     "pipe_set": simple.pipe_set,
     "hinge": simple.hinge,
+    "truck": rest.truck,
+    "caster": rest.caster,
+    "hub_motor": rest.hub_motor,
+    "spoked_wheel": rest.spoked_wheel,
+    "disc_base": rest.disc_base,
+    "turntable": rest.turntable,
+    "slide": rest.slide,
+    "prong_pivot": rest.prong_pivot,
+    "tripod": rest.tripod,
+    "balanced_arm": rest.balanced_arm,
+    "chain_set": rest.chain_set,
+    "bowden": rest.bowden,
+    "tape_spring": rest.tape_spring,
+    "drill_gearmotor": rest.drill_gearmotor,
+    "worm_gearmotor": rest.worm_gearmotor,
+    "tube_frame": rest.tube_frame,
 }
 
 #: (low, reference, high) for each required parameter.
@@ -76,7 +92,6 @@ REFERENCE: dict[str, dict[str, tuple[float, float, float]]] = {
     "deck": {
         "length_mm": (600, 800, 1000),
         "width_mm": (150, 200, 260),
-        "thickness_mm": (8, 10, 15),
     },
     "table": {
         "length_mm": (300, 500, 1200),
@@ -95,6 +110,66 @@ REFERENCE: dict[str, dict[str, tuple[float, float, float]]] = {
         "length_mm": (40, 80, 200),
         "open_width_mm": (30, 60, 100),
         "thickness_mm": (1, 2, 3),
+    },
+    "truck": {
+        "axle_length_mm": (150, 200, 300),
+        "wheel_d_mm": (40, 50, 80),
+    },
+    "caster": {
+        "wheel_d_mm": (30, 60, 120),
+        "total_height_mm": (45, 85, 160),
+    },
+    "hub_motor": {
+        "wheel_d_mm": (100, 200, 350),
+    },
+    "spoked_wheel": {
+        "rim_bsd_mm": (300, 500, 700),
+    },
+    "disc_base": {
+        "diameter_mm": (200, 300, 500),
+        "height_mm": (60, 90, 120),
+    },
+    "turntable": {
+        "diameter_mm": (150, 300, 600),
+    },
+    "slide": {
+        "length_mm": (200, 500, 900),
+        "height_mm": (27, 40, 60),
+        "thickness_mm": (8, 12, 20),
+    },
+    "prong_pivot": {
+        "prong_pitch_mm": (4, 8, 12),
+        "prong_w_mm": (2, 4, 7),
+    },
+    "tripod": {
+        "max_height_mm": (300, 1500, 2200),
+    },
+    "balanced_arm": {
+        "shade_d_mm": (80, 150, 300),
+    },
+    "chain_set": {
+        "pitch_mm": (6, 10, 20),
+        "teeth": (9, 20, 48),
+    },
+    "bowden": {
+        "cable_d_mm": (1, 2, 3),
+        "housing_d_mm": (3, 6, 9),
+    },
+    "tape_spring": {
+        "blade_width_mm": (10, 20, 35),
+    },
+    "drill_gearmotor": {
+        "length_mm": (140, 200, 280),
+        "height_mm": (160, 220, 300),
+    },
+    "worm_gearmotor": {
+        "shaft_d_mm": (6, 10, 18),
+        "length_mm": (120, 200, 300),
+    },
+    "tube_frame": {
+        "seat_tube_mm": (350, 500, 650),
+        "top_tube_mm": (450, 550, 650),
+        "wheelbase_mm": (900, 1000, 1150),
     },
 }
 

@@ -1,0 +1,97 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "interpretation": {
+  "asked": "chassis_frame",
+  "roles": [
+   "chassis_frame"
+  ],
+  "how": "exact role"
+ },
+ "constraints": {
+  "footprint_min_mm": [
+   300,
+   400
+  ],
+  "payload_kg_min": 5,
+  "mount": "bolt_pattern"
+ },
+ "order": "allowed-use level, then your preferences, then fewest unknowns, then id",
+ "total": 1,
+ "results": [
+  {
+   "id": "obj.structure.ikea_raskog",
+   "name": "IKEA RÅSKOG trolley, 35 x 45 x 77 cm",
+   "kind": "sku",
+   "component": "frame",
+   "role": "chassis_frame",
+   "status": "pass",
+   "allowed_use": "light_structural",
+   "price_band": "30_to_100",
+   "checks": [
+    {
+     "constraint": "footprint_min_mm",
+     "status": "pass",
+     "note": "450 x 350 mm"
+    },
+    {
+     "constraint": "mount",
+     "status": "pass",
+     "note": "through an adapter from edge_lip, tube_round"
+    },
+    {
+     "constraint": "payload_kg_min",
+     "status": "pass",
+     "note": "18 kg published, ÷ 3 (provisional) = 6 kg"
+    }
+   ],
+   "conditions": [
+    "State the mass it will carry; keep to low speed."
+   ],
+   "adapters_needed": [
+    {
+     "from": "upright_left",
+     "from_type": "tube_round",
+     "to_type": "bolt_pattern"
+    },
+    {
+     "from": "upright_right",
+     "from_type": "tube_round",
+     "to_type": "bolt_pattern"
+    },
+    {
+     "from": "rim_top_front",
+     "from_type": "edge_lip",
+     "to_type": "bolt_pattern"
+    },
+    {
+     "from": "rim_top_back",
+     "from_type": "edge_lip",
+     "to_type": "bolt_pattern"
+    },
+    {
+     "from": "mesh_top",
+     "from_type": "wire_mesh",
+     "to_type": "bolt_pattern"
+    },
+    {
+     "from": "mesh_bottom",
+     "from_type": "wire_mesh",
+     "to_type": "bolt_pattern"
+    }
+   ],
+   "precedents": [
+    "tr.dual_arm_raskog",
+    "tr.xlerobot_raskog"
+   ],
+   "hazards": [],
+   "unknowns": [
+    "stiffness",
+    "tipping limit with an arm extended"
+   ],
+   "missing": [],
+   "thumbnail": "thumbs/obj.structure.ikea_raskog.png"
+  }
+ ],
+ "not_evaluated": []
+}

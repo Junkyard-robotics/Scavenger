@@ -1,0 +1,91 @@
+{
+ "id": "obj.wheel.inline_84mm",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.outer_diameter_mm",
+   "recorded": 84,
+   "in_source": "Outer diameter 84 mm (specs page)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 24,
+   "in_source": "24 mm (1 in) in width",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": 90,
+   "in_source": "Weight 90 g (specs page)",
+   "pass": true,
+   "note": "The page does not state bearings are excluded; the record now words it as 'the page sells it without bearings', which is a fair reading."
+  },
+  {
+   "path": "price.value",
+   "recorded": 7.07,
+   "in_source": "US$7.07 single unit",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.seat_d_mm",
+   "recorded": 22,
+   "in_source": "Pololu says it works with standard 608 bearings; NSK 608 data sheet: D 22 mm",
+   "pass": true,
+   "note": "Now sourced to the bearing, with the adapter boss mentioned only as a note. Basis 'manufacturer' is acceptable as the seller states the 608 fit."
+  },
+  {
+   "path": "archetype_params.seat_depth_mm",
+   "recorded": 7,
+   "in_source": "NSK 608 data sheet: B 7 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.axle.axle_d_mm",
+   "recorded": 8,
+   "in_source": "NSK 608 data sheet: d 8 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "brand",
+   "recorded": null,
+   "in_source": "Page says Brand: Generic; record now null with sku 'Pololu 3275'",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.tire",
+   "recorded": "polyurethane",
+   "in_source": "tire portion made from polyurethane",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Unchanged from the first check; plausible and outward."
+ },
+ "roles": {
+  "pass": true,
+  "note": "drive_wheel and idler_wheel pass at light_structural with adapters listed; fair."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No gap found."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own words, no banned words. The 80/90 mm and 'research robots' remarks are general and not cited."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the first check: patent no longer used as a standard, the seat size is sourced to the 608 data sheet, brand set to null, the 'without bearings' note softened. Mass cross-check not_evaluated because core and bore are drawn, which is right."
+ ]
+}

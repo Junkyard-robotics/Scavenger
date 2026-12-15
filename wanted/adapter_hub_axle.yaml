@@ -1,0 +1,7 @@
+id: wanted.adapter_hub_axle
+kind: adapter_pair
+subject: Adapter from a hub motor axle to a bolt pattern
+why: The axle diameter and flats of these motors are unpublished. One measured unit would settle the clamp.
+objects:
+- obj.motor.hoverboard_hub_motor
+logged: 2026-12-15

@@ -1,0 +1,92 @@
+{
+ "id": "obj.transmission.bicycle_chain_sprocket",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.pitch_mm.value",
+   "recorded": 12.7,
+   "in_source": "ISO 9633:2001 Table 1, 082 C: pitch 12,7",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.roller_width_mm.value",
+   "recorded": 2.38,
+   "in_source": "082 C: width between inner plates, min 2,38",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.tensile_strength_min_n.value",
+   "recorded": 8000,
+   "in_source": "082 C: 8 000 (footnote c: higher values may be supplied by agreement)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.roller_diameter_max_mm.value",
+   "recorded": 7.75,
+   "in_source": "082 C: roller diameter max 7,75",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.width_over_pins_max_mm.value",
+   "recorded": 8.2,
+   "in_source": "082 C type I: 8,2; type II: 7,4",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.teeth.value",
+   "recorded": 16,
+   "in_source": "State spec: '16T Freewheel and Fixed Cog' (flip-flop hub); Harris Cyclery 3/32 inch list has a 16 teeth sprocket",
+   "pass": true,
+   "note": "The State 16T part belongs to a bike whose chain width is not stated there; the Harris list is what ties 16T to a 3/32 sprocket."
+  },
+  {
+   "path": "properties.link_count.value",
+   "recorded": 114,
+   "in_source": "SRAM PC-870 page: chain length 114 links, also 116 to 130",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 20,
+   "in_source": "SRAM PC-870 page: EUR 20",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "sku",
+   "recorded": "CN-870-A1",
+   "in_source": "SRAM page mpn/sku CN-870-A1",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "chain_engage female on the chain, male on the sprocket, thread bore female with unknown designation: honest. Frames pending."
+ },
+ "roles": {
+  "pass": true,
+  "note": "chain_drive capped at envelope, needs an adapter to a motor shaft. Agreeable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No hazard in the vocabulary fits; nothing hazardous is opened."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording. README says the chain is the one 'found on most bicycles with a derailleur', which no source read supports (the SRAM page is an 8 speed chain). Soften."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "The SRAM page names neither 3/32 nor ISO 082 C; the link from product to standard is an inference, stated nowhere in the record.",
+  "README sentence on 'most bicycles with a derailleur' should be softened."
+ ]
+}

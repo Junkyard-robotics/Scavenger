@@ -1,0 +1,17 @@
+id: tr.sensing_cart_bicycle_frames
+object: obj.structure.bicycle_frame
+component: frame
+role: chassis_frame
+robot: false
+built_by: literature
+summary: A sensing cart for field crops has a steel platform about two metres wide welded on top of two bicycle frames, one metre above the ground. People push it, so it is not a robot.
+added_parts: [square steel tube frame, plywood, sensor arms]
+operations: [weld]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://www.ars.usda.gov/ARSUserFiles/20200500/WhiteConn%20AJ2013.pdf
+  title: A Flexible, Low-Cost Cart for Proximal Sensing, Crop Science 53
+  kind: paper
+  retrieved: 2026-12-15
+  location: abstract and the section on construction

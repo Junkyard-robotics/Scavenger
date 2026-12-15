@@ -1,0 +1,86 @@
+{
+ "id": "obj.enclosure.euro_crate_600x400x220",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm/width_mm/height_mm",
+   "recorded": [
+    600,
+    400,
+    220
+   ],
+   "in_source": "60 x 40 x 22 cm outer",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.inner_length_mm/inner_width_mm/inner_height_mm",
+   "recorded": [
+    570,
+    370,
+    215
+   ],
+   "in_source": "57 x 37 x 21.5 cm inner",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": 1760,
+   "in_source": "1.76 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.crate",
+   "recorded": "pp",
+   "in_source": "PP",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.volume_l",
+   "recorded": 45,
+   "in_source": "45 liter",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.usable_height_in_stack_mm",
+   "recorded": 203,
+   "in_source": "shop datasheet 20.3 cm; maker page 20.4 cm",
+   "pass": true,
+   "note": "Conflict is recorded; the smaller value is kept and labelled inferred, which fits a shop restating."
+  },
+  {
+   "path": "price.value",
+   "recorded": 17.32,
+   "in_source": "CHF 17.32 for 1-49 pieces, excl. VAT and shipping",
+   "pass": true,
+   "note": "Product page table shows CHF 17.32 for 1-49 pieces; the structured data on the same page shows 11.50, which looks like a higher-quantity price. Recorded location is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Unchanged. Types and places plausible. The rim z axis is the outward long-side normal, odd for an upper lip but not wrong."
+ },
+ "roles": {
+  "pass": true,
+  "note": "enclosure now lists 'whether it has a lid' as unknown, the summary says open-top, and the README says it needs a panel or second crate. That is honest enough for an open-top crate under the specification predicates. light_structural with 'Not structural' reasons is consistent. chassis_frame fails as it should."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list acceptable for a plain PP crate."
+ },
+ "text": {
+  "pass": true,
+  "note": "Lid-sold claim gone. 'Other heights share the base' is backed by the AUER page (seven heights at 60 x 40). 'Warehouses and workshops' is close to the page's industry, trades and crafts. No banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the first check: roles reading and README lids/heights claims. dist is not stale (same timestamp as the README).",
+  "Mass cross-check still shows the drawn shape heavier than 1760 g; wall is not sourced, so not evaluated."
+ ]
+}

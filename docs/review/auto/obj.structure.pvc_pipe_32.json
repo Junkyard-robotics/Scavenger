@@ -1,0 +1,102 @@
+{
+ "id": "obj.structure.pvc_pipe_32",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.od_mm",
+   "recorded": 32,
+   "in_source": "Row 32 of the EN 1452 table; supplier sheet says Size 32 mm",
+   "pass": true,
+   "note": "The first source is a third-party site restating the standard; basis 'standard' is generous, inferred would be stricter. The second source is a supplier sheet."
+  },
+  {
+   "path": "archetype_params.wall_mm",
+   "recorded": 2.4,
+   "in_source": "Minimum wall 2.4 at PN16 (SDR 13.6); supplier sheet 2,4 mm",
+   "pass": true,
+   "note": "The table gives it as a minimum; recorded note says so."
+  },
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 5000,
+   "in_source": "Length 5m on a supplier sheet for the transparent pipe",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.socket_depth_mm",
+   "recorded": 22,
+   "in_source": "GF: L 39, z 17 for d32 (39-17=22). Flowtech elbow d32: L 22",
+   "pass": true,
+   "note": "GF value is derived, not printed. Flowtech prints 22 directly and L there means depth. Recheck: unchanged and still right."
+  },
+  {
+   "path": "archetype_params.socket_id_mm",
+   "recorded": 32,
+   "in_source": "GF row d 32; Bosta elbow sheet: Di 32 mm",
+   "pass": true,
+   "note": "Nominal."
+  },
+  {
+   "path": "archetype_params.fitting_od_mm",
+   "recorded": 38,
+   "in_source": "GF D 38; Flowtech E 41 (conflict recorded)",
+   "pass": true,
+   "note": "Conflict handled."
+  },
+  {
+   "path": "components.fitting.mass_g",
+   "recorded": 38,
+   "in_source": "GF 0.038 kg; Flowtech 50 g",
+   "pass": true,
+   "note": "Conflict handled."
+  },
+  {
+   "path": "ratings.pressure_class_bar",
+   "recorded": 16,
+   "in_source": "PN16 in all sources",
+   "pass": true,
+   "note": "Condition text is accurate."
+  },
+  {
+   "path": "properties.temperature_max_c",
+   "recorded": 60,
+   "in_source": "Max. temp. 60 degC on one supplier sheet",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.elbow_centre_to_face_mm / centre_to_pipe_stop_mm",
+   "recorded": [
+    39,
+    17
+   ],
+   "in_source": "GF L 39, z 17; Flowtech Z 17; Bosta Cb 39",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "socket_side is now sourced to the Flowtech sheet (socket-socket elbow, Z 17, L 22); socket_base keeps the GF sheet for outlet A, which is a socket. Frames match the earlier check."
+ },
+ "roles": {
+  "pass": true,
+  "note": "frame_member light_structural with 'Not structural' reasons is consistent (light_structural sits below structural). Mast reads envelope with its unknown now 'holding force of any locks', generated wording that is still a little off for a bare pipe; minor."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Fumes when heated on both components; cement vapour is in the glue note. Cut burrs not listed; acceptable."
+ },
+ "text": {
+  "pass": true,
+  "note": "The 'printed on the pipe' wording is gone from README and revision cues. Plain own wording, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the first check: socket_side re-sourced to Flowtech; printed-on-pipe claim removed. dist file has the same timestamp as the record and the hazards match, so it does not look stale.",
+  "Mast unknown 'holding force of any locks' is generated; optional cleanup."
+ ]
+}

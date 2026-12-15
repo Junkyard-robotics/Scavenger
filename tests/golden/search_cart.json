@@ -1,0 +1,63 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "interpretation": {
+  "words": [
+   "kitchen",
+   "trolley"
+  ],
+  "roles": [],
+  "how": "nothing matched"
+ },
+ "order": "matching words (name, alias, summary), then role match, then id",
+ "total": 1,
+ "objects": [
+  {
+   "id": "obj.structure.ikea_raskog",
+   "name": "IKEA RÅSKOG trolley, 35 x 45 x 77 cm",
+   "family": "structure",
+   "kind": "sku",
+   "summary": "Three-tier steel trolley on four swivel casters, with mesh-floor baskets between tube uprights.",
+   "aliases": [
+    "raskog",
+    "ikea trolley",
+    "kitchen cart",
+    "utility cart",
+    "servierwagen"
+   ],
+   "former_ids": [],
+   "brand": "IKEA",
+   "price_band": "30_to_100",
+   "review_status": "draft",
+   "archetype": "tube_cart",
+   "hazards": [],
+   "roles": [
+    {
+     "role": "chassis_frame",
+     "component": "frame",
+     "allowed_use": "light_structural"
+    },
+    {
+     "role": "caster",
+     "component": "casters",
+     "allowed_use": "envelope"
+    }
+   ],
+   "open_roles": [
+    "frame_member"
+   ],
+   "best_level": "light_structural",
+   "confidence": {
+    "manufacturer": 16,
+    "standard": 0,
+    "precedent": 0,
+    "computed": 0,
+    "inferred": 5,
+    "unknown": 16
+   },
+   "geometry": "built",
+   "thumbnail": "thumbs/obj.structure.ikea_raskog.png",
+   "matched_roles": []
+  }
+ ]
+}

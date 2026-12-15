@@ -1,0 +1,109 @@
+id: obj.transmission.bicycle_brake_cable
+kind: standard_part
+name: Bicycle brake cable and housing
+family: transmission
+summary: Steel inner cable of 1.5 mm in a lined, coiled steel housing of 5 mm.
+aliases: [bowden cable, brake wire, brake housing, sheathed cable]
+brand: Jagwire
+sku: "94SS2000"
+gtin: "4715910039601"
+revision_cues:
+  - A cylinder on the end fits flat-bar levers; a mushroom shape fits drop-bar levers.
+  - Some cables carry both ends and one has to be cut off.
+  - Brake housing is a steel coil. Shift housing is built differently.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: The maker page shows no price. }
+updated_at: 2026-12-15
+
+archetype: bowden
+archetype_params:
+  cable_d_mm: &cd
+    value: 1.5
+    unit: mm
+    basis: manufacturer
+    source: &cable
+      url: https://www.jagwire.com/en/article/149/mountain-brake-cable
+      title: Jagwire Mountain Brake Cable
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "variant list: '1.5x2000mm'"
+    note: "A Shimano brake cable is listed by a shop as 1.6 mm. Leave room for either in a printed part."
+  housing_d_mm: &hd
+    value: 5
+    unit: mm
+    basis: manufacturer
+    source: &housing
+      url: https://www.jagwire.com/en/article/155/brake-housing-5mm-cgx-sl-slick-lube
+      title: Jagwire Brake Housing 5mm CGX-SL Slick-Lube
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "product name: 'Brake Housing 5mm'"
+    note: Nominal size from the product name. Measure before printing a seat.
+  length_mm:
+    value: 2000
+    unit: mm
+    basis: manufacturer
+    source: { <<: *cable, location: "part 94SS2000: '1.5x2000mm'" }
+    note: Length of the inner cable. Also sold as 2750 and 3500 mm. Housing is sold in lengths of 10 m and more.
+
+mass_g: { value: null, unit: g, note: Not published. }
+materials:
+  - { component: cable, material: stainless_steel, basis: manufacturer, source: { <<: *cable, location: "feature list: slick stainless steel cables" }, note: A galvanised version exists. }
+  - { component: housing, material: steel, basis: manufacturer, source: { <<: *housing, location: "'high carbon' coiled steel around a lubricated liner" }, note: The liner material is not stated. }
+ratings: {}
+
+components:
+  - { id: cable_set, name: Cable in its housing, separable: "yes", count: 1, note: "Cable 94SS2000 and housing BHL100 are sold separately." }
+  - { id: cable, name: Inner cable, separable: "yes", count: 1, note: One end carries a metal nipple; the other is plain and is clamped. }
+  - { id: housing, name: Housing, separable: "yes", count: 1 }
+
+ports:
+  - name: lever_end
+    component: cable
+    type: cable_end
+    gender: male
+    params:
+      cable_d_mm: *cd
+      housing_d_mm: *hd
+      nipple_type:
+        value: cylinder, axis across the cable
+        basis: inferred
+        source: &practice
+          url: https://www.sheldonbrown.com/cables.html
+          title: "Sheldon Brown: Bicycle cables"
+          kind: paper
+          retrieved: 2026-12-15
+          location: "'cylindrical end, for flat-bar levers, mushroom end for drop-bar levers'"
+        note: Common practice, not a written standard. Nipple size was found only on a shop page, for another brand.
+    frame: { at: "Centre of the nipple, z along the cable away from the housing", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: *practice
+  - name: anchor_end
+    component: cable
+    type: cable_end
+    gender: male
+    params:
+      cable_d_mm: *cd
+      housing_d_mm: *hd
+      nipple_type: { value: none (plain end held by a clamp bolt), basis: inferred, source: { <<: *practice, location: "the other end is usually clamped by an anchor bolt" } }
+    frame: { at: "Plain end of the cable, z along the cable away from the housing", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: inferred
+    source: { <<: *practice, location: "the other end is usually clamped by an anchor bolt" }
+
+modifiable_zones:
+  - component: housing
+    operation: cut
+    region: Anywhere along its length
+    allowed: "yes"
+    basis: inferred
+    source: { <<: *housing, location: "sold in boxes of 10, 30 and 50 m" }
+    note: Sold in lengths far longer than a bicycle needs, so it is meant to be cut. The page does not say so.
+hazards:
+  - { id: sharp_edge_after_cut, component: housing, note: The steel coil and the strands of the cable are sharp where cut. }
+  - { id: sharp_edge_after_cut, component: cable }
+missing:
+  - Nipple size from a maker, and the size of the mushroom end.
+  - Bore of the liner and outer size of the end caps.
+  - Breaking load, smallest bend radius and price.
+  - An independent second source for the housing diameter.

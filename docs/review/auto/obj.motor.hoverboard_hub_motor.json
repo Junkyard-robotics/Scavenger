@@ -1,0 +1,105 @@
+{
+ "id": "obj.motor.hoverboard_hub_motor",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.wheel_d_mm.value",
+   "recorded": [
+    165,
+    165
+   ],
+   "in_source": "ROMR Table 3: drive wheel phi 0.165 m; shop title 6.5 inch tyres (165.1 mm)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.rated_power_w.value",
+   "recorded": [
+    150,
+    350
+   ],
+   "in_source": "Monster Scooter Parts: wattage 150 W; ROMR: 350 W x 2",
+   "pass": true,
+   "note": "Different wheels; the record says so."
+  },
+  {
+   "path": "ratings.rated_voltage_v.value",
+   "recorded": 36,
+   "in_source": "Monster: 36 V; VXB: 36 V",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.rated_torque_nm.value",
+   "recorded": 2.5,
+   "in_source": "Monster: rated torque 2.5 N*m, rated current 5 A; VXB: 8 Nm (200 W)",
+   "pass": true,
+   "note": "Condition '150 W at 36 V and 5 A' matches the page."
+  },
+  {
+   "path": "ratings.rated_speed_rpm.value",
+   "recorded": 550,
+   "in_source": "Monster: 550 RPM; VXB: 500 rpm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.pole_pairs.value",
+   "recorded": 15,
+   "in_source": "ROMR Table 3: BLDC with 15 pole pairs; second repository: 15 pole pairs",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.hall_wires.value",
+   "recorded": 5,
+   "in_source": "HoverBot README: each hall sensor has five wires, two power and three signal; ROMR: five hall sensors",
+   "pass": true,
+   "note": "The record's cue of five hall wires matches HoverBot; ROMR speaks of five sensors, a looser statement."
+  },
+  {
+   "path": "price.value",
+   "recorded": 106.99,
+   "in_source": "Monster page USD 106.99",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials[tire]",
+   "recorded": "rubber",
+   "in_source": "VXB description: rubber, aluminum and metal components (whole wheel)",
+   "pass": true,
+   "note": "Weak: a seller's list for the whole wheel, read as the tyre. Disclosed in the record."
+  },
+  {
+   "path": "ports.axle.source",
+   "recorded": "motors slid in cables first, held by printed clamps with M5 screws",
+   "in_source": "HoverMower page: slide motors into Motor_lower starting with the cables; clamp with M5x35 screws",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Fixed male round axle on the inner side, dimensions null, precedent basis, illustrative frame. Plausible."
+ },
+ "roles": {
+  "pass": true,
+  "note": "drive_wheel and hub_motor_wheel at envelope, with the tyre-material gate resting on a seller's word; bumper and foot_pad left not_evaluated. Acceptable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "The battery of the donor board is listed and the wheel is said to hold none. No other vocabulary hazard applies."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording; the 'factor of three' on torque matches 8 vs 2.5. No banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "No maker sheet exists; almost everything rests on seller pages and one paper, flagged as inferred or precedent in the record.",
+  "The 'eight wires' cue (3 phase + 5 hall) is not stated in one source."
+ ]
+}

@@ -1,0 +1,16 @@
+id: tr.pinched_tape_arm
+object: obj.soft.tape_measure
+component: blade
+role: spring_element
+robot: true
+built_by: literature
+summary: A light arm reaches out with two tape-measure blades, back to back, and bends where motorised rollers pinch them flat.
+added_parts: [motorised spools, roller unit, printed housing]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://arxiv.org/pdf/2110.09751
+  title: A Lightweight, High-Extension, Planar 3-DoF Manipulator Using Pinched Bistable Tapes
+  kind: paper
+  retrieved: 2026-12-15
+  location: Abstract and system design

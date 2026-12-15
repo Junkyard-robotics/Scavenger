@@ -1,0 +1,12 @@
+id: tr.scanner_axes_3d_printer
+object: obj.motor.scanner_carriage
+component: axis
+role: linear_axis
+robot: false
+built_by: community
+summary: The two slide assemblies of a large-format flatbed scanner became two axes of a home-built 3D printer. The builder replaced the original motors, which seemed too small.
+added_parts: [larger stepper motors, wooden frame]
+operations: [cut, glue, screw]
+outcome: unknown
+evidence: photo
+source_private: true

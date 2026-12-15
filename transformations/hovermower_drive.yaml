@@ -1,0 +1,19 @@
+id: tr.hovermower_drive
+object: obj.motor.hoverboard_hub_motor
+component: hub_motor
+role: hub_motor_wheel
+robot: true
+built_by: community
+summary: A robot lawn mower holds two hoverboard wheels in printed clamps at the rear of its chassis. The author describes the project as unfinished.
+joints:
+  - { port_a: axle, port_b: rear chassis, method: two-part printed clamp with eight M5 screws }
+added_parts: [printed clamps, M5 screws]
+operations: [clamp, screw]
+outcome: unknown
+evidence: repo
+source:
+  url: https://hovermower.github.io/Hoverboard_motors.html
+  title: "HoverMower: mount hoverboard motors"
+  kind: repository
+  retrieved: 2026-12-15
+  location: mounting paragraph

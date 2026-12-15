@@ -1,0 +1,16 @@
+id: tr.cornell_hoverboard_base
+object: obj.motor.hoverboard_hub_motor
+component: hub_motor
+role: hub_motor_wheel
+robot: true
+built_by: community
+summary: A laboratory takes the two wheels of a hoverboard to make bins, carts and chairs move for studies of how people react to robots.
+added_parts: [motor controller, two single-board computers]
+outcome: reported_working
+evidence: repo
+source:
+  url: https://irl.tech.cornell.edu/mobile_hoverboard_robot_base/
+  title: Mobile Hoverboard Robot Base, Cornell Tech
+  kind: repository
+  retrieved: 2026-12-15
+  location: Overview and Drive System

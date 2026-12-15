@@ -1,0 +1,99 @@
+{
+ "id": "obj.soft.eva_floor_tile",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm/width_mm",
+   "recorded": [
+    [
+     609.6,
+     1220
+    ],
+    [
+     609.6,
+     1000
+    ]
+   ],
+   "in_source": "EcoRev 24 x 24 in; BiGDUG 1000 x 1000 mm; Rubber Company 0.91 x 1.22 m",
+   "pass": true,
+   "note": "The 910 x 1220 tile now fits (note states it)."
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": [
+    10,
+    22
+   ],
+   "in_source": "3/8 in (9.5 mm) with +/-1 mm on the 10 mm sheet; 22 mm on the Rubber Company page; BiGDUG 20 mm",
+   "pass": true,
+   "note": "Label says 10 mm, the inch figure is 9.5 mm; fine within tolerance."
+  },
+  {
+   "path": "mass_g",
+   "recorded": [
+    454,
+    3553
+   ],
+   "in_source": "EcoRev 1 lb; BiGDUG 1.8 kg for 1 m tile; Rubber Company 3.2 kg/m2 x (0.91 x 1.22 m = 1.1102 m2) = 3.553 kg",
+   "pass": true,
+   "note": "Recomputed; basis inferred, fits the derived high end. Upper bound now covers the 910 x 1220 tile."
+  },
+  {
+   "path": "properties.density_kg_m3",
+   "recorded": [
+    90,
+    150
+   ],
+   "in_source": "BiGDUG 90 kg/m3; Rubber Company 130/150 kg/m3",
+   "pass": true,
+   "note": "BiGDUG 1.8 kg over 0.02 m3 agrees with 90."
+  },
+  {
+   "path": "properties.hardness_shore_c",
+   "recorded": [
+    30,
+    65
+   ],
+   "in_source": "EcoRev 30-35; Sport Plus 65",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.sheet",
+   "recorded": "eva_foam",
+   "in_source": "Closed cell EVA foam on the wood grain sheet; EcoRev and Sport Plus say EVA PE foam",
+   "pass": true,
+   "note": "Blend is noted in the record."
+  },
+  {
+   "path": "archetype_params.thickness_mm note (40 mm tile)",
+   "recorded": "one maker also sells 40 mm",
+   "in_source": "BiGDUG sheet lists BDGM40 models at 3.6 kg",
+   "pass": true,
+   "note": "Matches."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Unchanged: two opposite flat faces, z up and down. Puzzle edge not a port, listed in missing."
+ },
+ "roles": {
+  "pass": true,
+  "note": "bumper and foot_pad at light_structural (the level below structural) with 'Not structural' reasons and conditions: consistent."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Fumes when heated covered."
+ },
+ "text": {
+  "pass": true,
+  "note": "README stiffness sentence removed; the rest is plain, own wording, no banned words. 'Less than a kilogram' for a two-foot tile fits 454 to 835 g."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since last check: mass range to 3553 g (inferred), README stiffness sentence removed.",
+  "dist file (11:14) matches the yaml time; mass_g shows [454, 3553]: current."
+ ]
+}

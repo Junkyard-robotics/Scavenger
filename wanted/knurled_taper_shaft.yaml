@@ -1,0 +1,6 @@
+id: wanted.knurled_taper_shaft
+kind: port_type
+subject: Knurled or tapered drive shaft with an end nut
+why: A wiper motor passes its torque through a knurl or a taper, and the thread above it only holds the arm on. The existing shaft types describe plain and D-shaped shafts, so no hub can be matched to it.
+objects: [obj.motor.wiper_motor]
+logged: 2026-12-15

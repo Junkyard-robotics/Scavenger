@@ -1,0 +1,17 @@
+id: tr.turtlebot4_create3
+object: obj.motor.robot_vacuum_base
+component: base
+role: mobile_base
+robot: true
+built_by: community
+summary: TurtleBot 4 carries its computer and sensors on a Create 3, the laboratory version of a robot vacuum. Its manual also describes the changes needed for payloads above 9 kg.
+joints:
+  - { port_a: faceplate_grid, port_b: payload plate, method: screws through the hole grid }
+added_parts: [computer, sensors, integration plate]
+outcome: reported_working
+evidence: repo
+source:
+  url: https://turtlebot.github.io/turtlebot4-user-manual/mechanical/payloads.html
+  title: "TurtleBot 4 User Manual: Payloads Over 9kg"
+  kind: manual
+  retrieved: 2026-12-15

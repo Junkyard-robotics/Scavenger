@@ -139,6 +139,7 @@ archetypes:
       pitch_y_mm: {}
       hole_w_mm: {}
       hole_h_mm: {}
+      stagger_mm: { doc: Upward shift of every second column }
     components:
       board: { traits: [flat_face, hole_grid], dims: { face_l: width_mm, face_w: height_mm, thickness: thickness_mm, hole_pitch_x: pitch_x_mm, hole_pitch_y: pitch_y_mm, hole_w: hole_w_mm, hole_h: hole_h_mm } }
 
@@ -148,7 +149,7 @@ archetypes:
     params:
       length_mm: { required: true }
       width_mm: { required: true }
-      thickness_mm: { required: true }
+      thickness_mm: {}
       wheelbase_mm: {}
       truck_pitch_x_mm: {}
       truck_pitch_y_mm: {}
@@ -202,12 +203,12 @@ archetypes:
 
   - id: truck
     label: Skateboard truck with wheels
-    generator: pending
+    generator: built
     params:
-      axle_length_mm: {}
+      axle_length_mm: { required: true }
       axle_d_mm: {}
       hanger_mm: {}
-      wheel_d_mm: {}
+      wheel_d_mm: { required: true }
       wheel_w_mm: {}
       base_pitch_x_mm: {}
       base_pitch_y_mm: {}
@@ -220,11 +221,11 @@ archetypes:
 
   - id: caster
     label: Swivel caster
-    generator: pending
+    generator: built
     params:
-      wheel_d_mm: {}
+      wheel_d_mm: { required: true }
       wheel_w_mm: {}
-      total_height_mm: {}
+      total_height_mm: { required: true }
       swivel_offset_mm: {}
       plate_l_mm: {}
       plate_w_mm: {}
@@ -236,9 +237,9 @@ archetypes:
 
   - id: hub_motor
     label: Wheel with a motor in the hub
-    generator: pending
+    generator: built
     params:
-      wheel_d_mm: {}
+      wheel_d_mm: { required: true }
       wheel_w_mm: {}
       axle_d_mm: {}
       axle_flat_mm: {}
@@ -252,9 +253,9 @@ archetypes:
 
   - id: spoked_wheel
     label: Spoked bicycle wheel
-    generator: pending
+    generator: built
     params:
-      rim_bsd_mm: { doc: Bead seat diameter }
+      rim_bsd_mm: { required: true, doc: Bead seat diameter }
       tyre_w_mm: {}
       outer_diameter_mm: {}
       over_locknut_mm: {}
@@ -268,10 +269,10 @@ archetypes:
 
   - id: disc_base
     label: Round driving base
-    generator: pending
+    generator: built
     params:
-      diameter_mm: {}
-      height_mm: {}
+      diameter_mm: { required: true }
+      height_mm: { required: true }
     components:
       base: { includes: [body, drive], traits: [driven_wheels], dims: { footprint_l: diameter_mm, footprint_w: diameter_mm, height: height_mm } }
       body: { traits: [] }
@@ -280,23 +281,25 @@ archetypes:
 
   - id: turntable
     label: Lazy Susan
-    generator: pending
+    generator: built
     params:
-      diameter_mm: {}
+      diameter_mm: { required: true }
       height_mm: {}
     components:
       turntable: { includes: [top, base], traits: [rotational_symmetry, coaxial_rings, two_members], dims: { diameter: diameter_mm, height: height_mm } }
       top: { traits: [flat_face, member_a], dims: { face_l: diameter_mm, face_w: diameter_mm } }
       base: { traits: [member_b] }
+      swivel_plate: { traits: [] }
+      foot_ring: { traits: [] }
 
   - id: slide
     label: Ball-bearing drawer slide
-    generator: pending
+    generator: built
     params:
-      length_mm: {}
+      length_mm: { required: true }
       travel_mm: {}
-      height_mm: {}
-      thickness_mm: {}
+      height_mm: { required: true }
+      thickness_mm: { required: true }
     components:
       slide: { includes: [outer_member, inner_member, middle_member], traits: [sliding_axis, two_members], dims: { travel: travel_mm, length: length_mm } }
       outer_member: { traits: [member_a, constant_section] }
@@ -305,10 +308,10 @@ archetypes:
 
   - id: prong_pivot
     label: Action-camera prong mount
-    generator: pending
+    generator: built
     params:
-      prong_pitch_mm: {}
-      prong_w_mm: {}
+      prong_pitch_mm: { required: true }
+      prong_w_mm: { required: true }
       bolt_d_mm: {}
     components:
       mount: { includes: [prongs, base, screw], traits: [revolute_axis, clamp], dims: {} }
@@ -318,9 +321,9 @@ archetypes:
 
   - id: tripod
     label: Camera tripod with head
-    generator: pending
+    generator: built
     params:
-      max_height_mm: {}
+      max_height_mm: { required: true }
       min_height_mm: {}
       folded_length_mm: {}
       leg_od_mm: {}
@@ -332,10 +335,10 @@ archetypes:
 
   - id: balanced_arm
     label: Spring-balanced lamp arm
-    generator: pending
+    generator: built
     params:
       arm_length_mm: {}
-      shade_d_mm: {}
+      shade_d_mm: { required: true }
       bar_section_mm: {}
     components:
       arm: { includes: [lower_arm, upper_arm, springs, base_pin], traits: [closed_linkage, spring, revolute_axis], dims: { length: arm_length_mm, section_od: bar_section_mm } }
@@ -349,22 +352,22 @@ archetypes:
 
   - id: chain_set
     label: Roller chain and sprocket
-    generator: pending
+    generator: built
     params:
-      pitch_mm: {}
+      pitch_mm: { required: true }
       roller_width_mm: {}
-      teeth: { unit: count }
+      teeth: { required: true, unit: count }
     components:
       chain_set: { includes: [chain, sprocket], traits: [chain_and_sprocket], dims: { chain_pitch: pitch_mm, teeth: teeth } }
       chain: { traits: [] }
-      sprocket: { traits: [rotational_symmetry] }
+      sprocket: { traits: [] }
 
   - id: bowden
     label: Sheathed cable
-    generator: pending
+    generator: built
     params:
-      cable_d_mm: {}
-      housing_d_mm: {}
+      cable_d_mm: { required: true }
+      housing_d_mm: { required: true }
       length_mm: {}
     components:
       cable_set: { includes: [cable, housing], traits: [sheathed_cable], dims: { cable_d: cable_d_mm, housing_d: housing_d_mm, length: length_mm } }
@@ -373,10 +376,10 @@ archetypes:
 
   - id: tape_spring
     label: Tape measure
-    generator: pending
+    generator: built
     params:
       blade_length_mm: {}
-      blade_width_mm: {}
+      blade_width_mm: { required: true }
     components:
       tape: { includes: [blade, case], traits: [spring], dims: { stroke: blade_length_mm, width: blade_width_mm } }
       blade: { traits: [] }
@@ -384,11 +387,11 @@ archetypes:
 
   - id: drill_gearmotor
     label: Cordless drill
-    generator: pending
+    generator: built
     params:
       chuck_capacity_mm: {}
-      length_mm: {}
-      height_mm: {}
+      length_mm: { required: true }
+      height_mm: { required: true }
     components:
       drill: { includes: [gearmotor, chuck, body], traits: [motor, reduction], dims: {} }
       gearmotor: { traits: [motor, reduction] }
@@ -398,10 +401,10 @@ archetypes:
 
   - id: worm_gearmotor
     label: Wiper motor
-    generator: pending
+    generator: built
     params:
-      shaft_d_mm: {}
-      length_mm: {}
+      shaft_d_mm: { required: true }
+      length_mm: { required: true }
     components:
       motor: { traits: [motor, reduction], dims: {} }
 
@@ -422,11 +425,11 @@ archetypes:
 
   - id: tube_frame
     label: Bicycle frame
-    generator: pending
+    generator: built
     params:
-      seat_tube_mm: {}
-      top_tube_mm: {}
-      wheelbase_mm: {}
+      seat_tube_mm: { required: true }
+      top_tube_mm: { required: true }
+      wheelbase_mm: { required: true }
       rear_spacing_mm: {}
       top_tube_od_mm: {}
       down_tube_od_mm: {}

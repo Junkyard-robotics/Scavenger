@@ -1,0 +1,177 @@
+id: obj.structure.ikea_skadis
+kind: sku
+name: IKEA SKÅDIS pegboard, 56 x 56 cm
+family: structure
+summary: Hardboard panel with a staggered pattern of upright slots, hung on a wall rail or fixed to a desk.
+aliases: [skadis, pegboard, lochplatte, perforated board]
+brand: IKEA
+sku: "003.208.03"
+revision: "Manual AA-1891323, version 4"
+revision_cues:
+  - "Sold in 36 x 56, 56 x 56 (this one) and 76 x 56 cm."
+  - "Printed look-alike panels can be 3 mm thick. Check the thickness."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 19.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/skadis-lochplatte-weiss-00320803/
+    title: SKÅDIS Lochplatte, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: grid_plate
+archetype_params:
+  width_mm: &wid
+    value: 560
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Breite 56 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/skadis-lochplatte-weiss-00320803/
+      title: SKÅDIS Lochplatte, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+  height_mm: &hei
+    value: 560
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höhe 56 cm'" }
+    second_source: *de
+  thickness_mm: &thick
+    value: 5
+    unit: mm
+    basis: precedent
+    source: &tower
+      url: https://github.com/breckenedge/parametric-skadis-tower
+      title: parametric-skadis-tower, README
+      kind: repository
+      retrieved: 2026-12-15
+      location: "Wall thickness: the board is 5 mm"
+    second_source:
+      url: https://github.com/soloh4cker/skadis_pegboard_studio
+      title: skadis_pegboard_studio, README
+      kind: repository
+      retrieved: 2026-12-15
+      location: SKÅDIS-style preset with a 5 mm board
+    conflicts:
+      - value: 5.2
+        unit: mm
+        basis: precedent
+        source:
+          url: https://github.com/Benny-Gil/the-101-router-skadis-mount
+          title: the-101-router-skadis-mount, README
+          kind: repository
+          retrieved: 2026-12-15
+          location: "Quick start: IKEA board 5.2 mm, printed panels 3 mm"
+      - value: 3
+        unit: mm
+        basis: precedent
+        source: &model
+          url: https://github.com/Knochi/OpenScad/blob/master/IKEA_Skadis.scad
+          title: Knochi/OpenScad, SKÅDIS board model
+          kind: repository
+          retrieved: 2026-12-15
+          location: thick = 3
+    note: The maker does not publish it. Measure the board before printing a clip.
+  pitch_x_mm: &px
+    value: 20
+    unit: mm
+    basis: precedent
+    source: &dist { <<: *model, location: "slotDist = [20, 40]" }
+    second_source: &stagger { <<: *tower, location: "20 mm square grid with a slot on every second cell" }
+    note: Between neighbouring columns of slots.
+  pitch_y_mm: &py
+    value: 40
+    unit: mm
+    basis: precedent
+    source: *dist
+    second_source: *stagger
+    note: Within one column. Every second column is shifted up by 20 mm, so slots on one level are 40 mm apart.
+  stagger_mm:
+    value: 20
+    unit: mm
+    basis: precedent
+    source: *stagger
+    note: Every second column is shifted up by this much.
+  hole_w_mm: &slotw
+    value: 5
+    unit: mm
+    basis: precedent
+    source: &dims { <<: *model, location: "slotDims = [5, 15]" }
+    second_source: &slot { <<: *tower, location: "slot size 5 x 15 mm" }
+    note: The maker does not publish it.
+  hole_h_mm:
+    value: 15
+    unit: mm
+    basis: precedent
+    source: *dims
+    second_source: *slot
+    note: Upright slot with rounded ends.
+envelope_mm: { x: *wid, y: *hei, z: *thick }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package, 1.74 kg with rail and fittings.
+materials:
+  - { component: board, material: fibreboard, basis: manufacturer, source: { <<: *ch, location: "'Hartfaserplatte, Acrylfarbe'" }, note: Painted hardboard. }
+  - { component: wall_rail, material: null, note: Not stated separately. }
+ratings: {}
+properties:
+  wall_screw_spacing_mm:
+    value: 400
+    unit: mm
+    basis: manufacturer
+    source: &manual
+      url: https://www.ikea.com/ch/de/assembly_instructions/skadis-lochplatte-weiss__AA-1891323-4-2.pdf
+      title: SKÅDIS assembly instructions AA-1891323-4
+      kind: manual
+      retrieved: 2026-12-15
+      location: "page 6: 56 x 56 cm, X = 40 cm"
+    note: Distance between the two wall screws of the rail.
+
+components:
+  - { id: board, name: Perforated board, separable: with_tools, count: 1 }
+  - { id: wall_rail, name: Wall rail, separable: with_tools, count: 1 }
+  - { id: thumb_screws, name: Slotted thumb screws, separable: with_tools, count: 4 }
+  - { id: spacers, name: Spacers at the lower edge, separable: with_tools, count: 2 }
+
+ports:
+  - name: grid
+    component: board
+    type: hole_grid
+    gender: female
+    params:
+      pitch_x_mm: *px
+      pitch_y_mm: *py
+      hole_d_mm: *slotw
+      rows: { value: null, unit: count, note: Not stated. Count on the board. }
+      cols: { value: null, unit: count, note: Not stated. Count on the board. }
+    frame: { at: Centre of the front face, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: *dims
+    note: "The holes are slots, 5 mm wide and 15 mm high, and every second column is shifted by half a pitch."
+  - name: edge
+    component: board
+    type: edge_lip
+    gender: neutral
+    params:
+      thickness_mm: *thick
+      depth_mm: { value: null, unit: mm, note: Plain margin to the first slots; not published. }
+      length_mm: *wid
+    frame: { at: Middle of the lower edge, z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *manual, location: "page 5, board with plain edges" }
+hazards: []
+missing:
+  - Slot size, pitch and thickness from the maker.
+  - Any published load.
+  - Net mass.
+  - Number of rows and columns.

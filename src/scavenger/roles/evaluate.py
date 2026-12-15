@@ -40,6 +40,9 @@ def gate(
     reasons: list[str] = []
     dims = [r for r in results.values() if r.category in {"geometry", "interface"} and r.basis]
     geometry = weakest([r.basis for r in dims if r.basis])
+    if geometry is None:
+        # The role rests on the mechanism alone: judge the ports it would be mounted by.
+        geometry = weakest([p.basis for p in usable_mounts(features)])
     material_result = next((r for r in results.values() if r.category == "material"), None)
     if material_result is None:
         material_result = PREDICATES["material_known"](features)
@@ -52,7 +55,10 @@ def gate(
     )
 
     level = "structural"
-    if not _at_least(geometry, "precedent"):
+    if geometry is None:
+        level = "envelope"
+        reasons.append("The record has no mounting port to judge the role by.")
+    elif not _at_least(geometry, "precedent"):
         level = "envelope"
         reasons.append("A dimension or interface it relies on is estimated or has no source.")
     if not _at_least(material, "standard"):
@@ -142,6 +148,9 @@ def evaluate_component(
         for p in chosen
         if p.type != target and p.access == "open"
     ]
+    if status == "pass":
+        types = {p.type for p in chosen}
+        conditions += [t for kind, t in role.get("port_conditions", {}).items() if types == {kind}]
     checks = [
         Check(
             predicate=name,
@@ -179,10 +188,11 @@ def _worth_keeping(claim: RoleClaim, features: ComponentFeatures) -> bool:
     if shape_failed:
         return False
     # At least one shape fact must speak for the role, or every unknown would be a candidate.
+    # (A swivel whose offset is unpublished is still a swivel: its open question is a shape fact.)
     return any(
         c.required
-        and c.status == "pass"
         and PREDICATES[c.predicate](features).category in {"shape", "material"}
+        and (c.status == "pass" or c.predicate == "swivel_axis_offset")
         for c in claim.checks
     )
 

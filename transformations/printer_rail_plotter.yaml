@@ -1,0 +1,17 @@
+id: tr.printer_rail_plotter
+object: obj.motor.scanner_carriage
+component: axis
+role: linear_axis
+robot: false
+built_by: community
+summary: A student cut the carriage rails out of two broken inkjet printers, with motors, belts and encoder strips, and used them as two axes of a pen plotter. It redrew paths sketched on a screen; the rail held at one end kept swinging.
+added_parts: [plywood frame, motor driver circuit, aluminium brackets]
+operations: [cut, screw]
+outcome: reported_working
+evidence: photo
+source:
+  url: https://mason.gmu.edu/~hiankov/projects/PrintMachine.html
+  title: Print Machine
+  kind: repository
+  retrieved: 2026-12-15
+  location: frame and rails section, and conclusions

@@ -1,0 +1,107 @@
+{
+ "id": "obj.soft.tape_measure",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.blade_length_mm.value",
+   "recorded": [
+    3000,
+    8000
+   ],
+   "in_source": "SOLA PROTECT models 3 m, 5 m, 8 m; Bosch 5 m",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.blade_width_mm.value",
+   "recorded": [
+    16,
+    27
+   ],
+   "in_source": "SOLA 16 mm (3 m), 25 mm (8 m); Bosch 27 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.x/y/z low",
+   "recorded": [
+    67,
+    28,
+    63
+   ],
+   "in_source": "Hoffmann sheet 462338: body length 67, width 28, height 63 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "envelope_mm.z.high",
+   "recorded": 96.5,
+   "in_source": "Stanley Tylon 0-30-696: assembled product height 9.65 cm",
+   "pass": true,
+   "note": "Height of a different tape; the record flags it as possibly including the hook or packaging."
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    360,
+    368
+   ],
+   "in_source": "Bosch 0.360 kg; arXiv 2110.09751: 7.62 m Stanley tape weighs 368 g",
+   "pass": true,
+   "note": "Range covers two tapes only; lighter short tapes exist (disclosed)."
+  },
+  {
+   "path": "ratings.stand_out_max_m.value",
+   "recorded": 2.7,
+   "in_source": "Bosch: blade stand out max 2.7 m, 27 mm blade",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.blade_thickness_mm.value",
+   "recorded": [
+    0.2,
+    0.2
+   ],
+   "in_source": "arXiv 2110.09751: 0.2 mm thick bistable steel tapes",
+   "pass": true,
+   "note": "Precedent basis, single paper."
+  },
+  {
+   "path": "materials[blade]",
+   "recorded": "steel",
+   "in_source": "SOLA: tape material steel",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials[case]",
+   "recorded": "ABS (SOLA), aluminium (Bosch)",
+   "in_source": "SOLA: housing ABS/TPE; Bosch: robust aluminium housing",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "No ports; none can be drawn without dimensions. Honest."
+ },
+ "roles": {
+  "pass": true,
+  "note": "spring_element on the whole tape at light_structural; agreeable. The case stays closed."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Stored spring energy and cut-blade edges are both listed."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, no banned words; stand-out figure is correctly kept apart from a load."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "The z high end comes from a different tape than the other body dimensions; keep the caveat."
+ ]
+}

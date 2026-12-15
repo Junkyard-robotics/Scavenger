@@ -1,0 +1,112 @@
+id: obj.motor.scanner_carriage
+kind: class
+name: Flatbed scanner or inkjet printer carriage
+family: motor
+summary: Motorised carriage on a rail with a belt, found inside flatbed scanners and inkjet printers.
+aliases: [scanner axis, printer carriage, printer rail, inkjet carriage, flatbed scanner]
+revision_cues:
+  - Slim scanners powered by USB have no mains part inside. Printers do, or come with a mains adapter.
+  - In a scanner the carriage carries a light bar the width of the glass; in a printer it carries the ink head.
+regions: []
+availability: { status: current, checked: 2026-12-15 }
+updated_at: 2026-12-15
+
+archetype: belt_axis
+archetype_params:
+  travel_mm: { value: null, unit: mm, note: Not published. The scanned length of 297 mm is not the travel. Measure it. }
+  rod_d_mm: { value: null, unit: mm, note: Not published. Some models have a stamped rail instead of a rod. }
+  belt_w_mm: { value: null, unit: mm, note: "Not published, nor is the pitch." }
+envelope_mm:
+  x:
+    value: [249, 375]
+    unit: mm
+    basis: manufacturer
+    source: &v39
+      url: https://www.epson.com.au/products/scanner/perfectionV39II_Specs.asp
+      title: Epson Perfection V39II specifications (Australia)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "width '249 mm'"
+    second_source: &et
+      url: https://www.epson.eu/en_EU/products/printers/inkjet/consumer/ecotank-et-2850-a4-multifunction-wi-fi-ink-tank-printer%2C-with-up-to-3-years-of-ink-included-/p/30588
+      title: Epson EcoTank ET-2850
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'375 x 347 x 187 mm'"
+    note: The whole donor machine, not the axis inside it.
+  y:
+    value: [185, 367]
+    unit: mm
+    basis: manufacturer
+    source: &tr
+      url: https://ij.manual.canon/ij/webmanual/Manual/All/TR160%20series/EN/UG/ug-187.html
+      title: "Canon TR160 series: Product Specifications"
+      kind: manual
+      retrieved: 2026-12-15
+      location: "'Approx. 322 x 185 x 66 mm'"
+    second_source: &lide
+      url: https://hk.canon/en/consumer/lide-300/specification
+      title: Canon CanoScan LiDE 300 specification (Hong Kong)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'250 x 367 x 42 mm'"
+    note: The whole donor machine. A portable printer at the low end, a scanner at the high end.
+  z:
+    value: [38.1, 187]
+    unit: mm
+    basis: manufacturer
+    source: &v39us
+      url: https://epson.com/For-Home/Scanners/Photo/Epson-Perfection-V39-Scanner/p/B11B232201
+      title: Epson Perfection V39 Scanner
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "height '1.5\"' (converted)"
+    second_source: *et
+    note: The whole donor machine. Scanners read are 38 to 42 mm high.
+
+mass_g:
+  value: [1400, 5400]
+  unit: g
+  basis: manufacturer
+  source: { <<: *v39, location: "'Approx. 1.4 kg'" }
+  second_source: { <<: *et, location: "'5,4 kg'" }
+  note: The whole donor machine. Scanners read weigh 1.4 to 1.7 kg. The mass of the axis alone is not known.
+materials:
+  - { component: axis, material: null, note: Not stated. }
+properties:
+  motor_class: { value: null, note: "Makers do not say whether the motor is a stepper or a plain DC motor with an encoder strip." }
+  scan_length_mm:
+    value: [297, 297]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *v39, location: "'216 x 297 mm (A4+Letter)'" }
+    second_source: { <<: *v39us, location: "'Flatbed 8.5\" x 11.7\"'" }
+    condition: A4 flatbed scanners
+    note: The carriage has to cover this length; its true travel is not published.
+  scanner_supply:
+    value: "USB, 5 V, 500 mA"
+    basis: manufacturer
+    source: { <<: *v39us, location: "'Rating: 5 V, 500 mA'" }
+    second_source: { <<: *v39, location: "'USB 2.0 bus power (500mA, 5V)'" }
+    condition: Epson V39 scanners
+    note: The Canon LiDE 300 page says both USB-powered and AC 100 to 240 V, so check the unit in hand.
+
+components:
+  - { id: axis, name: Complete carriage axis, separable: with_tools, count: 1, note: "Rail, belt, carriage and motor kept together." }
+  - { id: rod, name: Guide rod or stamped rail, separable: with_tools, count: 1 }
+  - { id: belt, name: Drive belt, separable: with_tools, count: 1 }
+  - { id: carriage, name: Sensor bar or ink-head carriage, separable: with_tools, count: 1 }
+  - { id: motor, name: Carriage motor, separable: with_tools, count: 1 }
+  - { id: encoder, name: Encoder strip and reader, separable: with_tools, count: null, note: Reported on printers. }
+  - { id: housing, name: Case with glass or paper path, separable: with_tools, count: 1 }
+  - { id: supply, name: Mains power supply, separable: "no", count: null, note: In printers. Not in USB-powered scanners. }
+
+ports: []
+
+hazards:
+  - { component: supply, id: mains_voltage, note: Do not open or reuse it. Drive the axis from a separate low-voltage supply. }
+missing:
+  - Travel, rod diameter, belt pitch and width, and the holes of the carriage. A contributor has to measure a donor.
+  - Motor type.
+  - Encoder strip resolution.
+  - Any port; none can be described without those dimensions.

@@ -1,0 +1,198 @@
+id: obj.motor.cordless_drill
+kind: class
+name: Cordless drill/driver
+family: motor
+summary: Battery hand drill with a motor, two-speed gearbox, clutch and keyless chuck in one body.
+aliases: [cordless screwdriver, battery drill, power drill, drill driver]
+revision_cues:
+  - Battery voltage is printed on the pack, 10.8 V (also sold as 12 V) or 18 V on the models read.
+  - Compact models grip up to 10 mm, larger ones up to 13 mm.
+regions: []
+availability: { status: current, checked: 2026-12-15 }
+updated_at: 2026-12-15
+
+archetype: drill_gearmotor
+archetype_params:
+  chuck_capacity_mm:
+    value: [10, 13]
+    unit: mm
+    basis: manufacturer
+    source: &gsr
+      url: https://www.bosch-professional.com/gb/en/products/gsr-12v-15-0601868101
+      title: Bosch Professional GSR 12V-15
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Chuck capacity, min./max. 1 / 10 mm'"
+    second_source: &ddfin
+      url: https://makita.in/product/ddf482/
+      title: Makita DDF482 (India)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Chuck Capacity : 1.5 – 13 mm'"
+    note: Largest shank each model accepts.
+  length_mm: &len
+    value: [179, 185]
+    unit: mm
+    basis: manufacturer
+    source: &df333
+      url: https://makita.in/wp-content/uploads/2020/01/DF333D-Manual.pdf
+      title: Makita DF333D / DF033D instruction manual
+      kind: manual
+      retrieved: 2026-12-15
+      location: "'Overall length 179 mm'"
+    second_source: &ddfmx
+      url: https://www.makita.com.mx/wp-content/uploads/2023/04/Manual_DDF482.pdf
+      title: Makita DDF482 instruction manual
+      kind: manual
+      retrieved: 2026-12-15
+      location: "'Overall length 185 mm'"
+    note: Two models of one maker.
+  height_mm: &hei
+    value: [249, 249]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ddfin, location: "'185x79x249 mm'" }
+    note: One 18 V model. Compact drills may be lower.
+envelope_mm:
+  x: *len
+  y:
+    value: [79, 79]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ddfin, location: "'185x79x249 mm'" }
+    note: One 18 V model.
+  z: *hei
+
+mass_g:
+  value: [950, 1800]
+  unit: g
+  basis: manufacturer
+  source: { <<: *gsr, location: "'Weight incl. battery* 0.95 kg'" }
+  second_source: { <<: *ddfin, location: "'Net weight : 1.5 – 1.8 kg'" }
+  note: With the battery.
+materials:
+  - { component: drill, material: null, note: Not stated on the pages read. }
+ratings:
+  hard_torque_nm:
+    value: [30, 62]
+    unit: N*m
+    basis: manufacturer
+    source: { <<: *gsr, location: "'Torque (soft/hard/max.) 15/30/- Nm'" }
+    second_source:
+      url: https://www.makita.co.nz/products/model/DDF482
+      title: Makita DDF482 18V LXT Drill Driver (NZ)
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Max fastening torque 62Nm'"
+    condition: Short peaks while driving a screw. Not a continuous rating.
+    note: Two models of two makers. Makita also gives a maximum lock torque of 54 N*m for the stronger one.
+  soft_torque_nm:
+    value: 15
+    unit: N*m
+    basis: manufacturer
+    source: { <<: *gsr, location: "'15/30/- Nm'" }
+    condition: GSR 12V-15 only
+  battery_voltage_v:
+    value: [10.8, 18]
+    unit: V
+    basis: manufacturer
+    source: { <<: *df333, location: "'D.C. 10.8 V - 12 V max'" }
+    second_source: { <<: *ddfmx, location: "'D.C. 18 V'" }
+  no_load_speed_low_gear_rpm:
+    value: [400, 600]
+    unit: rpm
+    basis: manufacturer
+    source: { <<: *gsr, location: "'0 – 400 / 0 – 1,300 rpm'" }
+    second_source: { <<: *ddfmx, location: "'Low (1) 0 - 600 /min'" }
+    note: Top speed in low gear, with nothing in the chuck.
+  no_load_speed_high_gear_rpm:
+    value: [1300, 1900]
+    unit: rpm
+    basis: manufacturer
+    source: { <<: *gsr, location: "'0 – 400 / 0 – 1,300 rpm'" }
+    second_source: { <<: *ddfmx, location: "'High (2) 0 - 1,900 /min'" }
+    note: Top speed in high gear, with nothing in the chuck.
+properties:
+  motor_class:
+    value: "battery drill motor with two-speed gearbox, 10.8 to 18 V"
+    basis: manufacturer
+    source: { <<: *df333, location: "specification table, voltage and two speed ranges" }
+    second_source: { <<: *ddfmx, location: "specification table: 18 V, speeds (1) and (2)" }
+  gearbox_type:
+    value: "planetary stages with a spring-loaded slip clutch"
+    basis: precedent
+    source:
+      url: https://web.mit.edu/2.972/www/reports/cordless_drill/cordless_drill.htm
+      title: "MIT 2.972: How a Cordless Drill Works"
+      kind: repository
+      retrieved: 2026-12-15
+      location: sections on the planetary gearbox and the clutch
+    note: Student study of one drill.
+  chuck_outer_d_mm:
+    value: [37.6, 47.5]
+    unit: mm
+    basis: manufacturer
+    source: &metabo
+      url: https://www.metabo.com/us/enus/accessories/chucks/keyless-chuck/non-impact-resistant-chuck/
+      title: Metabo non-impact keyless chucks
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "1/2\"-20 UNF rows, exterior 1.48 to 1.87 inch (converted)"
+    note: Replacement chucks of one maker.
+
+components:
+  - { id: drill, name: Complete drill without battery, separable: "yes", count: 1 }
+  - { id: gearmotor, name: "Motor, gearbox and clutch", separable: with_tools, count: 1 }
+  - { id: chuck, name: Keyless chuck, separable: with_tools, count: 1, note: Screwed onto the gearbox spindle. }
+  - { id: body, name: Housing with grip and trigger, separable: with_tools, count: 1, note: The trigger sets the speed. }
+  - { id: battery, name: Battery pack, separable: "yes", count: 1, note: Unclips whole. }
+  - { id: charger, name: Battery charger, separable: "yes", count: 1, note: Separate mains-powered accessory. }
+
+ports:
+  - name: output_chuck
+    component: chuck
+    type: shaft_round
+    gender: female
+    params:
+      diameter_mm:
+        value: [1.5, 10]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *gsr, location: "'Chuck capacity, min./max. 1 / 10 mm'" }
+        second_source: { <<: *ddfin, location: "'Chuck Capacity : 1.5 – 13 mm'" }
+        note: The sizes that both models read accept. Larger drills also take up to 13 mm.
+      length_mm: { value: null, unit: mm, note: Depth of the jaws is not published. }
+    frame: { at: "Front of the chuck, on its axis", z_axis: [1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: *gsr
+    note: Grips a round shank in this range.
+  - name: output_spindle
+    component: gearmotor
+    type: thread
+    gender: male
+    params:
+      designation:
+        value: 1/2-20 UNF
+        basis: inferred
+        source: &chuck
+          url: https://docs.rs-online.com/a95d/A700000014531625.pdf
+          title: Makita 763252-1 Keyless Drill Chuck sheet (Makita document, distributor-hosted copy)
+          kind: datasheet
+          retrieved: 2026-12-15
+          location: "'Spindle Thread 1/2\" - 20UNF'"
+        second_source: { <<: *metabo, location: "'Female thread 1/2\" - 20 UNF'" }
+        note: Read from replacement chucks, not from a drill. Chucks with 3/8-24 UNF also exist, so check yours.
+      length_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: "Gearbox spindle, behind the chuck", z_axis: [1, 0, 0], x_axis: [0, 0, 1] }
+    access: after_disassembly
+    basis: inferred
+    source: *chuck
+
+hazards:
+  - { component: battery, id: battery_lithium, note: Keep the pack closed. The maker warns of injury and fire with packs or chargers that do not belong together. }
+  - { component: charger, id: mains_voltage, note: Plugs into the mains. Never open it. }
+missing:
+  - Diameter and screw holes of the gearbox, needed to mount it outside the housing.
+  - Gear ratio, continuous torque and current.
+  - Housing material.
+  - The spindle thread of a given drill model.

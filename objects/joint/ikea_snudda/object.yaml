@@ -1,0 +1,129 @@
+id: obj.joint.ikea_snudda
+kind: sku
+name: IKEA SNUDDA lazy Susan, 39 cm
+family: joint
+summary: Round wooden serving plate, 39 cm across, that turns on a steel swivel fitting above a fixed foot.
+aliases: [snudda, lazy susan, drehplatte, rotating tray]
+brand: IKEA
+sku: "805.432.63"
+revision_cues:
+  - "The wood differs by article: rubberwood (805.432.63, this one) or aspen (900.744.83)."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 14.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/snudda-drehplatte-gummibaum-80543263/
+    title: SNUDDA Drehplatte, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: turntable
+archetype_params:
+  diameter_mm: &dia
+    value: 390
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Durchmesser 39 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/snudda-drehplatte-gummibaum-80543263/
+      title: SNUDDA Drehplatte, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+  height_mm:
+    value: null
+    unit: mm
+    note: Not published. The package is 4 cm high.
+envelope_mm: { x: *dia, y: *dia }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only the mass of the package, 1.71 kg.
+materials:
+  - { component: top, material: wood, basis: manufacturer, source: { <<: *ch, location: "'Scheibe: massives Gummibaumholz, klarer Acryllack'" }, note: Solid rubberwood with clear lacquer. }
+  - { component: base, material: null, note: The maker lists only a lacquer for the foot of this version. A builder describes it as wooden. }
+  - { component: swivel_plate, material: steel, basis: manufacturer, source: { <<: *ch, location: "'Beschlag: Stahl'" } }
+  - { component: foot_ring, material: tpe, basis: manufacturer, source: { <<: *ch, location: material section }  }
+ratings:
+  load_total_kg:
+    value: 12
+    unit: kg
+    basis: manufacturer
+    source: { <<: *ch, location: "'Max Belastung 12 kg'" }
+    second_source: *de
+    condition: As a serving plate. Whether the load may sit off centre is not stated.
+
+components:
+  - { id: turntable, name: Complete turntable, separable: "no", count: 1 }
+  - { id: top, name: Round wooden top, separable: with_tools, count: 1 }
+  - { id: base, name: Foot, separable: with_tools, count: 1, note: "Held by a centre bolt and nut; a builder loosens the nut with a 13 mm socket." }
+  - { id: swivel_plate, name: Steel swivel plate with centre bolt, separable: with_tools, count: 1, note: Fixed to the top by three wood screws. }
+  - { id: foot_ring, name: Foot ring, separable: "no", count: 1, note: Whether it comes off is not stated. }
+
+ports:
+  - name: top_face
+    component: top
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: *dia
+      h_mm: *dia
+      thickness_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Centre of the wooden top, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *ch, location: round plate }
+  - name: top_swivel_screws
+    component: top
+    type: bolt_pattern
+    gender: female
+    access: after_disassembly
+    params:
+      screw: { value: null, note: "The original parts are wood screws of unstated size. A builder fixed the same swivel plate to a printed top with M5 screws." }
+      count:
+        value: 3
+        unit: count
+        basis: precedent
+        source: &ada
+          url: https://learn.adafruit.com/stepper-motor-turntable?view=all
+          title: Stepper Motor Turntable, Adafruit Learning System
+          kind: repository
+          retrieved: 2026-12-15
+          location: "SNUDDA Disassembly: three wood screws"
+      pitch_x_mm: { value: null, unit: mm, note: Three holes on a circle; its size is not published. }
+      pitch_y_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: "Underside of the top, centre of the three screw holes", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: *ada
+  - name: base_bolt
+    component: base
+    type: thread
+    gender: male
+    access: after_disassembly
+    params:
+      designation: { value: null, note: Not stated. Only the socket size of the nut is known. }
+      length_mm: { value: null, unit: mm }
+    frame: { at: Centre bolt of the swivel where it passes through the foot, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: precedent
+    source: { <<: *ada, location: "SNUDDA Disassembly and Install Susan Mount: centre bolt and nut hold the foot, or a part in its place" }
+    note: The bolt belongs to the swivel fitting. It is listed here because it is what the fixed side hangs on.
+
+modifiable_zones:
+  - component: top
+    operation: drill
+    region: Wooden top, outside the swivel plate
+    allowed: unknown
+    basis: inferred
+    source: *ch
+    note: Solid wood, but its thickness is not published.
+hazards: []
+missing:
+  - Height, foot diameter and thickness of the top.
+  - Hole circle of the swivel plate and thread of the centre bolt.
+  - Net mass.

@@ -1,0 +1,127 @@
+id: obj.enclosure.ikea_samla
+kind: sku
+name: IKEA SAMLA box, 22 l
+family: enclosure
+summary: Transparent polypropylene storage box, 39 x 28 x 28 cm, open at the top, with a separate lid.
+aliases: [samla, storage box, plastic box, aufbewahrungsbox]
+brand: IKEA
+sku: "801.029.76"
+revision_cues:
+  - "Sold in several volumes; this record is the 22 l box. The lid is a separate article."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 3.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/samla-box-transparent-80102976/
+    title: SAMLA Box, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+  note: Without the lid.
+price_band: under_10
+updated_at: 2026-12-15
+
+archetype: box
+archetype_params:
+  length_mm: &len
+    value: 390
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Breite 39 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/samla-box-transparent-80102976/
+      title: SAMLA Box, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+    note: The maker calls the long side width.
+  width_mm: &wid
+    value: 280
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Tiefe 28 cm'" }
+    second_source: *de
+  height_mm: &hei
+    value: 280
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höhe 28 cm'" }
+    second_source: *de
+  base_length_mm: { value: null, unit: mm, note: Not published. }
+  base_width_mm: { value: null, unit: mm, note: Not published. }
+  inner_length_mm: { value: null, unit: mm, note: Not published. }
+  inner_width_mm: { value: null, unit: mm, note: Not published. }
+  inner_height_mm: { value: null, unit: mm, note: Not published. }
+  wall_mm: { value: null, unit: mm, note: Not published. }
+envelope_mm: { x: *len, y: *wid, z: *hei }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only a package mass of 0.70 kg. The package has the size of the box, so the net mass is probably close to it.
+materials:
+  - { component: box, material: pp, basis: manufacturer, source: { <<: *ch, location: "'Polypropylen'" } }
+ratings: {}
+properties:
+  volume_l:
+    value: 22
+    unit: l
+    basis: manufacturer
+    source: { <<: *ch, location: "'Inhalt 22 l'" }
+    second_source: *de
+
+components:
+  - { id: box, name: Box, separable: "no", count: 1, note: One moulded part. The lid is sold separately and is not part of this record. }
+
+ports:
+  - name: rim
+    component: box
+    type: edge_lip
+    gender: neutral
+    params:
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the rim. }
+      depth_mm: { value: null, unit: mm, note: Not published. }
+      length_mm: *len
+    frame: { at: "Upper rim, middle of a long side", z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &open { <<: *ch, location: "box with a separate click-on lid" }
+  - name: wall_long
+    component: box
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: { value: null, unit: mm, note: Flat part of the wall; not published. }
+      h_mm: { value: null, unit: mm, note: Not published. }
+      thickness_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Middle of a long wall, z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *open
+  - name: wall_short
+    component: box
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: { value: null, unit: mm, note: Flat part of the wall; not published. }
+      h_mm: { value: null, unit: mm, note: Not published. }
+      thickness_mm: { value: null, unit: mm, note: Not published. }
+    frame: { at: Middle of a short wall, z_axis: [1, 0, 0], x_axis: [0, 1, 0] }
+    basis: manufacturer
+    source: *open
+
+modifiable_zones:
+  - component: box
+    operation: drill
+    region: Walls below the rim
+    allowed: unknown
+    basis: inferred
+    source: { <<: *ch, location: "'Polypropylen'" }
+    note: Wall thickness is not published, and no source read here describes drilling it.
+hazards: []
+missing:
+  - Inner dimensions, base size and wall thickness.
+  - Thickness and depth of the rim.
+  - Any published load.
+  - Net mass stated as such.

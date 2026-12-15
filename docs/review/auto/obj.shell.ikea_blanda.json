@@ -1,0 +1,70 @@
+{
+ "id": "obj.shell.ikea_blanda",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.outer_diameter_mm",
+   "recorded": 280,
+   "in_source": "Durchmesser 28 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.depth_mm",
+   "recorded": 130,
+   "in_source": "Höhe 13 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.volume_l",
+   "recorded": 5.4,
+   "in_source": "Inhalt 5.4 l",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 9.95,
+   "in_source": "CHF 9.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.bowl",
+   "recorded": "stainless_steel",
+   "in_source": "Edelstahl",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": null,
+   "in_source": "Package 0.57 kg only",
+   "pass": true,
+   "note": "Null is correct."
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Unchanged from the first check; plausible and outward."
+ },
+ "roles": {
+  "pass": true,
+  "note": "dome_cover pass at light_structural is fair; protective_shell not evaluated; sharp-edge hazard declared."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "No gap found."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain and accurate. The radio-blocking remark is general knowledge, not sourced."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the first check: computed mass of about 2 kg is gone; cross-check now says thickness and wall curve are drawn, not sourced."
+ ]
+}

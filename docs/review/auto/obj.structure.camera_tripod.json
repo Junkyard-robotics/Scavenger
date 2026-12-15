@@ -1,0 +1,124 @@
+{
+ "id": "obj.structure.camera_tripod",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.max_height_mm",
+   "recorded": [
+    1500,
+    1890
+   ],
+   "in_source": "Befree 150 cm; Bucky sheet 1.89 m with AirHed (Compact page says 167 cm, inside range)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.min_height_mm",
+   "recorded": [
+    400,
+    465
+   ],
+   "in_source": "Befree 40 cm; Compact 46.5 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.folded_length_mm",
+   "recorded": [
+    400,
+    470
+   ],
+   "in_source": "Befree closed 40 cm; Compact closed 47 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.leg_od_mm",
+   "recorded": [
+    22.5,
+    28.1
+   ],
+   "in_source": "Befree 12, 15.5, 19, 22.5 mm; Compact 15.2 to 28.1 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": [
+    1390,
+    1870
+   ],
+   "in_source": "Compact 1.39 kg; Bucky kit incl. head 1.87 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.load_total_kg",
+   "recorded": [
+    3,
+    30
+   ],
+   "in_source": "Compact payload 3 kg; Bucky max load 30 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.head_base_d_mm",
+   "recorded": [
+    42,
+    42
+   ],
+   "in_source": "Bucky sheet: AirHed Base Diameter 4.2 cm",
+   "pass": true,
+   "note": "Record now cites only the Bucky sheet; the unsupported Befree 40 mm quote is gone. A single model."
+  },
+  {
+   "path": "ports.top_camera_screw.designation",
+   "recorded": "1/4-20 UNC",
+   "in_source": "ISO 1222 Table 2 lists 1/4 in, 20 tpi; Compact: quick release with 1/4-20 screw",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.top_head_stud.designation",
+   "recorded": "3/8-16 UNC",
+   "in_source": "Befree 3/8 in screw; Compact 1/4 in (recorded as conflict); Bucky head base 3/8-16 female",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.leg_tube.od_mm",
+   "recorded": [
+    22.5,
+    28.1
+   ],
+   "in_source": "as leg_od_mm",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Types, genders and places are plausible; z out of the object is right. Head screw is a camera-side male stud on the quick-release plate; head stud male on the column."
+ },
+ "roles": {
+  "pass": true,
+  "note": "frame_member light_structural and lockable_pivot envelope are modest; mast and hinge_joint fail, as expected."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list is acceptable within the vocabulary; pinch points at leg locks and leg-spread are not in the vocabulary."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own wording, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Corrected since the last check: head_base_d_mm now [42, 42] from the Bucky sheet alone.",
+  "level_reasons 'Not structural: ...' on light_structural is consistent with confidence.md.",
+  "dist file is current."
+ ]
+}

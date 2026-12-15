@@ -12,6 +12,8 @@ roles:
     realizes: [mobility.differential_drive]
     robot_port: shaft_d
     unknowns: [grip on wet floor, wear life, torque the hub can take]
+    port_conditions:
+      bearing_seat: A bearing seat turns freely and carries no torque by itself. The hub you fit must grip the wheel, for example with screws through its core.
     aliases: [wheel, driven wheel, something that rolls, powered wheel, tyre, traction]
   - id: idler_wheel
     label: Idler wheel
@@ -177,7 +179,7 @@ roles:
     label: Platform plate
     group: structural
     definition: Flat surface carrying parts.
-    required: [flat_face_size_known, thickness_known, material_known]
+    required: [flat_face_size_known, thickness_known, rigid_material]
     supporting: [rating_published]
     realizes: []
     robot_port: bolt_pattern
@@ -201,7 +203,7 @@ roles:
     supporting: [material_known]
     realizes: []
     robot_port: bolt_pattern
-    unknowns: [sway, holding force of the locks]
+    unknowns: [sway, holding force of any locks]
     aliases: [pole, sensor mast, camera pole, post, raise a camera, tripod]
   - id: mounting_grid
     label: Mounting grid
@@ -231,7 +233,7 @@ roles:
     supporting: []
     realizes: []
     robot_port: bolt_pattern
-    unknowns: [heat removal, water entry]
+    unknowns: [whether it has a lid, heat removal, water entry]
     aliases: [box, case, housing, electronics box, container, crate]
   - id: dome_cover
     label: Dome cover

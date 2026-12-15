@@ -1,0 +1,133 @@
+id: obj.joint.butt_hinge
+kind: standard_part
+name: Steel butt hinge, 50 x 50 mm
+family: joint
+summary: Flat steel hinge with two leaves, a riveted pin and two screw holes in each leaf.
+aliases: [hinge, door hinge, cabinet hinge, leaf hinge, sheet metal hinge]
+brand: Elesa+Ganter
+sku: GN 136-ST-50-50-B
+revision_cues:
+  - "Last letter: B has plain through holes, C has countersunk holes."
+  - "ST is zinc-plated steel; NI and A4 are stainless."
+  - Hardware-store hinges of this size can have other hole positions.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: The data sheets show no price. }
+updated_at: 2026-12-15
+
+archetype: hinge
+archetype_params:
+  length_mm: &len
+    value: 50
+    unit: mm
+    basis: manufacturer
+    source: &sheet
+      url: https://www.elesa-ganter.com/siteassets/PDF/EN/GN%20136.pdf
+      title: Elesa+Ganter GN 136 Sheet Metal Hinges, data sheet
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "row GN 136-ST-50-50-B: l2 = 50"
+    note: Along the pin.
+  open_width_mm: &wid
+    value: 50
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "row GN 136-ST-50-50-B: l1 = 50" }
+    note: Across both leaves when open flat.
+  thickness_mm: { value: 2, unit: mm, basis: manufacturer, source: { <<: *sheet, location: "row GN 136-ST-50-50-B: s = 2" }, note: One leaf. }
+  knuckle_d_mm:
+    value: 6
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "row GN 136-ST-50-50-B: d1 = 6" }
+    note: The sheet does not define d1 in words. It is drawn at the rolled edge around the pin.
+  hole_d_mm: { value: 5.2, unit: mm, basis: manufacturer, source: { <<: *sheet, location: "row GN 136-ST-50-50-B: d2 = 5.2" } }
+  holes_per_leaf: { value: 2, unit: count, basis: manufacturer, source: &draw { <<: *sheet, location: drawing of the square version } }
+envelope_mm: { x: *len, y: *wid }
+
+mass_g:
+  value: 62
+  unit: g
+  basis: manufacturer
+  source: { <<: *sheet, location: "row GN 136-ST-50-50-B: 62" }
+  note: The column has a weight symbol and no unit; read as grams.
+materials:
+  - { component: leaf_a, material: steel, basis: manufacturer, source: &mat { <<: *sheet, location: "specification: hinge leaves, steel, zinc plated" } }
+  - { component: leaf_b, material: steel, basis: manufacturer, source: *mat }
+  - { component: pin, material: stainless_steel, basis: manufacturer, source: { <<: *sheet, location: "specification: hinge pin, AISI 304" } }
+ratings:
+  load_radial_open_kg:
+    value: 203.9
+    unit: kg
+    basis: manufacturer
+    source: &load
+      url: https://www.elesa-ganter.com/siteassets/technical/Load_Rating_Hinges_EN.pdf
+      title: Elesa+Ganter Technical Data 10.16, Load Rating of Metal Hinges
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "row GN 136-ST-50-50: FR0 = 2000 N"
+    condition: &cond Non-binding guide value of the maker, at room temperature under slow loading.
+    note: Leaves pulled apart in one plane. Converted from newtons.
+  load_radial_90deg_kg:
+    value: 102.0
+    unit: kg
+    basis: manufacturer
+    source: { <<: *load, location: "row GN 136-ST-50-50: FR90 = 1000 N" }
+    condition: *cond
+    note: Leaves at a right angle. Converted from newtons.
+  load_axial_kg:
+    value: 254.9
+    unit: kg
+    basis: manufacturer
+    source: { <<: *load, location: "row GN 136-ST-50-50: FA = 2500 N" }
+    condition: *cond
+    note: Along the pin. Converted from newtons.
+properties:
+  rotation_range_deg: { value: 180, unit: deg, basis: manufacturer, source: { <<: *sheet, location: "drawing: 180 degrees" } }
+  hole_rows_open_mm:
+    value: 30
+    unit: mm
+    basis: manufacturer
+    source: { <<: *sheet, location: "row GN 136-ST-50-50-B: m1 = 30" }
+    note: Between the hole rows of the two leaves when open flat.
+
+components:
+  - { id: hinge, name: Hinge, separable: "yes", count: 1 }
+  - { id: leaf_a, name: Leaf A, separable: destructive, count: 1, note: Held by the riveted pin. }
+  - { id: leaf_b, name: Leaf B, separable: destructive, count: 1, note: Held by the riveted pin. }
+  - { id: pin, name: Riveted pin, separable: destructive, count: 1 }
+
+ports:
+  - name: leaf_a_holes
+    component: leaf_a
+    type: bolt_pattern
+    gender: neutral
+    params: &holes
+      screw: { value: null, note: The sheet names no screw; the hole is 5.2 mm. }
+      count: { value: 2, unit: count, basis: manufacturer, source: *draw }
+      pitch_x_mm:
+        value: 30
+        unit: mm
+        basis: manufacturer
+        source: { <<: *sheet, location: "row GN 136-ST-50-50-B: m2 = 30" }
+        note: Along the pin. Only this maker's figure; other hinges differ.
+      pitch_y_mm: { value: null, unit: mm, note: "Does not apply: one row of holes." }
+    frame: { at: "Upper face of leaf A, midway between its two holes", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *draw
+  - name: leaf_b_holes
+    component: leaf_b
+    type: bolt_pattern
+    gender: neutral
+    params: *holes
+    frame: { at: "Upper face of leaf B, midway between its two holes", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *draw
+
+modifiable_zones: []
+hazards: []
+missing:
+  - Play between leaves and pin.
+  - An independent second source for the hole pattern, which is this maker's own.
+  - Price.
+  - A specific robot build with a hinge of this kind.

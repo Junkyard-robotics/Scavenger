@@ -1,0 +1,126 @@
+id: obj.enclosure.euro_crate_600x400x220
+kind: standard_part
+name: Euro stacking crate, 600 x 400 x 220 mm
+family: enclosure
+summary: Open-top polypropylene stacking crate with closed walls, 45 litres.
+aliases: [euro container, eurobox, euro bin, stacking box, plastic crate]
+brand: AUER Packaging
+sku: EG 64/22
+gtin: "4260109960414"
+revision_cues:
+  - "The base of the crate is 60 x 40 cm; crates of other heights share it."
+  - "The short sides have open or closed handles, and the bottom is smooth or reinforced."
+regions: [CH]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 17.32
+  unit: CHF
+  basis: manufacturer
+  source: &auer
+    url: https://www.auer-packaging.com/en/Euro-containers-solid/EG-6422.html
+    title: AUER Packaging Euro container EG 64/22
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'single unit (1-49 pieces) CHF 17.32'"
+  note: Without VAT and shipping.
+price_band: 10_to_30
+updated_at: 2026-12-15
+
+archetype: crate
+archetype_params:
+  length_mm: &len
+    value: 600
+    unit: mm
+    basis: manufacturer
+    source: &outer { <<: *auer, location: "'Outer dimensions L x W x H 60 x 40 x 22 cm'" }
+  width_mm: &wid { value: 400, unit: mm, basis: manufacturer, source: *outer }
+  height_mm: &hei { value: 220, unit: mm, basis: manufacturer, source: *outer }
+  inner_length_mm: &il
+    value: 570
+    unit: mm
+    basis: manufacturer
+    source: &inner { <<: *auer, location: "'Inner dimensions L x W x H 57 x 37 x 21.5 cm'" }
+  inner_width_mm: &iw { value: 370, unit: mm, basis: manufacturer, source: *inner }
+  inner_height_mm: { value: 215, unit: mm, basis: manufacturer, source: *inner }
+  wall_mm: &wall { value: null, unit: mm, note: "Not published. The gap between inner and outer size includes the rim, so it is not the wall." }
+envelope_mm: { x: *len, y: *wid, z: *hei }
+
+mass_g:
+  value: 1760
+  unit: g
+  basis: manufacturer
+  source: { <<: *auer, location: "'Weight 1.76 kg'" }
+materials:
+  - { component: crate, material: pp, basis: manufacturer, source: { <<: *auer, location: "'Material PP'" } }
+ratings: {}
+properties:
+  volume_l: { value: 45, unit: l, basis: manufacturer, source: { <<: *auer, location: "'Volume 45 liter'" } }
+  usable_height_in_stack_mm:
+    value: 203
+    unit: mm
+    basis: inferred
+    source:
+      url: https://boxic24.com/english/datasheet/pdf/index/id/3571/
+      title: "boxic24 product data sheet: Auer EG 64/22"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Usable interior height in stack 20.3 cm'"
+    conflicts:
+      - { value: 204, unit: mm, basis: manufacturer, source: { <<: *auer, location: "'Usable interior height in stack 20.4 cm'" } }
+    note: The shop's smaller figure is kept as the stricter one; the maker says 204 mm.
+
+components:
+  - { id: crate, name: Crate, separable: "yes", count: 1, note: "One moulded piece. Handles are open on the short sides and closed on the long sides." }
+
+ports:
+  - name: rim
+    component: crate
+    type: edge_lip
+    gender: neutral
+    params:
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the rim. }
+      depth_mm: { value: null, unit: mm, note: Not published. }
+      length_mm: *len
+    frame: { at: "Upper edge, middle of a long side", z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &open { <<: *auer, location: "product name and outer dimensions of the open container" }
+  - name: wall_long
+    component: crate
+    type: flat_face
+    gender: neutral
+    params: { w_mm: *len, h_mm: *hei, thickness_mm: *wall }
+    frame: { at: Centre of a long wall, z_axis: [0, -1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: &side { <<: *auer, location: "'Side design Closed'" }
+    note: Outer size of the side. The free flat area is smaller because of the rim and the handle.
+  - name: wall_short
+    component: crate
+    type: flat_face
+    gender: neutral
+    params: { w_mm: *wid, h_mm: *hei, thickness_mm: *wall }
+    frame: { at: Centre of a short wall, z_axis: [1, 0, 0], x_axis: [0, 1, 0] }
+    basis: manufacturer
+    source: *side
+    note: The open handle takes away part of this wall.
+  - name: floor
+    component: crate
+    type: flat_face
+    gender: neutral
+    params: { w_mm: *il, h_mm: *iw, thickness_mm: *wall }
+    frame: { at: Centre of the floor inside, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *auer, location: "'Base design Smooth, closed'" }
+
+modifiable_zones:
+  - component: crate
+    operation: drill
+    region: Floor and walls
+    allowed: unknown
+    basis: computed
+    note: The wall thickness is not published, and no source describes drilling this crate.
+hazards: []
+missing:
+  - Load and stacking figures for this article.
+  - Wall thickness, and the width and depth of the rim.
+  - Size of the handle openings.
+  - A robot build that uses such a crate.

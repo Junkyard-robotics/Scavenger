@@ -1,0 +1,123 @@
+{
+ "id": "obj.motor.robot_vacuum_base",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.diameter_mm.value",
+   "recorded": [
+    340,
+    348.5
+   ],
+   "in_source": "i3 sheet: 34 x 34.2 x 9.25 cm; Create 2 drawing: diameter 348.5 (329.9 at rear); Roomba 694: 13.4 in width",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.height_mm.value",
+   "recorded": [
+    89.9,
+    93.4
+   ],
+   "in_source": "Roomba 694: 3.54 in high (89.9 mm); Create 3 side drawing 93.4 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g.value",
+   "recorded": [
+    3071,
+    3500
+   ],
+   "in_source": "Roomba 694: 6.77 lbs (3071 g, recomputed); Create 2 drawing: about 3.5 kg",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.battery_voltage_v.value",
+   "recorded": [
+    12,
+    16.8
+   ],
+   "in_source": "Create 3 Docs: nominal 14.4 V (12 V min, 16.8 V max)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.create_3_payload_kg.value",
+   "recorded": 9,
+   "in_source": "Create 3 Docs: recommended payload 9 kg above the centre of gravity, default acceleration limits",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.drive_wheel_d_mm.value",
+   "recorded": [
+    72,
+    72
+   ],
+   "in_source": "Create 3 bottom drawing 72.0; Create 2 drawing 72.00",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.wheel_track_mm.value",
+   "recorded": [
+    235,
+    235
+   ],
+   "in_source": "Create 2 drawing 235.00 between wheels; Create 3 bottom drawing 235.0",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.serial_supply_limit_ma.value",
+   "recorded": 200,
+   "in_source": "Create 2 OI spec: continuous draw from pins 1 and 2 should not exceed 200 mA",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.faceplate_grid pitch/hole",
+   "recorded": [
+    12,
+    3
+   ],
+   "in_source": "Faceplate drawing: 12.0 mm TYP, 3.0 mm TYP (308x); Create 3 Docs: 12 mm grid, M3 or #4 screws",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.cargo_bay_grid rows/cols",
+   "recorded": [
+    9,
+    13
+   ],
+   "in_source": "Cargo bay drawing: 117x holes, 13 columns by 9 rows (13 x 9 = 117)",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Two hole grids, female, Create 3 only, centred, z up. Plausible and sourced."
+ },
+ "roles": {
+  "pass": true,
+  "note": "mobile_base passes at envelope with no mounting port judged. It only holds for the Create line or models with a documented interface; the role carries no condition saying so."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Lithium pack and the mains dock listed; keep-closed wording present."
+ },
+ "text": {
+  "pass": true,
+  "note": "Own wording, scope limited to iRobot models, no banned words."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Add a condition to mobile_base: only models with a documented control interface (Create 2, Create 3, Roomba 600).",
+  "Revision cue 'a 7-pin round socket marks a Roomba 600 or a Create 2' is incomplete: the first Create has the 7-pin socket as well as the 25-pin one."
+ ]
+}

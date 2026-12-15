@@ -1,0 +1,47 @@
+# 40 questions as an agent would ask them. `become`: someone holds an object and asks
+# what it can be; every listed role must be named by the record (passing, or open with
+# the missing fact named). `fill`: someone has a need; one listed object must be in the
+# first three answers, passing or openly listed as not evaluated. `none: true` means the
+# right answer is that nothing fits. Expectations were written before the first run.
+become:
+  - { ask: inline skate wheel, object: inline_84mm, roles: [drive_wheel, idler_wheel] }
+  - { ask: my old rollerblade wheels, object: inline_84mm, roles: [drive_wheel] }
+  - { ask: ikea kitchen trolley, object: ikea_raskog, roles: [chassis_frame, caster] }
+  - { ask: a bike helmet, object: bicycle_helmet, roles: [protective_shell] }
+  - { ask: ikea work lamp with springs, object: ikea_tertial, roles: [balanced_arm] }
+  - { ask: lazy susan, object: ikea_snudda, roles: [turntable] }
+  - { ask: hoverboard, object: hoverboard_hub_motor, roles: [hub_motor_wheel, drive_wheel] }
+  - { ask: broken robot vacuum, object: robot_vacuum_base, roles: [mobile_base] }
+  - { ask: drawer slides from an old cabinet, object: drawer_slide_400, roles: [prismatic_guide] }
+  - { ask: bicycle brake cable, object: bicycle_brake_cable, roles: [tendon_drive] }
+  - { ask: bike chain, object: bicycle_chain_sprocket, roles: [chain_drive] }
+  - { ask: cordless drill with a dead battery, object: cordless_drill, roles: [gearmotor] }
+  - { ask: windscreen wiper motor, object: wiper_motor, roles: [gearmotor] }
+  - { ask: flatbed scanner, object: scanner_carriage, roles: [linear_axis] }
+  - { ask: tape measure, object: tape_measure, roles: [spring_element] }
+  - { ask: foam puzzle mat, object: eva_floor_tile, roles: [bumper, foot_pad] }
+  - { ask: ikea pegboard, object: ikea_skadis, roles: [mounting_grid] }
+  - { ask: salad bowl, object: ikea_blanda, roles: [dome_cover] }
+  - { ask: camera tripod, object: camera_tripod, roles: [mast, lockable_pivot] }
+  - { ask: pvc drain pipe, object: pvc_pipe_32, roles: [frame_member, mast] }
+fill:
+  - { ask: chassis_frame, objects: [ikea_raskog] }
+  - { ask: a base to put two arms on, where: { payload_kg_min: 5 }, objects: [ikea_raskog] }
+  - { ask: drive wheel, where: { diameter_max_mm: 100 }, objects: [inline_84mm, skateboard_truck] }
+  - { ask: motor and wheel in one, objects: [hoverboard_hub_motor] }
+  - { ask: something that rolls, objects: [inline_84mm, ikea_raskog, skateboard_truck, bicycle_wheel_622] }
+  - { ask: swivel caster, objects: [ikea_raskog, ikea_rill] }
+  - { ask: spring arm, objects: [ikea_tertial] }
+  - { ask: rotating platform, objects: [ikea_snudda] }
+  - { ask: linear guide, objects: [drawer_slide_400] }
+  - { ask: ball bearing, objects: [ball_608] }
+  - { ask: hinge, objects: [butt_hinge] }
+  - { ask: head shell for a robot, objects: [bicycle_helmet, ikea_blanda] }
+  - { ask: box for the electronics, objects: [euro_crate_600x400x220, ikea_samla] }
+  - { ask: board to mount electronics on, objects: [ikea_skadis] }
+  - { ask: bumper, objects: [eva_floor_tile] }
+  - { ask: pan tilt joint that can be locked, objects: [action_camera_mount, camera_tripod] }
+  - { ask: pull a finger from a distance with a cable, objects: [bicycle_brake_cable] }
+  - { ask: gearmotor, objects: [wiper_motor, cordless_drill] }
+  - { ask: chassis_frame, where: { payload_kg_min: 300 }, none: true }
+  - { ask: parallel gripper, none: true }

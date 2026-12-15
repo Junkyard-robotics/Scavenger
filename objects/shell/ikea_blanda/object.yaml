@@ -1,0 +1,93 @@
+id: obj.shell.ikea_blanda
+kind: sku
+name: IKEA BLANDA BLANK bowl, 28 cm
+family: shell
+summary: Stainless steel serving bowl, 28 cm across and 13 cm deep, usable upside down as a dome.
+aliases: [blanda, blanda blank, salad bowl, steel bowl, mixing bowl]
+brand: IKEA
+sku: "500.572.54"
+revision_cues:
+  - "Other diameters share the name. BLANDA without BLANK covers other materials."
+regions: [CH, DE]
+availability: { status: current, checked: 2026-12-15 }
+price:
+  value: 9.95
+  unit: CHF
+  basis: manufacturer
+  source: &ch
+    url: https://www.ikea.com/ch/de/p/blanda-blank-servierschuessel-edelstahl-50057254/
+    title: BLANDA BLANK Servierschüssel, IKEA Switzerland
+    kind: product_page
+    retrieved: 2026-12-15
+    location: price
+price_band: under_10
+updated_at: 2026-12-15
+
+archetype: dome
+archetype_params:
+  outer_diameter_mm: &dia
+    value: 280
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Durchmesser 28 cm'" }
+    second_source: &de
+      url: https://www.ikea.com/de/de/p/blanda-blank-servierschuessel-edelstahl-50057254/
+      title: BLANDA BLANK Servierschüssel, IKEA Germany
+      kind: product_page
+      retrieved: 2026-12-15
+      location: dimensions section
+  depth_mm: &dep
+    value: 130
+    unit: mm
+    basis: manufacturer
+    source: { <<: *ch, location: "'Höhe 13 cm'" }
+    second_source: *de
+    note: Outer height of the bowl.
+  thickness_mm: { value: null, unit: mm, note: Not published. }
+envelope_mm: { x: *dia, y: *dia, z: *dep }
+
+mass_g:
+  value: null
+  unit: g
+  note: The maker publishes only a package mass of 0.57 kg. The package has the size of the bowl, so the net mass is probably close to it.
+materials:
+  - { component: bowl, material: stainless_steel, basis: manufacturer, source: { <<: *ch, location: "'Edelstahl'" }, note: Grade not stated. }
+ratings: {}
+properties:
+  volume_l:
+    value: 5.4
+    unit: l
+    basis: manufacturer
+    source: { <<: *ch, location: "'Inhalt 5.4 l'" }
+    second_source: *de
+
+components:
+  - { id: bowl, name: Bowl, separable: "no", count: 1 }
+
+ports:
+  - name: rim
+    component: bowl
+    type: shell_rim
+    gender: neutral
+    params:
+      perimeter_path: { value: "circle, 280 mm across", basis: manufacturer, source: { <<: *ch, location: "'Durchmesser 28 cm'" } }
+      thickness_mm: { value: null, unit: mm, note: Not published. Measure the rim. }
+    frame: { at: A point on the rim, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *ch, location: round open bowl }
+
+modifiable_zones:
+  - component: bowl
+    operation: drill
+    region: Wall and bottom
+    allowed: unknown
+    basis: inferred
+    source: { <<: *ch, location: "'Edelstahl'" }
+    note: Sheet thickness is not published. Cutting leaves sharp edges.
+hazards:
+  - { id: sharp_edge_after_cut, component: bowl, note: Applies once the steel is drilled or cut. }
+missing:
+  - Sheet thickness and shape of the rim.
+  - Diameter of the flat bottom.
+  - Steel grade.
+  - Net mass stated as such.

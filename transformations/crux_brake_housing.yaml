@@ -1,0 +1,17 @@
+id: tr.crux_brake_housing
+object: obj.transmission.bicycle_brake_cable
+component: cable_set
+role: tendon_drive
+robot: true
+built_by: literature
+summary: A soft robotic exosuit for the arm guides its tendons from the motors to the limb through bicycle brake housing. Fishing line runs inside instead of the steel cable, and the housing is glued to the suit.
+added_parts: [fishing line, motors]
+operations: [glue]
+outcome: reported_working
+evidence: paper
+source:
+  url: https://ntrs.nasa.gov/api/citations/20170009835/downloads/20170009835.pdf
+  title: "CRUX: a Compliant Robotic Upper-extremity eXosuit"
+  kind: paper
+  retrieved: 2026-12-15
+  location: paragraph on the Bowden housing

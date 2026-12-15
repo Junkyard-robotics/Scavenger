@@ -1,0 +1,28 @@
+# The three transplant views: which port is joined to what on the robot.
+schema_version: 1.0.0
+heroes:
+  - object: obj.wheel.inline_84mm
+    role: drive_wheel
+    component: wheel
+    port: seat_left
+    second_port: seat_right
+    robot_side: motor_shaft_6mm_d
+    context: motor
+    title: A skate wheel becomes a drive wheel
+    story: The bearings come out. A printed hub fills both seats and grips the motor shaft.
+  - object: obj.structure.ikea_raskog
+    role: chassis_frame
+    component: frame
+    port: rim_top_front
+    robot_side: plate_m4_40
+    context: arm
+    title: A kitchen trolley becomes a chassis
+    story: The trolley stays whole. A printed jaw clamps to the basket rim and carries an arm.
+  - object: obj.shell.bicycle_helmet
+    role: protective_shell
+    component: helmet
+    port: strap_right
+    robot_side: plate_m4_40
+    context: sensor_head
+    title: A bicycle helmet becomes a head shell
+    story: No holes. The straps thread through printed tabs that bolt to the neck plate.

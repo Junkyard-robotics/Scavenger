@@ -95,6 +95,11 @@ materials:
     compliant: true
     density_kg_m3: [1100, 1100]
     source: { url: "https://amesweb.info/Materials/Density-Materials.aspx", title: "Density of Materials, AmesWeb", retrieved: 2026-12-15, location: "Rubber, soft: 1100 kg/m3" }
+  - id: tpe
+    label: Thermoplastic elastomer
+    class: elastomer
+    compliant: true
+    density_kg_m3: null
   - id: eva_foam
     label: EVA foam
     class: foam

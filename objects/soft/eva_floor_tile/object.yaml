@@ -1,0 +1,141 @@
+id: obj.soft.eva_floor_tile
+kind: class
+name: EVA foam floor tile, interlocking
+family: soft
+summary: Square closed-cell foam mat with puzzle edges, sold for gyms and play rooms.
+aliases: [puzzle mat, foam tile, jigsaw mat, gym mat, exercise mat, play mat]
+revision_cues:
+  - Some sheets say EVA, others a blend of EVA and PE. The blend may take glue differently.
+  - Tiles of different product lines may not lock together.
+regions: [US, GB]
+availability: { status: current, checked: 2026-12-15 }
+updated_at: 2026-12-15
+
+archetype: sheet
+archetype_params:
+  length_mm: &side
+    value: [609.6, 1220]
+    unit: mm
+    basis: manufacturer
+    source: &eco
+      url: https://www.greatmats.com/specs/greatmats/specs-ecorev-foam.pdf
+      title: "Greatmats specification: EcoRev Foam Tiles"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'24 x 24 inches' (converted)"
+    second_source: &big
+      url: https://manuals.bigdug.co.uk/GFFTDESC+-+BiGDUG+EVA+Jigsaw+Gym+Mats+-+Spec+Sheet+2025.pdf
+      title: BiGDUG EVA Jigsaw Gym Mats spec sheet 2025
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'1000mm x 1000mm'"
+    note: Square tiles of 2 feet and 1 metre. One Rubber Company tile is 910 x 1220 mm.
+  width_mm:
+    <<: *side
+    value: [609.6, 1000]
+  thickness_mm: &thk
+    value: [10, 22]
+    unit: mm
+    basis: manufacturer
+    source:
+      url: https://pdf.lowes.com/productdocuments/a8436f80-8e07-4bd4-8cd1-96e2f6478aaa/08679011.pdf
+      title: Greatmats Sport Plus Designer 10 mm specification (Greatmats document, retailer-hosted copy)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'10 mm'; '3/8 inches, + / - 1 mm'"
+    second_source: &trc
+      url: https://therubbercompany.com/matting-flooring-decking/agricultural-stable-livestock-matting/eva-foam-floor-tiles
+      title: "The Rubber Company: EVA Foam Floor Tiles"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'22mm'"
+    tolerance: 1
+    note: One maker also sells a 40 mm tile.
+envelope_mm: { x: *side, y: *side, z: *thk }
+
+mass_g:
+  value: [454, 3553]
+  unit: g
+  basis: inferred
+  source: { <<: *eco, location: "'1 lb. per tile' (converted)" }
+  second_source: { <<: *trc, location: "3.2 kg per square metre for a tile of 910 x 1220 mm" }
+  note: Follows the size. Tiles of 2 feet weigh 454 to 835 g and one 1 m tile 1.8 kg on the sheets read. The high end is worked out from weight per area.
+materials:
+  - component: sheet
+    material: eva_foam
+    basis: manufacturer
+    source:
+      url: https://www.greatmats.com/specs/greatmats/specs-foam-tile-wood-grain-premium.pdf
+      title: "Greatmats specification: Foam Tile Wood Grain Premium"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Closed cell EVA foam'"
+    note: Some sheets state a blend of EVA and PE foam.
+  - { component: border_strip, material: null, note: Not stated separately. }
+properties:
+  density_kg_m3:
+    value: [90, 150]
+    unit: kg/m3
+    basis: manufacturer
+    source: { <<: *big, location: "'Product Density 90kg/cbm'" }
+    second_source: { <<: *trc, location: "'130/150kg/m³'" }
+  hardness_shore_c:
+    value: [30, 65]
+    unit: Shore C
+    basis: manufacturer
+    source: { <<: *eco, location: "'Shore C Durometer 30-35'" }
+    second_source:
+      url: https://pdf.lowes.com/productdocuments/a8436f80-8e07-4bd4-8cd1-96e2f6478aaa/08679011.pdf
+      title: Greatmats Sport Plus Designer 10 mm specification (Greatmats document, retailer-hosted copy)
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "'Shore C Durometer 65'"
+
+components:
+  - { id: sheet, name: Foam tile, separable: "yes", count: 1 }
+  - { id: border_strip, name: Border strip, separable: "yes", count: 2, note: Two per tile on the Greatmats sheets; not with every brand. }
+
+ports:
+  - name: face_top
+    component: sheet
+    type: flat_face
+    gender: neutral
+    params: &face
+      w_mm: *side
+      h_mm: *side
+      thickness_mm: *thk
+      material:
+        value: EVA foam
+        basis: manufacturer
+        source: { <<: *big, location: "'Material EVA Foam'" }
+    frame: { at: Centre of the textured face, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *big
+  - name: face_bottom
+    component: sheet
+    type: flat_face
+    gender: neutral
+    params: *face
+    frame: { at: Centre of the opposite face, z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *big
+
+modifiable_zones:
+  - component: sheet
+    operation: cut
+    region: Whole tile
+    allowed: "yes"
+    basis: manufacturer
+    source:
+      url: https://www.greatmats.com/specs/greatmats/specs-home-exercise-play.pdf
+      title: "Greatmats specification: Home Sport and Play Mat HSP78"
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: can be cut with a utility knife
+hazards:
+  - { component: sheet, id: unknown_plastic_fumes, note: Cut it cold. Fumes from hot-wire cutting or heat forming are not documented for these tiles. }
+missing:
+  - Load rating; sheets only name uses such as foot traffic.
+  - Compression set and tensile strength.
+  - Spacing and shape of the puzzle tabs.
+  - A named robot build with a page that was opened.

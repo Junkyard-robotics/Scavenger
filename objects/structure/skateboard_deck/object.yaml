@@ -1,0 +1,174 @@
+id: obj.structure.skateboard_deck
+kind: standard_part
+name: Skateboard deck, 8.25 inch
+family: structure
+summary: Laminated maple board with upturned ends and two sets of four bolt holes for the trucks.
+aliases: [deck, skateboard, board, skate deck, maple board, popsicle deck]
+brand: Powell-Peralta
+sku: DCPAFLTSSS24320
+gtin: "842357179134"
+revision_cues:
+  - Some makers print the shape number and width on the deck.
+  - "Truck holes 53.5 mm apart along the board are the new school pattern; 63.5 mm is old school."
+  - This deck contains fibreglass and is thinner than a plain seven-ply maple deck.
+regions: [US]
+availability: { status: current, checked: 2026-12-15, note: Out of stock on the day read. }
+price:
+  value: 99.95
+  unit: USD
+  basis: manufacturer
+  source: &page
+    url: https://powell-peralta.com/powell-peralta-pro-spencer-semien-skull-flightr-skateboard-deck-shape-243-k20-8-25-x-31-95
+    title: Powell Peralta FLIGHT deck, shape 243, 8.25 x 31.95
+    kind: product_page
+    retrieved: 2026-12-15
+    location: "'$99.95'"
+price_band: 30_to_100
+updated_at: 2026-12-15
+
+archetype: deck
+archetype_params:
+  length_mm: &len
+    value: 811.5
+    unit: mm
+    basis: manufacturer
+    source: { <<: *page, location: "'Deck Length 31.95in'" }
+    note: Converted from inches. Over the upturned nose and tail.
+  width_mm: &wid
+    value: 209.6
+    unit: mm
+    basis: manufacturer
+    source: { <<: *page, location: "'Deck Width 8.25in'" }
+    note: Converted from inches.
+  thickness_mm: &thick
+    value: null
+    unit: mm
+    note: The maker only says this deck is thinner than usual. A patent describes seven-ply decks of 8.9 to 11.4 mm, which is a different construction.
+  wheelbase_mm:
+    value: 362
+    unit: mm
+    basis: manufacturer
+    source: { <<: *page, location: "'Deck Wheelbase 14.25in'" }
+    note: Converted from inches. Usually the distance between the inner truck holes; the page does not define it.
+  truck_pitch_x_mm: &pitch_x
+    value: 53.5
+    unit: mm
+    basis: standard
+    source: &seismic
+      url: https://seismicskate.com/tech/trucks/
+      title: "Seismic Skate Systems: Trucks"
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "'Truck Hole Pattern': new school 53.5 mm (2.11 in) lengthwise"
+    conflicts:
+      - value: 53.98
+        unit: mm
+        basis: inferred
+        source: &riding
+          url: https://www.ridingboards.com/longboard-truck-placement/
+          title: "Ridingboards: Longboard Truck Placement"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "new school: 2.125 in lengthwise"
+      - value: 55
+        unit: mm
+        basis: inferred
+        source: &whs
+          url: https://www.warehouseskateboards.com/help/Skateboard-Trucks-Buying-Guide
+          title: "Warehouse Skateboards: Skateboard Trucks Buying Guide"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "modern pattern 42 x 55 mm"
+    note: De facto pattern shared by truck and deck makers; the page of this deck does not repeat it.
+  truck_pitch_y_mm: &pitch_y
+    value: 41.3
+    unit: mm
+    basis: standard
+    source: { <<: *seismic, location: "both patterns 1.625 in sideways" }
+    second_source: { <<: *riding, location: "1.625 in widthwise" }
+    conflicts:
+      - { value: 42, unit: mm, basis: inferred, source: *whs }
+    note: Converted from inches.
+  truck_hole_d_mm: { value: null, unit: mm, note: Not found. }
+envelope_mm: { x: *len, y: *wid }
+
+mass_g: { value: null, unit: g, note: Not published by the maker. }
+materials:
+  - component: deck
+    material: plywood_maple
+    basis: manufacturer
+    source: { <<: *page, location: "materials: hard rock maple, fibreglass, epoxy resin" }
+    note: The maple laminate also holds fibreglass and epoxy.
+ratings: {}
+properties:
+  nose_length_mm: { value: 174.8, unit: mm, basis: manufacturer, source: { <<: *page, location: "'Deck Nose 6.88in'" }, note: Converted from inches. }
+  tail_length_mm: { value: 168.4, unit: mm, basis: manufacturer, source: { <<: *page, location: "'Deck Tail 6.63in'" }, note: Converted from inches. }
+
+components:
+  - { id: deck, name: Deck, separable: "yes", count: 1, note: The bare board without trucks. }
+  - { id: grip_tape, name: Grip tape, separable: destructive, count: 1, note: "Abrasive sheet on the top of a used deck, if fitted." }
+
+ports:
+  - name: truck_front
+    component: deck
+    type: bolt_pattern
+    gender: neutral
+    params: &holes
+      screw: { value: null, note: Hole diameter and screw size were not found. }
+      count:
+        value: 4
+        unit: count
+        basis: inferred
+        source:
+          url: https://www.skatepro.com/en-us/a539.htm
+          title: "SkatePro: Skateboard Trucks Guide"
+          kind: product_page
+          retrieved: 2026-12-15
+          location: "four bolts and nuts per truck"
+        note: Stated by a shop.
+      pitch_x_mm: *pitch_x
+      pitch_y_mm: *pitch_y
+    frame: { at: "Underside, centre of the four front truck holes", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *seismic
+  - name: truck_rear
+    component: deck
+    type: bolt_pattern
+    gender: neutral
+    params: *holes
+    frame: { at: "Underside, centre of the four rear truck holes", z_axis: [0, 0, -1], x_axis: [1, 0, 0] }
+    basis: standard
+    source: *seismic
+  - name: face_top
+    component: deck
+    type: flat_face
+    gender: neutral
+    params:
+      w_mm: *wid
+      h_mm:
+        value: 468.3
+        unit: mm
+        basis: computed
+        note: Length minus nose and tail, which bend upwards.
+      thickness_mm: *thick
+      material:
+        value: maple laminate
+        basis: manufacturer
+        source: { <<: *page, location: materials paragraph }
+    frame: { at: Middle of the top face, z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *page, location: size table }
+    note: Decks are pressed with a slight hollow across the width; its depth is not published.
+
+modifiable_zones:
+  - component: deck
+    operation: drill
+    region: Between the two sets of truck holes
+    allowed: unknown
+    basis: computed
+    note: No source read describes extra holes in this laminate. Drilling dust would contain glass fibre.
+hazards: []
+missing:
+  - Thickness of this deck from its maker.
+  - Mass, truck hole diameter and depth of the hollow.
+  - A load rating for a bare deck.

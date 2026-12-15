@@ -1,0 +1,20 @@
+id: tr.snudda_motor_turntable
+object: obj.joint.ikea_snudda
+component: turntable
+role: turntable
+robot: false
+built_by: community
+summary: A motorised table for filming objects. The foot is removed, the steel swivel is bolted to a printed base, and a stepper motor turns the top through a printed internal gear.
+joints:
+  - { port_a: base_bolt, port_b: printed mount, method: original bolt and nut }
+  - { port_a: top_swivel_screws, port_b: printed gear and swivel plate, method: the three original wood screws }
+added_parts: [printed base, printed internal gear, stepper motor, controller]
+operations: [disassemble, screw]
+outcome: reported_working
+evidence: photo
+source:
+  url: https://learn.adafruit.com/stepper-motor-turntable?view=all
+  title: Stepper Motor Turntable, Adafruit Learning System
+  kind: repository
+  retrieved: 2026-12-15
+  location: "Overview: smooth motion for filming; SNUDDA Disassembly and Swivel Plate sections"

@@ -1,0 +1,177 @@
+id: obj.structure.bicycle_frame
+kind: class
+name: Bicycle frame, steel
+family: structure
+summary: Welded steel tube frame without fork, with dropouts for the rear wheel.
+aliases: [bike frame, steel frame, diamond frame, frameset]
+revision_cues:
+  - Open slots at the rear take a wheel with a quick release or nuts; closed holes need a 12 mm thru axle.
+  - A magnet sticks to steel frames only. Aluminium and carbon frames are outside this record.
+regions: [international]
+availability: { status: current, checked: 2026-12-15 }
+price: { value: null, note: Not read. }
+updated_at: 2026-12-15
+
+archetype: tube_frame
+archetype_params:
+  seat_tube_mm:
+    value: [460, 620]
+    unit: mm
+    basis: manufacturer
+    source: &state
+      url: https://cdn.shopify.com/s/files/1/0232/3305/files/2023-NEW4130-SizeSpec.pdf
+      title: State Bicycle Co. 4130 Sizing and Specs
+      kind: datasheet
+      retrieved: 2026-12-15
+      location: "page 2, seat tube: '460mm' (46 cm) to '620mm' (62 cm)"
+    note: One maker's range. Ritchey's Montebello spans 465 to 600 mm.
+  top_tube_mm:
+    value: [514, 600]
+    unit: mm
+    basis: manufacturer
+    source: &ritchey
+      url: https://ritcheylogic.com/bike/frames/montebello-frameset
+      title: Ritchey Montebello Frameset
+      kind: product_page
+      retrieved: 2026-12-15
+      location: "geometry: top tube (actual) 514 in size XS"
+    second_source: { <<: *state, location: "page 2, actual top tube length: '600mm' (62 cm)" }
+    note: Low end from Ritchey, high end from State.
+  wheelbase_mm:
+    value: [1011, 1062]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *state, location: "page 2, wheel base: '1011mm' (55 cm)" }
+    second_source: { <<: *ritchey, location: "geometry: wheelbase 1062 in size XXL" }
+    note: Low end from State, high end from Ritchey. Measured with the fork fitted; the bare frame is shorter.
+  rear_spacing_mm:
+    value: [120, 142]
+    unit: mm
+    basis: manufacturer
+    source: { <<: *state, location: "page 3, Hubs: 'R: 120mm'" }
+    second_source: { <<: *ritchey, location: "'142mm spacing (12mm alloy thru-axle included)'" }
+    note: Low end from State, high end from Ritchey. The 142 mm kind has closed holes, not slots.
+  top_tube_od_mm: { value: null, unit: mm, note: Not published. Measure the tube. }
+  down_tube_od_mm: &dt { value: null, unit: mm, note: Not published. Measure the tube. }
+
+mass_g:
+  value: [2000, 2608]
+  unit: g
+  basis: manufacturer
+  source: { <<: *ritchey, location: "'Frame weight 2,000g (size M - w/o thru-axle)'" }
+  second_source:
+    url: https://cdn.shopify.com/s/files/1/0232/3305/files/2023-4130-All-Road-Dropbars-SizeSpec_33389aec-ba9d-4881-8c9d-70a1f309dfbc.pdf
+    title: State Bicycle Co. 4130 All Road Sizing and Specs
+    kind: datasheet
+    retrieved: 2026-12-15
+    location: "page 3, frame, size L: '5lb 12oz'"
+  note: Frames without fork. Low end from Ritchey, high end from State, converted from pounds.
+materials:
+  - { component: frame, material: steel, basis: manufacturer, source: &mat { <<: *state, location: "page 3, Frame: double-butted 4130 chromoly steel, TIG welded" } }
+  - { component: tubes, material: steel, basis: manufacturer, source: *mat }
+ratings: {}
+
+components:
+  - { id: frame, name: Frame, separable: "yes", count: 1, note: Without fork and wheels. }
+  - { id: tubes, name: Main tubes, separable: destructive, count: 3, note: "Top, down and seat tube; the wall is thicker at the ends than in the middle." }
+  - { id: dropouts, name: Rear dropouts, separable: destructive, count: 2 }
+  - { id: head_tube, name: Head tube, separable: destructive, count: 1, note: Holds the headset bearings. }
+  - { id: seat_tube, name: Seat tube, separable: destructive, count: 1 }
+  - { id: bottom_bracket, name: Bottom bracket shell, separable: destructive, count: 1 }
+
+ports:
+  - name: rear_dropouts
+    component: dropouts
+    type: dropout_slot
+    gender: female
+    params:
+      slot_w_mm: { value: null, unit: mm, note: Not published. Measure the slot. }
+      spacing_mm:
+        value: [120, 130]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *state, location: "page 3, Hubs: 'R: 120mm'" }
+        second_source: &allcity
+          url: https://www.retiredbrandresources.com/assets/specifications/20144_ACT_MrPink_Framesheet_80-000170_RevB_F.pdf
+          title: All-City Mr. Pink Frame Instructions
+          kind: manual
+          retrieved: 2026-12-15
+          location: "'Rear Spacing 130mm'"
+        note: Low end from State, high end from All-City. Mountain and disc frames are wider.
+    frame: { at: "Midpoint between the two rear dropouts, z towards the rear", z_axis: [-1, 0, 0], x_axis: [0, 1, 0] }
+    basis: manufacturer
+    source: { <<: *state, location: "page 3, Frame: dropouts with chain tensioners" }
+  - name: seatpost_socket
+    component: seat_tube
+    type: tube_socket
+    gender: female
+    params:
+      id_mm:
+        value: [27.2, 27.2]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *state, location: "page 3, Seat post: 'Diameter: 27.2mm'" }
+        second_source: { <<: *allcity, location: "'Seatpost Diameter 27.2mm'" }
+        note: The same on the three frames read. Other sizes exist; measure the post.
+      depth_mm: { value: null, unit: mm }
+    frame: { at: "Upper end of the seat tube, z out of the tube", z_axis: [0, 0, 1], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: { <<: *state, location: "page 3, Seat post" }
+  - name: seat_tube_outside
+    component: seat_tube
+    type: tube_round
+    gender: male
+    params:
+      od_mm:
+        value: [28.6, 28.6]
+        unit: mm
+        basis: manufacturer
+        source: { <<: *ritchey, location: "'Seat tube clamp size 28.6mm'" }
+        second_source: { <<: *allcity, location: "'Front Derailleur Clamp 28.6mm'" }
+        note: At the height of the derailleur clamp, on two frames. Other sizes exist.
+      wall_mm: { value: null, unit: mm }
+      length_mm: { value: null, unit: mm }
+    frame: { at: "Seat tube near its lower end, z towards the rear", z_axis: [-1, 0, 0], x_axis: [0, 0, 1] }
+    basis: manufacturer
+    source: { <<: *ritchey, location: "'Seat tube clamp size 28.6mm'" }
+  - name: down_tube
+    component: tubes
+    type: tube_round
+    gender: male
+    params:
+      od_mm: *dt
+      wall_mm: { value: null, unit: mm }
+      length_mm: { value: null, unit: mm }
+    frame: { at: "Middle of the down tube, z sideways", z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    basis: manufacturer
+    source: *mat
+  - name: bottom_bracket_thread
+    component: bottom_bracket
+    type: thread
+    gender: female
+    params:
+      designation:
+        value: English bottom bracket thread, 68 mm shell
+        basis: manufacturer
+        source: { <<: *state, location: "page 3, Bottom bracket: 'English Threaded 68mm x 103mm'" }
+        second_source: { <<: *ritchey, location: "'Bottom bracket 68mm - English threaded'" }
+      length_mm: { value: null, unit: mm }
+    frame: { at: "One face of the bottom bracket shell, z sideways", z_axis: [0, 1, 0], x_axis: [1, 0, 0] }
+    access: after_disassembly
+    basis: manufacturer
+    source: { <<: *state, location: "page 3, Bottom bracket" }
+
+modifiable_zones:
+  - component: tubes
+    operation: drill
+    region: All main tubes
+    allowed: "no"
+    basis: manufacturer
+    source: { <<: *allcity, location: "'NEVER MODIFY YOUR FRAMESET'" }
+    note: One maker's rule for a frame in use as a bicycle. The walls are thin and their thickness is not published.
+hazards: []
+missing:
+  - Outside diameter and wall of the top and down tubes.
+  - Slot width of the dropouts.
+  - Any load rating for a bare frame.
+  - An aluminium frame, and prices.

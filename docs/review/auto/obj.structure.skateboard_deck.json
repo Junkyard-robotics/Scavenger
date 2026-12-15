@@ -1,0 +1,121 @@
+{
+ "id": "obj.structure.skateboard_deck",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": 811.5,
+   "in_source": "31.95 in = 811.53 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": 209.6,
+   "in_source": "8.25 in = 209.55 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.wheelbase_mm",
+   "recorded": 362,
+   "in_source": "14.25 in = 361.95 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.nose_length_mm",
+   "recorded": 174.8,
+   "in_source": "6.88 in = 174.75 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "properties.tail_length_mm",
+   "recorded": 168.4,
+   "in_source": "6.63 in = 168.40 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ports.face_top.params.h_mm",
+   "recorded": 468.3,
+   "in_source": "811.5 - 174.8 - 168.4 = 468.3",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.truck_pitch_x_mm",
+   "recorded": 53.5,
+   "in_source": "new school 53.5 mm (2.11 in) lengthwise; old school 63.5",
+   "pass": true,
+   "note": "Seismic is a maker's page; basis 'standard' is a stretch (de facto pattern, no standard cited). Deck page itself gives no hole pattern."
+  },
+  {
+   "path": "archetype_params.truck_pitch_y_mm",
+   "recorded": 41.3,
+   "in_source": "1.625 in sideways (page gives inches only); ridingboards also 1.625 in",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.truck_pitch_x_mm.conflicts[1]",
+   "recorded": 55,
+   "in_source": "warehouse page: modern pattern 42mm x 55mm",
+   "pass": true,
+   "note": "Conflict recorded correctly (also 42 x 65 for older)."
+  },
+  {
+   "path": "ports.*.params.count",
+   "recorded": 4,
+   "in_source": "'4 nuts & 4 bolts per truck'",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials[deck]",
+   "recorded": "plywood_maple",
+   "in_source": "hard rock maple, fiberglass, epoxy resin (AirLam)",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": 99.95,
+   "in_source": "$99.95",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": null,
+   "in_source": "no figure, only 'thinner'",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Two 4-hole patterns on the underside (z down) and a top flat face (z up) fit the object. Hole pattern is not stated for this deck by its maker; it is assumed from the general pattern."
+ },
+ "roles": {
+  "pass": true,
+  "note": "platform_plate is not_evaluated because thickness is unknown; no claim made. Thumbnail shows two hole groups and a flat outline."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Empty list is acceptable against the vocabulary (no dust hazard id exists). Glass-fibre drilling dust is only in a modifiable_zones note."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own wording, no banned words. 'thinner than a plain seven-ply maple deck' is stated as fact in summary/README; page only says thinner, seven-ply comparison is the author's."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "basis 'standard' for hole pitch should arguably be 'inferred' or 'manufacturer' (truck maker page).",
+  "GTIN 842357179134 not visible on the fetched page; not checked.",
+  "Deck page lists SKU DCPAFLTSSS24320, matches."
+ ]
+}

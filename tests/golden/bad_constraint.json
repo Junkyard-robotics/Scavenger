@@ -1,0 +1,24 @@
+{
+ "scavenger_version": "0.1.0",
+ "disclaimer": "Digital record. Nothing here has been physically tested. Check fit and strength on your own unit before relying on it.",
+ "error": "unknown constraint or preference: colour",
+ "constraints": {
+  "footprint_min_mm": "two numbers: the object covers at least this rectangle",
+  "footprint_max_mm": "two numbers: the object fits inside this rectangle",
+  "diameter_min_mm": "number",
+  "diameter_max_mm": "number",
+  "length_min_mm": "number",
+  "thickness_min_mm": "number",
+  "interior_volume_min_l": "number",
+  "payload_kg_min": "number, compared with the published load after derating",
+  "mount": "port type the part must offer, or bolt_pattern through an adapter",
+  "price_band_max": "under_10 | 10_to_30 | 30_to_100 | over_100",
+  "level_min": "envelope | light_structural | structural",
+  "kind": "sku | standard_part | class",
+  "exclude_hazards": "list of hazard ids"
+ },
+ "preferences": [
+  "lowest_cost",
+  "fewest_adapters"
+ ]
+}

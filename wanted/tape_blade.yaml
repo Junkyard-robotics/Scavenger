@@ -1,0 +1,6 @@
+id: wanted.tape_blade
+kind: port_type
+subject: Curved steel blade held in a clamp or between rollers
+why: Robots that reuse a tape measure grip its blade, which needs width, thickness and curvature. No port type describes a curved strip.
+objects: [obj.soft.tape_measure]
+logged: 2026-12-15

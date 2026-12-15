@@ -1,0 +1,14 @@
+id: tr.recycled_bicycle_arm_chain
+object: obj.transmission.bicycle_chain_sprocket
+component: chain_set
+role: chain_drive
+robot: true
+built_by: community
+summary: An artist's large robotic arm turns its tool with the gears and chain of a child's bicycle, driven by a car wiper motor. A derailleur takes up the slack of the chain.
+joints:
+  - { port_a: chain_links, port_b: bicycle gears, method: chain on sprockets }
+added_parts: [wiper motor, derailleur]
+operations: []
+outcome: reported_working
+evidence: photo
+source_private: true

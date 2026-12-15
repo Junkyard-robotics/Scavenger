@@ -1,0 +1,134 @@
+{
+ "id": "obj.shell.bicycle_helmet",
+ "checked_on": "2026-12-15",
+ "checked_by": "independent agent",
+ "values": [
+  {
+   "path": "archetype_params.length_mm",
+   "recorded": [
+    264.7,
+    288.5
+   ],
+   "in_source": "UNIT 1 table: 26.47 cm S, 28.85 cm L",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.width_mm",
+   "recorded": [
+    200.2,
+    228.5
+   ],
+   "in_source": "Small 20.02; Medium and Large only readable if columns swapped (15.4/21.35, 16.5/22.85)",
+   "pass": true,
+   "note": "Swap reading is consistent and disclosed; one lighted helmet model only."
+  },
+  {
+   "path": "archetype_params.height_mm",
+   "recorded": [
+    150.1,
+    165
+   ],
+   "in_source": "Small 15.01; Large 16.5 in the 'width' column",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "mass_g",
+   "recorded": [
+    275,
+    580
+   ],
+   "in_source": "Decathlon M 275 g; UNIT 1 Large 580 g (with battery); Giro M 280 g",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.thickness_mm",
+   "recorded": [
+    20,
+    32
+   ],
+   "in_source": "Paper: 30 front, 32 top, 30 rear, 20 sides",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.shell_thickness_mm",
+   "recorded": [
+    0.5,
+    0.5
+   ],
+   "in_source": "0.5 mm polycarbonate in the paper model",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.strap_w_mm",
+   "recorded": [
+    15,
+    20
+   ],
+   "in_source": "EN 1078 summary: chin strap min 15 mm; Fidlock helmet buckles 15 and 20 mm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "archetype_params.head_circumference_mm",
+   "recorded": [
+    510,
+    650
+   ],
+   "in_source": "Giro chart S 51-55 to XL 63-65 cm",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "price.value",
+   "recorded": [
+    119.95,
+    144.95
+   ],
+   "in_source": "$119.95 and $144.95 on the Agilis page",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "ratings.impact_standard",
+   "recorded": "EN 1078",
+   "in_source": "CE EN 1078 on Giro page",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "path": "materials.shell/liner/straps",
+   "recorded": "pc / eps_foam / nylon",
+   "in_source": "Decathlon: polycarbonate shell, polystyrene foam, polyamide webbing",
+   "pass": true,
+   "note": ""
+  }
+ ],
+ "ports": {
+  "pass": true,
+  "note": "Strap ports hang below the rim with -z out; rim port plausible. Strap gender 'male' is arbitrary but harmless."
+ },
+ "roles": {
+  "pass": true,
+  "note": "protective_shell pass leans on a head-impact standard that the record itself says stops applying once modified; allowed_use stays light_structural with class-level conditions, which is acceptable."
+ },
+ "hazards": {
+  "pass": true,
+  "note": "Lithium battery on lighted models is declared and blocks opening."
+ },
+ "text": {
+  "pass": true,
+  "note": "Plain, own words, no banned words; modification warning present."
+ },
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Fidlock lists 2.5 mm webbing thickness for its 15 mm buckle; strap thickness is recorded as not published (fine for a class, but a value exists).",
+  "Envelope ranges rest on one lighted helmet maker; the record says so.",
+  "Foam and shell thickness are from one simulation paper (precedent)."
+ ]
+}
